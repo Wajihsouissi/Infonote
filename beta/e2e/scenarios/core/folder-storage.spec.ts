@@ -1,5 +1,5 @@
 import { test, expect } from '../../support/fixtures';
-import { NODE, openCanvas, selectNode } from '../../support/canvas';
+import { NODE, openCanvas, selectNode, waitForLocalSave } from '../../support/canvas';
 import { seedCanvasState, makeCards, waitForCanvasState } from '../../support/canvasState';
 
 const modulePath = '/src/services/storage/workspace/FolderWorkspace.ts';
@@ -74,6 +74,7 @@ test.describe('core: incremental folder storage', () => {
         });
         await openCanvas(page);
         await seedCanvasState(page, makeCards(3));
+        await waitForLocalSave(page); // a full navigation follows
         await page.goto('/profile');
         await page.getByRole('button', { name: 'Choose or open folder' }).click();
         await expect(page.getByText(/ui-folder — Saved to folder/)).toBeVisible();

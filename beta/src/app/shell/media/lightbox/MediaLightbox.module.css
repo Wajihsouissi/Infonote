@@ -26,7 +26,9 @@
     gap: var(--block-inset);
     padding: 10px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(0, 0, 0, 0.35);
+    /* Near-opaque: at 35% the app's own top bar ghosted through between
+       the controls. */
+    background: rgba(10, 10, 10, 0.94);
 }
 
 .title {
@@ -192,4 +194,20 @@ img.media.fit {
 @media (max-width: 640px) {
     .title { max-width: 35vw; }
     .stage { padding: 12px; }
+}
+
+/* Shown for the moment it takes to read the file out of storage. */
+.loading {
+    width: 36px;
+    height: 36px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-top-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: lightboxSpin 0.8s linear infinite;
+}
+
+@keyframes lightboxSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .loading { animation: none; }
 }

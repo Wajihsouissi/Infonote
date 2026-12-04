@@ -84,6 +84,10 @@ export const ColumnsBlock = ({
 
     const handleRemoveColumn = useCallback((colIndex: number) => {
         if (columnCount <= MIN_COLUMNS) return;
+        // A populated column is never deleted silently (SCRUM-137): say how much
+        // goes with it. An empty column goes without a question.
+        const filled = (columns[colIndex]?.content ?? []).filter(b => b.type !== 'text' || (b.content ?? '').trim() !== '').length;
+        if (filled && !window.confirm(`Remove this column and the ${filled} block${filled === 1 ? '' : 's'} in it? You can undo this with Ctrl+Z.`)) return;
         commitColumns(columns.filter((_, i: number) => i !== colIndex));
     }, [columns, columnCount, commitColumns]);
 

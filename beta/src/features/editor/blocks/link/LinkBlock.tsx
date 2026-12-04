@@ -14,6 +14,7 @@ import {
 } from '../../../../shared/icons';
 import { fetchMetadata, getDomain, getShortUrl } from '../../../../services/metadataService';
 import type { Block, BlockMetadata } from '../../types';
+import { normalizeLinkInput } from '../../text/safeLink';
 import styles from './LinkBlock.module.css';
 
 interface LinkBlockProps {
@@ -36,6 +37,9 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
     domRef
 }) => {
     const url = block.content;
+    // Only a web address may ever be opened: a pasted or imported `javascript:`
+    // URL would otherwise run with this app's origin in the new window.
+    const safeUrl = useMemo(() => normalizeLinkInput(url ?? ''), [url]);
     /* Stable while the block's own metadata is: as a fresh `{}` every render it
        rebuilt every callback that reads it. */
     const metadata = useMemo(() => block.metadata ?? EMPTY_METADATA, [block.metadata]);
@@ -131,8 +135,8 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
     const handleOpen = useCallback((e: React.MouseEvent) => {
         e.stopPropagation();
         e.preventDefault();
-        window.open(url, '_blank', 'noopener,noreferrer');
-    }, [url]);
+        if (safeUrl) window.open(safeUrl, '_blank', 'noopener,noreferrer');
+    }, [safeUrl]);
 
     // Ref registry
     const handleRef = useCallback((el: HTMLDivElement | null) => {
@@ -186,7 +190,7 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
                 onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    window.open(url, '_blank', 'noopener,noreferrer');
+                    if (safeUrl) window.open(safeUrl, '_blank', 'noopener,noreferrer');
                 }}
             >
                 <div className={styles.bookmarkInfo}>
@@ -228,14 +232,14 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
             return (
                 <div className={styles.embedFallback}>
                     <AlertTriangle size={24} className={styles.embedFallbackIcon} />
-                    <div className={styles.embedFallbackTitle}>Embed Not Supported</div>
+                    <div className={styles.embedFallbackTitle}>This link can’t be embedded</div>
                     <div className={styles.embedFallbackText}>
                         This provider ({getDomain(url)}) doesn't support inline embedding, or the URL format is invalid.
                     </div>
                     <button 
                         onClick={() => handleSwitchMode('bookmark')} 
                         className={styles.dropdownItem}
-                        style={{ width: 'auto', background: 'rgba(255,255,255,0.05)', padding: '6px 12px', border: '1px solid rgba(255,255,255,0.1)' }}
+                        style={{ width: 'auto', background: 'var(--hover-wash)', padding: '6px 12px', border: '1px solid var(--line)' }}
                     >
                         Switch to Bookmark Preview
                     </button>
@@ -260,7 +264,9 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
                         title={metadata.title || "Embedded resource"}
                         className={styles.embedIframe}
                         loading="lazy"
-                        sandbox="allow-scripts allow-same-origin allow-presentation allow-forms allow-popups"
+                        // No allow-presentation: WebKit rejects the flag (console error on
+                        // every embed) and full screen already comes from allowFullScreen.
+                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                     />
@@ -389,7 +395,7 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
                         <RefreshCw size={13} className={isLoading ? 'animate-spin' : ''} />
                     </button>
                     
-                    <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.15)', margin: '0 4px' }} />
+                    <div style={{ width: '1px', height: '14px', background: 'var(--line-strong)', margin: '0 4px' }} />
                     
                     <button 
                         onClick={() => setShowMenu(!showMenu)} 
@@ -404,7 +410,7 @@ export const LinkBlock: React.FC<LinkBlockProps> = ({
             {/* Quick switcher dropdown */}
             {showMenu && (
                 <div ref={menuRef} className={styles.dropdownMenu}>
-                    <div style={{ padding: '6px 8px', fontSize: '10px', color: 'rgba(255,255,255,0.4)', fontWeight: 'bold' }}>
+                    <div style={{ padding: '6px 8px', fontSize: '10px', color: 'var(--text-faint)', fontWeight: 'bold' }}>
                         DISPLAY ASPECT
                     </div>
                     

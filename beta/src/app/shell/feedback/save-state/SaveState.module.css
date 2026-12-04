@@ -33,14 +33,29 @@
     top: calc(100% + 8px);
     right: 0;
     width: min(360px, calc(100vw - 32px));
-    padding: 18px;
-    border: 1px solid var(--line);
+    /* §8 glass frame: frosted rim, solid inner panel (::before). */
+    isolation: isolate;
+    padding: calc(18px + var(--frame-pad));
+    border: 1px solid var(--frame-rim-border);
     border-radius: var(--r-panel);
-    background: var(--bg-raised);
+    background: var(--frame-rim-bg);
+    -webkit-backdrop-filter: var(--frame-blur);
+    backdrop-filter: var(--frame-blur);
+    box-shadow: var(--frame-rim-highlight), var(--frame-shadow);
     color: var(--text-main);
     white-space: normal;
     font-size: 0.8125rem;
     line-height: 1.5;
+}
+.panel::before {
+    content: '';
+    position: absolute;
+    inset: var(--frame-pad);
+    z-index: -1;
+    border: 1px solid var(--frame-inner-border);
+    border-radius: calc(var(--r-panel) - var(--frame-pad));
+    background: var(--frame-inner-bg);
+    box-shadow: var(--frame-inner-highlight);
 }
 .panel h2 { margin: 0 0 10px; font-size: 0.95rem; font-weight: 600; }
 .panel p { margin: 0 0 12px; overflow-wrap: anywhere; }

@@ -2,6 +2,10 @@
    being arranged, and the backup section has to be findable in one glance. */
 
 .page {
+    /* #root is a flex row: without this the page shrinks to its content and
+       sits on the left, with the header rule stopping half-way across. */
+    flex: 1;
+    width: 100%;
     min-height: 100vh;
     background: var(--bg-base);
     color: var(--text-main);
@@ -143,3 +147,37 @@
     flex-shrink: 0;
     margin-top: 1px;
 }
+
+/* Folder autosave state: one pill, the dot carries the state colour. */
+.folderStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin: 4px 0 12px;
+    padding: 5px 12px 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--hover-wash);
+    color: var(--text-soft);
+    font-size: 0.8rem;
+}
+
+.folderName {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.folderDot {
+    --dot: var(--warn);
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent);
+}
+
+.folderStatus[data-tone='saved'] .folderDot { --dot: var(--ok); }
+.folderStatus[data-tone='paused'] { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); color: var(--text-main); }
+.folderStatus[data-tone='paused'] .folderDot { --dot: var(--accent); }

@@ -10,12 +10,28 @@
     align-items: center;
     gap: 10px;
     max-width: min(30rem, calc(100vw - 36px));
-    padding: 10px 12px;
-    border: 1px solid var(--line-strong);
+    /* §8 glass frame: the toast is the frosted rim; ::before is the solid
+       inner panel the content sits on. */
+    isolation: isolate;
+    padding: calc(10px + var(--frame-pad)) calc(12px + var(--frame-pad));
+    border: 1px solid var(--frame-rim-border);
     border-radius: var(--r-lg);
-    background: var(--bg-card);
-    box-shadow: var(--shadow-lg);
+    background: var(--frame-rim-bg);
+    -webkit-backdrop-filter: var(--frame-blur);
+    backdrop-filter: var(--frame-blur);
+    box-shadow: var(--frame-rim-highlight), var(--frame-shadow);
     animation: guestReminderIn var(--transition-base) var(--ease-rise);
+}
+
+.toast::before {
+    content: '';
+    position: absolute;
+    inset: var(--frame-pad);
+    z-index: -1;
+    border: 1px solid var(--frame-inner-border);
+    border-radius: calc(var(--r-lg) - var(--frame-pad));
+    background: var(--frame-inner-bg);
+    box-shadow: var(--frame-inner-highlight);
 }
 
 @keyframes guestReminderIn {

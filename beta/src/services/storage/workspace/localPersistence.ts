@@ -126,7 +126,7 @@ export function startLocalPersistence({ onReady, onError }: LocalPersistenceOpti
     const watchChanges = () => {
         unsubscribes.push(subscribeLocalWorkspaceChanges(key => {
             if (key !== LOCAL_WORKSPACE_KEY || stopped) return;
-            useStore.getState().setLocalError('Another tab has saved a newer workspace. Download any changes in this tab before reopening the saved workspace.');
+            useStore.getState().setLocalError('Another tab has saved a newer workspace, so this tab did not overwrite it.');
         }));
         unsubscribes.push(subscribePendingEditorWrites(() => {
             if (hasPendingEditorWrites()) scheduleSave();

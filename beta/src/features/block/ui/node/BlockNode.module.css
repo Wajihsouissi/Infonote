@@ -77,40 +77,13 @@
     background: transparent;
 }
 
-.topRightHandle {
-    width: var(--handle-size) !important;
-    height: var(--handle-size) !important;
-    background: var(--handle-bg) !important;
-    border: var(--handle-ring) !important;
-    border-radius: 50% !important;
-    position: absolute !important;
-    top: -6px !important;
-    right: -6px !important;
-    cursor: crosshair !important;
-    z-index: 100 !important;
-    transition: transform var(--transition-smooth), opacity var(--transition-fast) !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-}
-
-.blockNode:hover .topRightHandle,
-.colorBlockNode:hover .topRightHandle {
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-.topRightHandle:hover {
-    transform: scale(1.3) !important;
-    box-shadow: var(--handle-halo) !important;
-}
-
 .blockNode.mediaBlockNode {
     display: block;
     background: var(--node-bg);
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     border: none !important;
-    border-radius: var(--block-radius-lg);
+    border-radius: var(--media-radius);
     padding: 0;
     width: 100% !important;
     min-width: 208px;
@@ -148,12 +121,12 @@
 
 .blockNode.mediaPlaceholderBlock > .content {
     border: 1px dashed var(--line-heavy);
-    border-radius: var(--block-radius-lg);
+    border-radius: var(--media-radius);
 }
 
 .blockNode.mediaBlockNode .content {
-    /* must match .mediaBlockNode's own radius or the media corner clips square */
-    border-radius: var(--block-radius-lg);
+    /* must match the media itself (--media-radius) or its corners show the node behind */
+    border-radius: var(--media-radius);
     overflow: hidden;
 }
 
@@ -544,7 +517,14 @@
     box-shadow: none;
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: var(--block-radius-lg);
+    border-radius: var(--media-radius);
+}
+
+/* One ring for a selected picture: the node draws it, so the media's own hover
+   ring is suppressed while selected (two strokes at two offsets read as a gap). */
+.blockNode.mediaBlockNode.selected [class*="resizeWrapper"]:hover,
+.blockNode.mediaBlockNode.multiSelected [class*="resizeWrapper"]:hover {
+    outline: none;
 }
 
 .mediaBlockNode {

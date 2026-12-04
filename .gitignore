@@ -57,3 +57,4 @@ beta/qa/**
 !beta/qa/**/
 !beta/qa/**/*.md
 !beta/qa/beta-01-sprint-close/**
+!beta/qa/beta-02/**

@@ -4,13 +4,7 @@ import {
     LayoutGrid,
     Search,
     X,
-    Square,
-    RectangleHorizontal,
-    File,
-    AppWindow,
-    Folder,
     Sparkles,
-    ChevronDown,
 } from '../../../../shared/icons';
 import { useStore } from '../../../../store/useStore';
 import { getNodeBlocks, type NoteData } from '../../../../types';
@@ -21,27 +15,37 @@ import { useViewportPlacement } from '../../../../features/canvas/hooks/viewport
 import { SearchResults } from '../../../../features/search/ui/results/SearchResults';
 import { MultiSelectionToolbar } from '../../toolbars/selection/MultiSelectionToolbar';
 import { EdgeEditingToolbar } from '../../toolbars/edge/EdgeEditingToolbar';
-import { RailMenu, type RailMenuItem } from './RailMenu';
+import { DockPopover, type DockColumn, type DockEntry } from './DockPopover';
+import { CardModeArt } from './CardModeArt';
 
 type MenuId = 'blocks' | 'addNoteModes' | null;
+type TabId = 'search' | 'new' | 'blocks' | 'ai';
 type CardMode = NonNullable<NoteData['viewMode']>;
 
-const CARD_MODES: { mode: CardMode; label: string; desc: string; icon: React.ElementType }[] = [
-    { mode: 'expanded', label: 'Expanded', desc: 'Full card view', icon: Square },
-    { mode: 'medium', label: 'Medium', desc: 'Compact view', icon: RectangleHorizontal },
-    { mode: 'icon', label: 'Icon', desc: 'Minimal icon', icon: File },
-    { mode: 'folder', label: 'Folder', desc: 'Cover & icon in a folder', icon: Folder },
-    { mode: 'titleview', label: 'Title Only', desc: 'Just the title', icon: AppWindow },
+const CARD_MODES: { mode: CardMode; label: string; desc: string; hue?: string }[] = [
+    { mode: 'expanded', label: 'Expanded', desc: 'Full card view' },
+    { mode: 'medium', label: 'Medium', desc: 'Compact view', hue: 'teal' },
+    { mode: 'icon', label: 'Icon', desc: 'Minimal icon', hue: 'violet' },
+    { mode: 'folder', label: 'Folder', desc: 'Cover & icon in a folder', hue: 'amber' },
+    { mode: 'titleview', label: 'Title Only', desc: 'Just the title', hue: 'indigo' },
 ];
+
+/** The block menu's top row: the richest blocks get a visual tile. */
+const FEATURED_BLOCKS: Record<string, { hue: string; badge?: string }> = {
+    'Intelligent UI': { hue: 'violet', badge: 'AI' },
+    'Generate with AI': { hue: 'indigo', badge: 'AI' },
+    Media: { hue: 'teal' },
+    Table: { hue: 'amber' },
+};
+const WRITING_BLOCKS = new Set(['Text', 'Heading 1', 'Heading 2', 'Heading 3', 'Bullet List', 'Numbered List', 'To-do List', 'Toggle List']);
 
 const cardSize = (mode: CardMode) => (mode === 'icon' || mode === 'folder'
     ? { width: 120, height: 120 }
     : { width: 432, height: 432 });
 
-/** How long a hover on the add button waits before offering the card modes. */
-const MODES_HOVER_DELAY_MS = 1000;
-/** Both command menus use the same two-column reading and keyboard order. */
-const MENU_COLUMNS = 2;
+/** Hover intent before a popover opens, and grace before a hover-opened one closes. */
+const OPEN_INTENT_MS = 160;
+const CLOSE_GRACE_MS = 220;
 
 const isTypingTarget = (target: EventTarget | null) =>
     target instanceof HTMLElement && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
@@ -73,9 +77,10 @@ function NodeSelectionToolbarLayer({ suspended }: { suspended: boolean }) {
 }
 
 /**
- * The command dock on the bottom edge of the canvas: search, add a card (hover
- * for its modes), and the blocks menu. While an edge is selected or search is
- * open, the matching flyout takes the dock's place.
+ * The command dock on the bottom edge of the canvas: a pill tab bar (search,
+ * new card, blocks, AI). The lit tab widens into a coral pill with its label;
+ * hovering New card or Blocks opens its popover. While an edge is selected or
+ * search is open, the matching flyout takes the dock's place.
  */
 export function BottomMenu() {
     const addNode = useStore(s => s.addNode);
@@ -89,24 +94,28 @@ export function BottomMenu() {
     const [isSearchMode, setIsSearchMode] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [activeMenu, setActiveMenu] = useState<MenuId>(null);
-    const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
-    const hoverTimeoutRef = useRef<number | null>(null);
+    // A clicked or keyboard-opened popover stays until dismissed; a
+    // hover-opened one follows the pointer.
+    const [pinned, setPinned] = useState(false);
+    const [hoveredTab, setHoveredTab] = useState<TabId | null>(null);
+    const openTimerRef = useRef<number | null>(null);
+    const closeTimerRef = useRef<number | null>(null);
+    const focusFirstRef = useRef(false);
     const menuRef = useRef<HTMLDivElement>(null);
 
-    // Reset the keyboard highlight when the open menu changes. Done during
-    // render: an effect would paint the stale highlight for a frame first.
-    const [prevMenu, setPrevMenu] = useState(activeMenu);
-    if (prevMenu !== activeMenu) {
-        setPrevMenu(activeMenu);
-        setHighlightedIndex(activeMenu ? 0 : null);
-    }
+    const clearTimers = () => {
+        if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
+        if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+        openTimerRef.current = closeTimerRef.current = null;
+    };
+    useEffect(() => clearTimers, []);
 
     const closeSearch = useCallback(() => {
         setIsSearchMode(false);
         setSearchQuery('');
     }, []);
 
-    // Only one surface is attached to the rail at a time.
+    // Only one surface is attached to the dock at a time.
     const openSearch = useCallback(() => {
         setActiveMenu(null);
         setIsSearchMode(true);
@@ -125,12 +134,32 @@ export function BottomMenu() {
         window.addEventListener('keydown', handleEscape, true);
         return () => window.removeEventListener('keydown', handleEscape, true);
     }, [isSearchMode, closeSearch]);
-    const openMenu = useCallback((menu: MenuId) => {
+
+    const openMenu = useCallback((menu: MenuId, pin: boolean) => {
         if (menu) setIsSearchMode(false);
         setActiveMenu(menu);
+        setPinned(Boolean(menu) && pin);
     }, []);
-    const clearHoverTimer = () => {
-        if (hoverTimeoutRef.current) window.clearTimeout(hoverTimeoutRef.current);
+
+    const closeMenu = useCallback(() => {
+        setActiveMenu(null);
+        setPinned(false);
+    }, []);
+
+    /* Hover: intent delay to open, grace delay to close, so moving from a tab
+       up into its popover never drops it. Pinned popovers ignore the pointer. */
+    const hoverTab = (tab: TabId) => {
+        setHoveredTab(tab);
+        clearTimers();
+        const menu: MenuId = tab === 'blocks' ? 'blocks' : tab === 'new' ? 'addNoteModes' : null;
+        if (pinned && activeMenu) return;
+        openTimerRef.current = window.setTimeout(() => openMenu(menu, false), menu ? OPEN_INTENT_MS : CLOSE_GRACE_MS);
+    };
+    const enterDock = () => { if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current); };
+    const leaveDock = () => {
+        setHoveredTab(null);
+        clearTimers();
+        if (!pinned) closeTimerRef.current = window.setTimeout(closeMenu, CLOSE_GRACE_MS);
     };
 
     const addCard = useCallback((mode: CardMode) => {
@@ -162,9 +191,9 @@ export function BottomMenu() {
     // registered once instead of on every render.
     const toggleAIPanel = useStore(s => s.toggleAIPanel);
     const isAIPanelOpen = useStore(s => s.isAIPanelOpen);
-    const latestRef = useRef({ isSearchMode, addCard, openSearch, closeSearch, toggleAIPanel });
+    const latestRef = useRef({ isSearchMode, addCard, openSearch, closeSearch, toggleAIPanel, activeMenu });
     useEffect(() => {
-        latestRef.current = { isSearchMode, addCard, openSearch, closeSearch, toggleAIPanel };
+        latestRef.current = { isSearchMode, addCard, openSearch, closeSearch, toggleAIPanel, activeMenu };
     });
 
     useEffect(() => {
@@ -174,7 +203,9 @@ export function BottomMenu() {
             const latest = latestRef.current;
             if (e.key === 'b' && !mod && !e.altKey) {
                 e.preventDefault();
-                setActiveMenu(prev => (prev === 'blocks' ? null : 'blocks'));
+                const opening = latest.activeMenu !== 'blocks';
+                focusFirstRef.current = opening;
+                openMenu(opening ? 'blocks' : null, true);
             } else if (e.key === 'f' && mod) {
                 e.preventDefault();
                 if (latest.isSearchMode) latest.closeSearch();
@@ -190,7 +221,7 @@ export function BottomMenu() {
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+    }, [openMenu]);
 
     // The empty canvas's call to action adds a card on this same path.
     useEffect(() => {
@@ -204,186 +235,181 @@ export function BottomMenu() {
         if (!activeMenu && !isSearchMode) return;
         const handleClickOutside = (event: MouseEvent) => {
             if (menuRef.current?.contains(event.target as Node)) return;
-            setActiveMenu(null);
+            closeMenu();
             setIsSearchMode(false);
         };
         document.addEventListener('mousedown', handleClickOutside, true);
         return () => document.removeEventListener('mousedown', handleClickOutside, true);
-    }, [activeMenu, isSearchMode]);
+    }, [activeMenu, isSearchMode, closeMenu]);
 
-    // Arrow keys follow the visible two-column menu; Enter chooses the tile.
+    // Keyboard inside an open popover: arrows walk the entries in reading
+    // order, Escape closes; Enter/Space are the focused button's own click.
     useEffect(() => {
-        if (!activeMenu || highlightedIndex === null) return;
-        const last = (activeMenu === 'blocks' ? MENU_ITEMS : CARD_MODES).length - 1;
+        if (!activeMenu) return;
+        const items = () => Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('[data-menu-item]') ?? []);
+        if (focusFirstRef.current) {
+            focusFirstRef.current = false;
+            requestAnimationFrame(() => items()[0]?.focus());
+        }
         const handleKeyDown = (e: KeyboardEvent) => {
-            const move = (next: (index: number) => number) => {
-                e.preventDefault();
-                const nextIndex = Math.max(0, Math.min(last, next(highlightedIndex)));
-                setHighlightedIndex(nextIndex);
-                menuRef.current?.querySelectorAll<HTMLButtonElement>('[data-menu-item]')[nextIndex]?.focus();
-            };
-            switch (e.key) {
-                case 'Escape': e.preventDefault(); setActiveMenu(null); break;
-                case 'ArrowRight': move(i => i + 1); break;
-                case 'ArrowLeft': move(i => i - 1); break;
-                case 'ArrowDown': move(i => i + MENU_COLUMNS); break;
-                case 'ArrowUp': move(i => i - MENU_COLUMNS); break;
-                case 'Enter':
-                    // Buttons keep their native Enter action, especially Close and
-                    // the dock triggers. A bare B shortcut can still choose a tile.
-                    if (e.target instanceof HTMLElement && e.target.closest('button')) break;
-                    e.preventDefault();
-                    if (activeMenu === 'blocks') addBlock(MENU_ITEMS[highlightedIndex]);
-                    else addCard(CARD_MODES[highlightedIndex].mode);
-                    setActiveMenu(null);
-                    break;
-            }
+            if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
+            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+            if (!step) return;
+            const list = items();
+            if (!list.length) return;
+            e.preventDefault();
+            const current = list.indexOf(document.activeElement as HTMLButtonElement);
+            const next = current < 0 ? 0 : Math.max(0, Math.min(list.length - 1, current + step));
+            list[next].focus();
+            setPinned(true);
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [activeMenu, highlightedIndex, addBlock, addCard]);
+    }, [activeMenu, closeMenu]);
 
-    const cardModeItems = useMemo<RailMenuItem[]>(() => CARD_MODES.map(({ mode, label, desc, icon }) => ({
-        key: mode, label, description: desc, icon, onSelect: () => addCard(mode),
+    const cardModeTiles = useMemo<DockEntry[]>(() => CARD_MODES.map(({ mode, label, desc, hue }) => ({
+        key: mode, label, description: desc, icon: Plus, hue, art: <CardModeArt mode={mode} />,
+        onSelect: () => addCard(mode),
     })), [addCard]);
 
-    const blockItems = useMemo<RailMenuItem[]>(() => MENU_ITEMS.map((item) => ({
-        key: item.label,
-        label: item.label,
-        description: item.description,
-        icon: item.icon,
-        onSelect: () => addBlock(item),
-        onDragStart: (e: React.DragEvent) => startBlockDrag(e, item),
-    })), [addBlock]);
+    const blockMenu = useMemo(() => {
+        const entry = (item: MenuItem): DockEntry => ({
+            key: item.label,
+            label: item.label,
+            description: item.description,
+            icon: item.icon,
+            badge: FEATURED_BLOCKS[item.label]?.badge,
+            hue: FEATURED_BLOCKS[item.label]?.hue,
+            onSelect: () => addBlock(item),
+            onDragStart: (e: React.DragEvent) => startBlockDrag(e, item),
+        });
+        const tiles = MENU_ITEMS.filter(item => FEATURED_BLOCKS[item.label]).map(entry);
+        const rest = MENU_ITEMS.filter(item => !FEATURED_BLOCKS[item.label]);
+        const columns: DockColumn[] = [
+            { title: 'Writing', entries: rest.filter(item => WRITING_BLOCKS.has(item.label)).map(entry) },
+            { title: 'Layout & media', entries: rest.filter(item => !WRITING_BLOCKS.has(item.label)).map(entry) },
+        ];
+        return { tiles, columns };
+    }, [addBlock]);
 
     if (hasNodeSidePeekOpen) return null;
 
     // Search and edge editing occupy the same bottom lane as the command dock.
     const flyout = isSearchMode ? 'search' : hasSelectedEdges ? 'edge' : null;
+    // The lit tab: whatever the pointer is on, else the open popover's tab,
+    // else the primary action.
+    const litTab: TabId = hoveredTab
+        ?? (activeMenu === 'blocks' ? 'blocks' : activeMenu === 'addNoteModes' ? 'new' : 'new');
+
+    // Pure data; clicks go through clickTab so render never touches refs.
+    const tabs: { id: TabId; label: string; icon: React.ElementType; aria: string; tooltip: string; menu?: MenuId; active?: boolean }[] = [
+        { id: 'search', label: 'Search', icon: Search, aria: 'Search notes', tooltip: 'Ctrl+F' },
+        { id: 'new', label: 'New card', icon: Plus, aria: 'Add new note card', tooltip: 'Ctrl+N', menu: 'addNoteModes' },
+        { id: 'blocks', label: 'Blocks', icon: LayoutGrid, aria: 'Browse blocks', tooltip: 'B', menu: 'blocks' },
+        { id: 'ai', label: 'Ask AI', icon: Sparkles, aria: isAIPanelOpen ? 'Close AI assistant' : 'Open AI assistant', tooltip: 'Ctrl+J', active: isAIPanelOpen },
+    ];
+    function clickTab(id: TabId) {
+        clearTimers();
+        if (id === 'search') openSearch();
+        else if (id === 'new') { closeMenu(); addCard('expanded'); }
+        else if (id === 'blocks') openMenu(activeMenu === 'blocks' && pinned ? null : 'blocks', true);
+        else toggleAIPanel();
+    }
 
     return (
         // data-app-menu marks the dock as chrome, not canvas: side panels' click-away
         // handlers skip it, so pressing a rail button never closes a panel under it.
-        <div className={`${styles.railLayer} ${styles.dockBottom}`} data-app-menu ref={menuRef}>
+        <div
+            className={`${styles.railLayer} ${styles.dockBottom}`}
+            data-app-menu
+            ref={menuRef}
+            onPointerEnter={enterDock}
+            onPointerLeave={leaveDock}
+        >
             {flyout !== 'edge' && (
                 <div className={styles.railRow}>
-                    <div className={styles.sideRail}>
-                        <div className={styles.railContents}>
-                            <button className={styles.commandBtn} onClick={openSearch} data-tooltip="Search · Ctrl+F" data-tooltip-position="top" aria-label="Search notes">
-                                <Search size={20} aria-hidden="true" />
-                            </button>
-
-                            <div
-                                className={styles.createGroup}
-                                onMouseEnter={() => {
-                                    clearHoverTimer();
-                                    hoverTimeoutRef.current = window.setTimeout(() => openMenu('addNoteModes'), MODES_HOVER_DELAY_MS);
+                    <nav className={styles.track} aria-label="Canvas commands">
+                        {tabs.map(tab => (
+                            <button
+                                key={tab.id}
+                                type="button"
+                                className={`${styles.tab} ${litTab === tab.id ? styles.tabLit : ''} ${tab.active ? styles.tabActive : ''}`}
+                                aria-label={tab.aria}
+                                aria-pressed={tab.id === 'ai' ? isAIPanelOpen : undefined}
+                                aria-haspopup={tab.menu ? 'true' : undefined}
+                                aria-expanded={tab.menu ? activeMenu === tab.menu : undefined}
+                                aria-controls={tab.menu ? 'canvas-command-menu' : undefined}
+                                data-tooltip={tab.tooltip}
+                                data-tooltip-position="top"
+                                onPointerEnter={() => hoverTab(tab.id)}
+                                onFocus={() => setHoveredTab(tab.id)}
+                                onBlur={() => setHoveredTab(null)}
+                                onKeyDown={(e) => {
+                                    // ArrowUp opens a tab's popover from the keyboard.
+                                    if (e.key === 'ArrowUp' && tab.menu) {
+                                        e.preventDefault();
+                                        focusFirstRef.current = true;
+                                        openMenu(tab.menu, true);
+                                    }
                                 }}
-                                onMouseLeave={clearHoverTimer}
+                                onClick={() => clickTab(tab.id)}
                             >
-                                <button
-                                    type="button"
-                                    className={styles.createBtn}
-                                    aria-label="Add new note card"
-                                    data-tooltip="New card · Ctrl+N"
-                                    data-tooltip-position="top"
-                                    onClick={() => {
-                                        clearHoverTimer();
-                                        setActiveMenu(null);
-                                        addCard('expanded');
-                                    }}
-                                >
-                                    <Plus size={20} aria-hidden="true" />
-                                </button>
-                                <button
-                                    type="button"
-                                    className={`${styles.modeBtn} ${activeMenu === 'addNoteModes' ? styles.commandBtnActive : ''}`}
-                                    onClick={() => {
-                                        clearHoverTimer();
-                                        openMenu(activeMenu === 'addNoteModes' ? null : 'addNoteModes');
-                                    }}
-                                    data-tooltip="Choose card view"
-                                    data-tooltip-position="top"
-                                    aria-label="Choose card type"
-                                    aria-expanded={activeMenu === 'addNoteModes'}
-                                    aria-controls="canvas-command-menu"
-                                >
-                                    <ChevronDown size={16} aria-hidden="true" />
-                                </button>
-                            </div>
-
-                            <div className={styles.separator} />
-
-                            <button
-                                className={`${styles.commandBtn} ${activeMenu === 'blocks' ? styles.commandBtnActive : ''}`}
-                                onClick={() => openMenu(activeMenu === 'blocks' ? null : 'blocks')}
-                                data-tooltip="Blocks · B"
-                                data-tooltip-position="top"
-                                aria-label="Browse blocks"
-                                aria-expanded={activeMenu === 'blocks'}
-                                aria-controls="canvas-command-menu"
-                            >
-                                <LayoutGrid size={20} aria-hidden="true" />
+                                <tab.icon size={20} aria-hidden="true" className={styles.tabIcon} />
+                                <span className={styles.tabLabel} aria-hidden="true"><span>{tab.label}</span></span>
                             </button>
-
-                            <div className={styles.separator} />
-
-                            <button
-                                className={`${styles.commandBtn} ${styles.aiBtn} ${isAIPanelOpen ? styles.commandBtnActive : ''}`}
-                                onClick={toggleAIPanel}
-                                data-tooltip="Ask AI · Ctrl+J"
-                                data-tooltip-position="top"
-                                aria-label={isAIPanelOpen ? 'Close AI assistant' : 'Open AI assistant'}
-                                aria-pressed={isAIPanelOpen}
-                            >
-                                <Sparkles size={20} aria-hidden="true" />
-                            </button>
-                        </div>
-                    </div>
+                        ))}
+                    </nav>
                 </div>
             )}
 
             {activeMenu && flyout !== 'edge' && (
-                <RailMenu
-                    title={activeMenu === 'blocks' ? 'Add a block' : 'Choose a card view'}
-                    description={activeMenu === 'blocks' ? 'Click to add, or drag onto the canvas' : 'Choose how the new card appears'}
-                    isOpen
-                    onClose={() => setActiveMenu(null)}
-                    items={activeMenu === 'blocks' ? blockItems : cardModeItems}
-                    columns={MENU_COLUMNS}
-                    highlightedIndex={highlightedIndex}
-                />
+                activeMenu === 'blocks' ? (
+                    <DockPopover
+                        label="Add a block"
+                        tiles={blockMenu.tiles}
+                        columns={blockMenu.columns}
+                        footer={{ icon: Plus, title: 'New card', hint: 'Ctrl+N — tip: drag any block above onto the canvas', action: 'Create', onClick: () => { closeMenu(); addCard('expanded'); } }}
+                        onClose={closeMenu}
+                    />
+                ) : (
+                    <DockPopover
+                        label="Choose a card view"
+                        tiles={cardModeTiles}
+                        footer={{ icon: LayoutGrid, title: 'Blocks', hint: 'Headings, to-dos, tables, media and AI blocks', action: 'Browse', onClick: () => openMenu('blocks', true) }}
+                        onClose={closeMenu}
+                    />
+                )
             )}
 
-                {flyout === 'search' ? (
-                    <div className={`${styles.flyout} ${styles.searchContainer}`}>
-                        <SearchResults query={searchQuery} onClose={closeSearch} />
-                        <Search size={20} className={styles.searchGlyph} aria-hidden="true" />
-                        <input
-                            type="text"
-                            className={styles.searchInput}
-                            placeholder="Search your notes"
-                            aria-label="Search your notes"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Escape') {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    closeSearch();
-                                }
-                            }}
-                            autoFocus
-                        />
-                        <button className={styles.closeSearchBtn} onClick={closeSearch} title="Close Search" aria-label="Close search">
-                            <X size={16} aria-hidden="true" />
-                        </button>
-                    </div>
-                ) : flyout === 'edge' ? (
-                    <div className={`${styles.flyout} ${styles.selectionIsland}`}>
-                        <EdgeEditingToolbar />
-                    </div>
-                ) : null}
+            {flyout === 'search' ? (
+                <div className={`${styles.flyout} ${styles.searchContainer}`}>
+                    <SearchResults query={searchQuery} onClose={closeSearch} />
+                    <Search size={20} className={styles.searchGlyph} aria-hidden="true" />
+                    <input
+                        type="text"
+                        className={styles.searchInput}
+                        placeholder="Search your notes"
+                        aria-label="Search your notes"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                closeSearch();
+                            }
+                        }}
+                        autoFocus
+                    />
+                    <button className={styles.closeSearchBtn} onClick={closeSearch} title="Close Search" aria-label="Close search">
+                        <X size={16} aria-hidden="true" />
+                    </button>
+                </div>
+            ) : flyout === 'edge' ? (
+                <div className={`${styles.flyout} ${styles.selectionIsland}`}>
+                    <EdgeEditingToolbar />
+                </div>
+            ) : null}
 
             {/* Keep contextual actions warm while a tiny child owns the selection
                 subscription. Search and edge editing use the same lane, so they

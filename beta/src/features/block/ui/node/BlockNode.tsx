@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Handle, Position, type NodeProps, useConnection } from '@xyflow/react';
+import { Handle, Position, type NodeProps } from '@xyflow/react';
 import { StickyNote } from '../../../../shared/icons';
 import { ResizeArc } from '../../../../shared/ui/graphics/ResizeArc';
 import { BlockEditor } from '../../../editor/ui/surface/BlockEditor';
@@ -22,7 +22,6 @@ import styles from './BlockNode.module.css';
 
 const cx = (...classes: (string | false | undefined)[]) => classes.filter(Boolean).join(' ');
 
-const selectConnecting = (c: { inProgress: boolean }) => c.inProgress;
 
 /* The whole node accepts an incoming link. Inline, because it has to beat
    React Flow's own positioning of a top handle. */
@@ -34,7 +33,6 @@ const FULL_TARGET_HANDLE: CSSProperties = {
 /** A single block living directly on the canvas, without a card around it. */
 export const BlockNode = memo(({ id, data, selected }: NodeProps<NoteNode>) => {
     // Only whether a link is being drawn, not every pointer move while it is.
-    const isConnecting = useConnection(selectConnecting);
     const updateNodeData = useStore((s) => s.updateNodeData);
     const isMultiSelected = useStore((s) => s.selectedCanvasNodeIds.size > 1 && s.selectedCanvasNodeIds.has(id));
     // Narrow selectors: a block re-renders only when ITS drop-target status
@@ -220,15 +218,6 @@ export const BlockNode = memo(({ id, data, selected }: NodeProps<NoteNode>) => {
                 isConnectableStart={false}
                 style={FULL_TARGET_HANDLE}
             />
-            {!isConnecting && (
-                <Handle
-                    type="source"
-                    position={Position.Right}
-                    className={styles.topRightHandle}
-                    isConnectableEnd={false}
-                    id="out"
-                />
-            )}
 
             {(isResizable || isColumns || isStandardBlock || isSingleTable) && (
                 <div

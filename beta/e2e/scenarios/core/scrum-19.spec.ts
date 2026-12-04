@@ -54,8 +54,12 @@ test.describe('SCRUM-19 card lifecycle', () => {
         parent.data = { ...parent.data, content: [] };
         await seedCanvasState(page, [parent]);
         const node = nodeById(page, parent.id);
-        await node.hover();
-        await node.getByRole('button', { name: 'Open card', exact: true }).click();
+        // The toolbar is a hover reveal. Under parallel load a re-render can land
+        // between hover and click, so re-hover like a moving pointer would.
+        await expect(async () => {
+            await node.hover();
+            await node.getByRole('button', { name: 'Open card', exact: true }).click({ timeout: 2_000 });
+        }).toPass({ timeout: 15_000 });
         await expect(page.getByRole('button', { name: 'Container 0', exact: true })).toBeVisible();
         await addNote(page, 'Nested new card');
         const state = await waitForCanvasState(page, s => Boolean(nodeByLabel(s, 'Nested new card')), 'nested creation');

@@ -136,6 +136,60 @@ export async function deleteChat(id: string): Promise<void> {
     }
 }
 
+/** Every stored conversation, for the portable backup. Transient rendering
+ * state (a streaming preview) is dropped: it is never a saved artifact. */
+export async function exportChats(): Promise<AIChatSession[]> {
+    // Never create the database just to read it: recovery exports promise no writes.
+    if (typeof indexedDB.databases === 'function' && !(await indexedDB.databases()).some(d => d.name === DB_NAME)) return [];
+    const db = await openDb();
+    try {
+        const all = await new Promise<AIChatSession[]>((resolve, reject) => {
+            const request = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll();
+            request.onsuccess = () => resolve((request.result as AIChatSession[]) ?? []);
+            request.onerror = () => reject(request.error ?? new Error('Chat read failed.'));
+        });
+        return all.filter(c => c && Array.isArray(c.messages)).map(chat => ({
+            ...chat,
+            messages: chat.messages.map(m => (m.role === 'assistant' && m.intelligentUIPreview
+                ? (({ intelligentUIPreview: _preview, ...rest }) => rest)(m) as AIMessage : m)),
+        }));
+    } finally {
+        db.close();
+    }
+}
+
+/**
+ * Restore conversations from a backup without touching unrelated ones: chats
+ * are matched by id, and when both sides hold the same chat the more recently
+ * updated copy wins. One transaction, so a failure writes nothing.
+ * Returns how many conversations were added or updated.
+ */
+export async function importChats(chats: AIChatSession[]): Promise<number> {
+    if (chats.length === 0) return 0;
+    const db = await openDb();
+    try {
+        return await new Promise<number>((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            let written = 0;
+            for (const chat of chats) {
+                const existing = store.get(chat.id);
+                existing.onsuccess = () => {
+                    const current = existing.result as AIChatSession | undefined;
+                    if (current && current.updatedAt >= chat.updatedAt) return;
+                    store.put(chat);
+                    written++;
+                };
+            }
+            tx.oncomplete = () => resolve(written);
+            tx.onerror = () => reject(tx.error ?? new Error('Chat restore failed.'));
+            tx.onabort = () => reject(tx.error ?? new Error('Chat restore aborted.'));
+        });
+    } finally {
+        db.close();
+    }
+}
+
 /** Drop the oldest sessions once the cap is exceeded. */
 export async function pruneChats(keep = MAX_STORED_CHATS): Promise<void> {
     const summaries = await listChats();

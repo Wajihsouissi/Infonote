@@ -31,14 +31,24 @@ const sniffDelimiter = (text: string): string => {
     return semicolons > commas ? ';' : ',';
 };
 
-export function parseDelimited(text: string, delimiter = sniffDelimiter(text)): Table {
+export function parseDelimited(input: string, delimiter = sniffDelimiter(input)): Table {
+    // Excel prefixes UTF-8 exports with a byte-order mark; it is not data.
+    const text = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input;
     const rows: string[][] = [];
+    // Rows past the cap are counted with the same quote-aware rules (a quoted
+    // newline is not a new row), so "N more rows" is exact. Blank lines are not rows.
+    let overflow = 0;
     let row: string[] = [];
     let field = '';
     let quoted = false;
 
     const endField = () => { row.push(field); field = ''; };
-    const endRow = () => { endField(); rows.push(row); row = []; };
+    const endRow = () => {
+        endField();
+        if (rows.length <= MAX_ROWS) rows.push(row);
+        else if (row.some(c => c !== '')) overflow++;
+        row = [];
+    };
 
     for (let i = 0; i < text.length; i++) {
         const ch = text[i];
@@ -54,11 +64,7 @@ export function parseDelimited(text: string, delimiter = sniffDelimiter(text)): 
         if (ch === '"' && field === '') { quoted = true; continue; }
         if (ch === delimiter) { endField(); continue; }
         if (ch === '\r') continue;
-        if (ch === '\n') {
-            endRow();
-            if (rows.length > MAX_ROWS) break;
-            continue;
-        }
+        if (ch === '\n') { endRow(); continue; }
         field += ch;
     }
     // A file with no trailing newline still has a last row.
@@ -71,10 +77,5 @@ export function parseDelimited(text: string, delimiter = sniffDelimiter(text)): 
     const width = rows.reduce((max, r) => Math.max(max, r.length), 0);
     const pad = (r: string[]) => (r.length === width ? r : [...r, ...Array(width - r.length).fill('')]);
 
-    const total = text.split('\n').filter((l) => l.trim() !== '').length;
-    return {
-        header: pad(header),
-        rows: body.map(pad),
-        truncated: Math.max(0, total - rows.length),
-    };
+    return { header: pad(header), rows: body.map(pad), truncated: overflow };
 }

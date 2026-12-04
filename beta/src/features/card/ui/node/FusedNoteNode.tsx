@@ -1,5 +1,5 @@
 import { memo, useCallback, useRef } from 'react';
-import { Handle, Position, type NodeProps, useReactFlow, useConnection } from '@xyflow/react';
+import { Handle, Position, type NodeProps, useReactFlow } from '@xyflow/react';
 import { StickyNote } from '../../../../shared/icons';
 import { BlockEditor } from '../../../editor/ui/surface/BlockEditor';
 import { CanvasNodeBody } from './CanvasNodeBody';
@@ -15,11 +15,9 @@ import { LinkTargetOverlay } from '../../../canvas/ui/overlays/LinkTargetOverlay
 import { ResizeArc } from '../../../../shared/ui/graphics/ResizeArc';
 
 import { v4 as uuidv4 } from 'uuid';
-const selectConnecting = (connection: { inProgress: boolean }) => connection.inProgress;
 
 export const FusedNoteNode = memo(({ id, data, selected }: NodeProps<FusedNoteNodeType>) => {
     const { getViewport } = useReactFlow();
-    const isConnecting = useConnection(selectConnecting);
     const updateNodeData = useStore(s => s.updateNodeData);
     const updateNode = useStore(s => s.updateNode);
     const isMultiSelected = useStore(s => s.selectedCanvasNodeIds.size > 1 && s.selectedCanvasNodeIds.has(id));
@@ -315,10 +313,6 @@ export const FusedNoteNode = memo(({ id, data, selected }: NodeProps<FusedNoteNo
                 id="in"
                 style={{ top: '50%', left: '50%', width: '100%', height: '100%', border: 'none', background: 'transparent', transform: 'translate(-50%, -50%)', zIndex: -1 }}
             />
-            {/* Visible top-right source handle (drag connections out from here) */}
-            {!isConnecting && (
-                <Handle type="source" position={Position.Top} className={styles.handle} isConnectableEnd={false} id="out" />
-            )}
 
 
         </div>

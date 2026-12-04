@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '../../shared/ui/controls/button/Button';
 import { LOCAL_WORKSPACE_KEY, loadLocalWorkspace, readLocalWorkspaceSummary, type LocalWorkspaceSummary } from '../../services/storage/workspace/LocalWorkspaceStore';
 import { downloadGraphBackup } from '../../services/storage/workspace/backupExport';
+import { exportChats } from '../../services/storage/chat/AIChatStore';
 import { storedFolderBinding, type FolderBinding } from '../../services/storage/workspace/folderBinding';
 import styles from './RecoveryPage.module.css';
 
@@ -35,8 +36,10 @@ export function RecoveryPage() {
         try {
             const graph = await loadLocalWorkspace(LOCAL_WORKSPACE_KEY);
             if (!graph) throw new Error('No saved browser workspace was found. Your folder files were not changed.');
-            const name = await downloadGraphBackup(graph);
-            setNotice(`Backup prepared: ${name}`);
+            // Best effort: a broken chat database must never block saving the graph.
+            const chats = await exportChats().catch(() => null);
+            const name = await downloadGraphBackup(graph, chats ?? []);
+            setNotice(`Backup prepared: ${name}${chats ? '' : ' (AI conversations could not be read and are not included)'}`);
         } catch (cause) { setError(message(cause)); }
         finally { setBusy(null); }
     };

@@ -4,13 +4,15 @@ import { collectNodeAssetIds } from '../../assets/nodeAssetRefs';
 import { assetBlob, getAsset } from '../../assets/assetStore';
 import { recoverRepeatedContent } from './repeatedContentRecovery';
 import type { Block } from '../../../features/editor/types';
+import type { AIChatSession } from '../chat/AIChatStore';
 
 interface BackupGraph { nodes: AppNode[]; edges: Edge[] }
 
 export const BACKUP_FORMAT = 'chnk-it-backup';
-export const BACKUP_VERSION = 1;
+/** 1: graph + files. 2: also the local AI conversations (SCRUM-63). */
+export const BACKUP_VERSION = 2;
 
-interface BackupAsset {
+export interface BackupAsset {
     id: string;
     name: string;
     mime: string;
@@ -25,6 +27,8 @@ export interface WorkspaceBackup {
     nodes: AppNode[];
     edges: Edge[];
     assets: BackupAsset[];
+    /** Local AI conversations, with their owner. Absent in version-1 backups. */
+    chats?: AIChatSession[];
 }
 
 async function blobToBase64(blob: Blob): Promise<string> {
@@ -40,7 +44,7 @@ async function blobToBase64(blob: Blob): Promise<string> {
 }
 
 /** Build a backup of what is on screen right now. */
-export async function createGraphBackup({ nodes, edges }: BackupGraph): Promise<WorkspaceBackup> {
+export async function createGraphBackup({ nodes, edges }: BackupGraph, chats: AIChatSession[] = []): Promise<WorkspaceBackup> {
     // Recovery export reads raw saved rows, bypassing graph hydration. Preserve
     // corrupt repetitions losslessly without expanding a multi-GB JSON string.
     nodes = nodes.map(node => {
@@ -76,12 +80,13 @@ export async function createGraphBackup({ nodes, edges }: BackupGraph): Promise<
         nodes,
         edges,
         assets,
+        chats,
     };
 }
 
 /** Hand the browser a file to save. */
-export async function downloadGraphBackup(graph: BackupGraph): Promise<string> {
-    return downloadPreparedBackup(await createGraphBackup(graph));
+export async function downloadGraphBackup(graph: BackupGraph, chats: AIChatSession[] = []): Promise<string> {
+    return downloadPreparedBackup(await createGraphBackup(graph, chats));
 }
 
 export function downloadPreparedBackup(backup: WorkspaceBackup): string {

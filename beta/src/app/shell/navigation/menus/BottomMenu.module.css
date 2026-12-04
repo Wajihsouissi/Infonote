@@ -1,4 +1,5 @@
-/* Canvas command dock, using the existing charcoal/coral surface tokens. */
+/* Canvas command dock: a frosted pill tab bar (design-system §8 glass frame).
+   The lit tab widens into a coral pill with its label; the rest are icons. */
 .railLayer {
     position: absolute;
     z-index: 45;
@@ -30,36 +31,119 @@
 
 .railRow > * { pointer-events: auto; }
 
-.sideRail,
+/* ---- the track: frosted rim, squircle pill ---- */
+.track {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: max-content;
+    /* Hugs the tabs: an even, slim rim on every side — no tall top padding. */
+    padding: 4px;
+    border: 1px solid var(--frame-rim-border);
+    border-radius: calc(var(--dock-button-size) / 2 + 5px);
+    background: var(--frame-rim-bg);
+    -webkit-backdrop-filter: var(--frame-blur);
+    backdrop-filter: var(--frame-blur);
+    box-shadow: var(--frame-rim-highlight), var(--frame-shadow);
+    box-sizing: border-box;
+}
+
+/* ---- tabs: icon-only until lit ---- */
+.tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    height: var(--dock-button-size);
+    min-width: var(--dock-button-size);
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--dock-button-size) / 2) !important;
+    background: transparent;
+    color: var(--text-faint);
+    font-size: 0.88rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition:
+        background-color 220ms var(--ease-rise),
+        border-color 220ms var(--ease-rise),
+        color 160ms ease,
+        padding 260ms var(--ease-rise),
+        transform var(--transition-fast);
+}
+
+.tabIcon {
+    flex: none;
+    transition: color 160ms ease, transform 220ms var(--ease-rise);
+}
+
+.tab:hover { color: var(--text-main); }
+.tab:active { transform: scale(0.97); }
+
+/* The label folds to zero width and unfolds when its tab is lit. */
+.tabLabel {
+    display: grid;
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition: grid-template-columns 260ms var(--ease-rise), opacity 160ms ease, margin 260ms var(--ease-rise);
+}
+
+.tabLabel > span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ---- the lit pill ---- */
+.tabLit {
+    padding: 0 16px 0 12px;
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 6px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.tabLit:hover { color: var(--on-accent); }
+
+.tabLit .tabLabel {
+    grid-template-columns: 1fr;
+    margin-left: 7px;
+    opacity: 1;
+}
+
+/* Open AI panel: an accent icon and a small mark, without stealing the pill. */
+.tabActive:not(.tabLit) .tabIcon { color: var(--accent-ink); }
+.tabActive:not(.tabLit)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-50%);
+}
+
+.tab:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Lit tabs already show their name; the tooltip carries only the shortcut. */
+.tab[aria-expanded='true']::before { opacity: 0; visibility: hidden; }
+
+/* ---- flyouts sharing the lane (search, selection, edge) ---- */
 .flyout {
-    border: 1px solid var(--line-strong);
-    background: var(--bg-raised);
-    box-shadow: var(--elev-2);
+    border: 1px solid var(--frame-rim-border);
+    background: var(--frame-inner-bg);
+    box-shadow: var(--frame-inner-highlight), var(--frame-shadow);
     color: var(--text-main);
 }
 
-.sideRail {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    min-width: 0;
-    min-height: var(--dock-height);
-    padding: max(4px, var(--dock-padding));
-    border-radius: var(--toolbar-radius);
-    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
-}
-
-.sideRail:hover { box-shadow: var(--elev-3); }
-
-.railContents {
-    display: flex;
-    align-items: center;
-    gap: max(4px, calc(var(--dock-gap) * 0.5));
-    min-width: 0;
-}
-
-.commandBtn,
-.modeBtn,
 .closeSearchBtn {
     position: relative;
     display: inline-flex;
@@ -74,116 +158,12 @@
     background: transparent;
     color: var(--text-soft);
     cursor: pointer;
-    transition:
-        background-color var(--transition-fast),
-        border-color var(--transition-fast),
-        color var(--transition-fast),
-        transform var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.commandBtn svg,
-.modeBtn svg,
-.closeSearchBtn svg { flex: none; }
+.closeSearchBtn:hover { background: var(--hover-wash); color: var(--text-main); }
+.closeSearchBtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
-.commandBtn:hover,
-.modeBtn:hover,
-.closeSearchBtn:hover {
-    background: var(--hover-wash);
-    color: var(--text-main);
-    transform: translateY(-1px);
-}
-
-.commandBtn:active,
-.modeBtn:active,
-.closeSearchBtn:active { transform: scale(0.97); }
-
-.commandBtnActive,
-.commandBtnActive:hover {
-    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
-    background: var(--active-wash);
-    color: var(--text-main);
-}
-
-.commandBtnActive svg { color: var(--accent); }
-
-.commandBtn:focus-visible,
-.modeBtn:focus-visible,
-.createBtn:focus-visible,
-.closeSearchBtn:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-}
-
-.commandBtn[data-tooltip]:focus-visible::before,
-.modeBtn[data-tooltip]:focus-visible::before,
-.createBtn[data-tooltip]:focus-visible::before {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
-
-.commandBtn[aria-expanded='true']::before,
-.modeBtn[aria-expanded='true']::before {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.separator {
-    flex: none;
-    width: 1px;
-    height: 22px;
-    margin: 0 3px;
-    background: var(--line-strong);
-}
-
-.createGroup {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-    height: var(--dock-primary-size);
-    padding-right: 3px;
-    border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
-    border-radius: var(--r-surface);
-    background: var(--accent-dim);
-}
-
-.createBtn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    height: calc(var(--dock-primary-size) - 2px);
-    min-width: calc(var(--dock-primary-size) - 2px);
-    padding: 0;
-    border: 0;
-    border-radius: calc(var(--r-surface) - 1px) !important;
-    background: var(--accent);
-    box-shadow: var(--elev-1);
-    color: var(--on-accent);
-    cursor: pointer;
-    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
-}
-
-.createBtn:hover {
-    box-shadow: var(--elev-2);
-    transform: translateY(-1px);
-}
-
-.createBtn:active { transform: scale(0.97); }
-
-.modeBtn {
-    height: calc(var(--dock-primary-size) - 8px);
-    min-width: calc(var(--dock-primary-size) - 8px);
-    padding: 0;
-    border-radius: var(--r-control) !important;
-    color: var(--accent-ink);
-}
-
-.modeBtn:hover { color: var(--text-main); }
-.modeBtn[aria-expanded='true'] svg { transform: rotate(180deg); }
-
-.aiBtn svg { color: var(--accent); }
 
 .flyout {
     display: flex;
@@ -267,18 +247,16 @@
 
 @media (max-width: 560px) {
     .dockBottom { max-width: calc(100% - 16px); }
-    .sideRail { padding: 5px; }
-    .railContents { gap: 2px; }
-    .separator { height: 18px; margin: 0 2px; }
-    .createBtn { width: calc(var(--dock-primary-size) - 2px); }
+    .tab { padding: 0 8px; }
+    .tabLit { padding: 0 12px 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .railLayer > .contextualToolbar,
     .railLayer > .railRow,
-    .commandBtn,
-    .modeBtn,
-    .createBtn,
+    .tab,
+    .tabLabel,
+    .tabIcon,
     .closeSearchBtn { transition: none; transform: none; }
     .railLayer > .contextualToolbar,
     .railLayer > .contextualToolbarActive { transform: translateX(-50%); }

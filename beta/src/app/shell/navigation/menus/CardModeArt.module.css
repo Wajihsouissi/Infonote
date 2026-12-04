@@ -1,0 +1,101 @@
+/* Card-view schematics for the dock popover tiles. Sized in % of the tile so
+   they scale with it; colour comes from the tile hue and the theme lines. */
+
+.card,
+.iconCard,
+.titleBar,
+.folderBody {
+    background: var(--bg-card);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.card {
+    width: 46%;
+    height: 72%;
+    display: flex;
+    flex-direction: column;
+    gap: 7%;
+    padding: 8% 9%;
+    border-radius: var(--r-control);
+    box-sizing: border-box;
+}
+
+.medium { width: 62%; height: 46%; }
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 6%;
+    margin-bottom: 4%;
+}
+
+.dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--tile-hue);
+}
+
+.line {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--text-soft);
+    opacity: 0.85;
+}
+
+.text {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--text-faint);
+    opacity: 0.55;
+}
+
+.iconCard {
+    width: 34%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-md);
+}
+
+.glyph {
+    width: 38%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--tile-hue);
+}
+
+.folder {
+    position: relative;
+    width: 50%;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.folderTab {
+    width: 40%;
+    height: 16%;
+    border-radius: 4px 4px 0 0;
+    background: color-mix(in srgb, var(--tile-hue) 70%, var(--bg-card));
+}
+
+.folderBody {
+    flex: 1;
+    border-radius: 0 6px 6px 6px;
+    border-top: 3px solid var(--tile-hue);
+}
+
+.titleBar {
+    width: 64%;
+    height: 18%;
+    display: flex;
+    align-items: center;
+    gap: 6%;
+    padding: 0 7%;
+    border-radius: var(--r-control);
+    box-sizing: border-box;
+}

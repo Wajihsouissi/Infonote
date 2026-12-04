@@ -1,0 +1,237 @@
+/* Dock popover — design-system §8 glass frame: a frosted rim (--frame-rim-*)
+   holding a solid inner panel (--frame-inner-*) and a footer strip. Text only
+   ever sits on the solid layers. */
+
+.popover {
+    width: min(620px, calc(100vw - 24px));
+    max-height: min(72vh, 640px);
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--frame-pad);
+    padding: var(--frame-pad);
+    border: 1px solid var(--frame-rim-border);
+    border-radius: var(--r-panel);
+    background: var(--frame-rim-bg);
+    -webkit-backdrop-filter: var(--frame-blur);
+    backdrop-filter: var(--frame-blur);
+    box-shadow: var(--frame-rim-highlight), var(--frame-shadow);
+    color: var(--text-main);
+    transform-origin: 50% 100%;
+    animation: popoverEnter 180ms var(--ease-rise) both;
+}
+
+.panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    border: 1px solid var(--frame-inner-border);
+    border-radius: calc(var(--r-panel) - var(--frame-pad));
+    background: var(--frame-inner-bg);
+    box-shadow: var(--frame-inner-highlight);
+}
+
+/* ---- visual tiles ---- */
+.tiles {
+    display: grid;
+    gap: 8px;
+}
+
+.tile {
+    --tile-hue: var(--accent);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.tile[draggable='true'] { cursor: grab; }
+
+.tileArt {
+    position: relative;
+    display: grid;
+    place-items: center;
+    /* Wide and short: the art reads at a glance without costing height. */
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    border: 1px solid var(--frame-inner-border);
+    border-radius: var(--r-surface);
+    background:
+        radial-gradient(120% 90% at 30% 0%, color-mix(in srgb, var(--tile-hue) 34%, transparent), transparent 70%),
+        var(--frame-tile-bg);
+    color: var(--tile-hue);
+    transition: transform 220ms var(--ease-rise), border-color var(--transition-fast), box-shadow 220ms var(--ease-rise);
+}
+
+.tile:hover .tileArt,
+.tile:focus-visible .tileArt {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--tile-hue) 45%, var(--frame-inner-border));
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--tile-hue) 18%, transparent);
+}
+
+.tile:active .tileArt { transform: scale(0.98); }
+
+.tile:focus-visible { outline: none; }
+.tile:focus-visible .tileArt { box-shadow: var(--focus-ring); }
+
+.tileLabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+/* ---- columns: every entry visible, two across, no scrolling ---- */
+.columns {
+    display: grid;
+    gap: 4px 16px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--frame-inner-border);
+}
+
+.column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.columnTitle {
+    margin: 0 0 2px;
+    padding: 0 8px;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.columnGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--r-control);
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+}
+
+.row[draggable='true'] { cursor: grab; }
+
+.rowIcon {
+    flex: none;
+    color: var(--text-faint);
+    transition: color var(--transition-fast);
+}
+
+.rowLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.row:hover,
+.row:focus-visible {
+    background: var(--hover-wash);
+    outline: none;
+}
+
+.row:hover .rowIcon,
+.row:focus-visible .rowIcon { color: var(--accent-ink); }
+
+/* ---- badge ---- */
+.badge {
+    flex: none;
+    padding: 1px 7px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: var(--radius-pill);
+    background: var(--accent-dim);
+    color: var(--accent-ink);
+    font-size: 0.64rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ---- footer strip: a second solid layer inside the rim ---- */
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--frame-inner-border);
+    border-radius: calc(var(--r-panel) - var(--frame-pad));
+    background: var(--frame-inner-bg);
+    box-shadow: var(--frame-inner-highlight);
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+}
+
+.footerIcon { flex: none; color: var(--accent-ink); }
+.footerTitle { flex: none; font-size: 0.82rem; font-weight: 650; }
+
+.footerHint {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.footerAction {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footer:hover .footerAction,
+.footer:focus-visible .footerAction { color: var(--text-main); transform: translateX(2px); }
+.footer:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@keyframes popoverEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 640px) {
+    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .columns { grid-template-columns: 1fr !important; }
+    .columnGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footerHint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popover { animation: none; }
+    .tileArt, .footerAction { transition: none; }
+}

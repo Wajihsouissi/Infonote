@@ -127,6 +127,10 @@
     max-width: 100%;
     padding: 3px;
     background: color-mix(in srgb, var(--bg-card) 88%, var(--shell-bg));
+    /* §8 frame edge: the chip floats over cards of the same charcoal, and
+       without a rim and shadow it melted into whatever text sat behind it. */
+    border: 1px solid var(--frame-rim-border);
+    box-shadow: var(--frame-rim-highlight), 0 4px 14px rgba(0, 0, 0, 0.28);
     border-radius: var(--r-md);
     corner-shape: var(--corner-smooth);
 }

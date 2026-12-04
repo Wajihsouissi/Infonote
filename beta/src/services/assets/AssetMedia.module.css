@@ -32,16 +32,22 @@
     .pending::after { animation: none; }
 }
 
-/* The reference resolved to nothing — the bytes are not on this device and
-   could not be fetched. Says so rather than showing a broken-image glyph. */
+/* The bytes are missing from this device, or present but undecodable. Says
+   so rather than showing a broken-image glyph or a silent black player. */
 .missing {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 56px;
+    /* Close to a media node's 100px floor, so a failed video fills its frame
+       instead of leaving an empty band inside the selection ring. */
+    min-height: 96px;
     padding: 12px;
-    background: var(--hover-wash);
-    border: 1px dashed var(--line);
+    /* Solid, not a wash: on the canvas it can sit over other cards, and a
+       translucent fill let them bleed through the message. !important because
+       the placeholder carries the media's own class for sizing, and media
+       classes force a transparent background with !important. */
+    background: color-mix(in srgb, var(--text-faint) 7%, var(--bg-card)) !important;
+    border: 1px dashed var(--line-strong);
     border-radius: var(--media-radius);
     color: var(--text-faint);
     font-size: 0.8125rem;

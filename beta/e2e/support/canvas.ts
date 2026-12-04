@@ -94,7 +94,15 @@ export async function nodeId(node: Locator): Promise<string> {
 export async function setTitle(node: Locator, label: string): Promise<void> {
     const input = node.locator('input[type="text"]').first();
     await expect(input).toBeVisible({ timeout: 10_000 });
-    await input.fill(label);
+    // A freshly selected card can re-render its title field under load. Typing
+    // into the replaced field is lost, and the Enter then lands on the canvas,
+    // where it (correctly) creates a block. Confirm the live field holds the
+    // text and owns focus before committing.
+    await expect(async () => {
+        await input.fill(label);
+        await expect(input).toHaveValue(label, { timeout: 1_000 });
+        await expect(input).toBeFocused({ timeout: 1_000 });
+    }).toPass({ timeout: 10_000 });
     await input.press('Enter');
 }
 

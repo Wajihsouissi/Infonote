@@ -149,13 +149,21 @@ test.describe('canvas camera', () => {
         await seedCanvasState(page, makeCards(14, 'Camera'));
         await expectCameraToStay(page, 'the graph reloading underneath', camera);
 
-        // A plain mouse wheel over empty canvas zooms — no modifier needed.
+        // Product decision (CanvasBoard: panOnScroll, zoomOnScroll={false}):
+        // a plain wheel pans the canvas; pinch — Ctrl+wheel — zooms it.
         const beforeWheel = await readTransform(page);
         const at = await emptyPanePoint(page);
         await page.mouse.move(at.x, at.y);
         await page.mouse.wheel(0, -120);
         await page.waitForTimeout(600);
         const afterWheel = await readTransform(page);
-        expect(Math.abs(afterWheel.zoom - beforeWheel.zoom), 'a plain mouse wheel should zoom the canvas').toBeGreaterThan(0.01);
+        expect(Math.abs(afterWheel.zoom - beforeWheel.zoom), 'a plain wheel must not zoom').toBeLessThan(0.01);
+        expect(Math.abs(afterWheel.y - beforeWheel.y), 'a plain wheel pans the canvas').toBeGreaterThan(1);
+        await page.keyboard.down('Control');
+        await page.mouse.wheel(0, -120);
+        await page.keyboard.up('Control');
+        await page.waitForTimeout(600);
+        const afterPinch = await readTransform(page);
+        expect(Math.abs(afterPinch.zoom - afterWheel.zoom), 'pinch (Ctrl+wheel) zooms the canvas').toBeGreaterThan(0.01);
     });
 });

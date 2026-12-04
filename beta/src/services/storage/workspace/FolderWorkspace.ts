@@ -7,6 +7,7 @@ import { assetBlob, getAsset, putAssetRecord, type AssetMeta } from '../../asset
 export interface FolderGraph { nodes: AppNode[]; edges: Edge[] }
 interface Entry { id: string; file: string }
 interface Manifest { format: 'chnk-it-folder'; version: 1; commit: string; nodes: Entry[]; edges: Entry[]; assets: Array<AssetMeta & { file: string }> }
+const DATA_DIR = 'chnk-it-workspace';
 const HEAD = 'workspace.json';
 const PREVIOUS = 'workspace.previous.json';
 const safeFile = (name: string) => /^[a-zA-Z0-9-]+\.(json|bin)$/.test(name);
@@ -52,7 +53,8 @@ export class FolderWorkspace {
     private previous: Manifest | null = null;
     private base: FolderGraph = { nodes: [], edges: [] };
     private assetsByNode = new Map<AppNode, Set<string>>();
-    private data!: FileSystemDirectoryHandle;
+    /** Created by the first successful save only: reading a folder never writes to it. */
+    private data: FileSystemDirectoryHandle | null = null;
     private root: FileSystemDirectoryHandle;
     constructor(root: FileSystemDirectoryHandle) { this.root = root; }
     get commit() { return this.head?.commit ?? null; }
@@ -60,17 +62,21 @@ export class FolderWorkspace {
         return navigator.locks.request('chnk-it-folder-write', () => this.read());
     }
     private async read(): Promise<FolderGraph | null> {
-        this.data = await this.root.getDirectoryHandle('chnk-it-workspace', { create: true });
-        const head = await readHead(this.data);
+        // Open without `create`: refusing a legacy or damaged folder must leave
+        // it exactly as found, not with a new empty app subfolder in it.
+        try { this.data = await this.root.getDirectoryHandle(DATA_DIR); }
+        catch (e) { if (!missing(e)) throw e; this.data = null; }
+        const head = this.data ? await readHead(this.data) : null;
         if (!head) {
             try { await (await this.root.getFileHandle('nodes.json')).getFile(); }
             catch (legacyError) { if (missing(legacyError)) return null; throw legacyError; }
             throw new Error('This is an older workspace folder. Its files were not changed. Import a backup in the current app, then choose a new folder.');
         }
+        const data = this.data!;
         const load = async <T extends { id: string }>(entries: Entry[]): Promise<T[]> => {
             const values: T[] = [];
             for (const entry of entries) {
-                const value = await readJSON(this.data, entry.file) as T;
+                const value = await readJSON(data, entry.file) as T;
                 if (!value || value.id !== entry.id) throw new Error('A workspace record is missing or damaged. Nothing was overwritten.');
                 values.push(value);
             }
@@ -80,11 +86,11 @@ export class FolderWorkspace {
         if (nodes.some(n => !isAppNodeType(n.type) || !n.data || !n.position || !Number.isFinite(n.position.x) || !Number.isFinite(n.position.y))
             || edges.some(e => typeof e.source !== 'string' || typeof e.target !== 'string')) throw new Error('The folder contains invalid cards or connections.');
         for (const asset of head.assets) {
-            const file = await (await this.data.getFileHandle(asset.file)).getFile();
+            const file = await (await data.getFileHandle(asset.file)).getFile();
             if (file.size !== asset.size) throw new Error(`The file “${asset.name}” is incomplete.`);
             if (!(await getAsset(asset.id))) await putAssetRecord({ ...asset, blob: new Blob([file], { type: asset.mime }) });
         }
-        try { this.previous = manifest(await readJSON(this.data, PREVIOUS)); } catch { this.previous = null; }
+        try { this.previous = manifest(await readJSON(data, PREVIOUS)); } catch { this.previous = null; }
         this.head = head;
         this.base = { nodes, edges };
         return this.base;
@@ -93,11 +99,13 @@ export class FolderWorkspace {
         // One origin-wide lock also protects first-time initialization. Compare
         // the disk commit inside it: a second tab cannot silently overwrite us.
         await navigator.locks.request('chnk-it-folder-write', async () => {
-            const disk = await readHead(this.data);
+            this.data ??= await this.root.getDirectoryHandle(DATA_DIR, { create: true });
+            const data = this.data;
+            const disk = await readHead(data);
             if ((disk?.commit ?? null) !== this.commit) throw new Error('This folder changed in another tab. Reopen it before saving. Your browser copy is safe.');
             const file = async (value: string | Blob, extension: 'json' | 'bin') => {
                 const name = `${crypto.randomUUID()}.${extension}`;
-                await write(this.data, name, value); return name;
+                await write(data, name, value); return name;
             };
             const entries = async <T extends { id: string }>(values: T[], old: T[], refs: Entry[], equal: (a: T, b: T) => boolean) => {
                 const before = new Map(old.map(v => [v.id, v]));
@@ -133,15 +141,15 @@ export class FolderWorkspace {
                 return;
             }
             const next: Manifest = { format: 'chnk-it-folder', version: 1, commit: crypto.randomUUID(), nodes, edges, assets };
-            if (this.head) await write(this.data, PREVIOUS, JSON.stringify(this.head));
-            await write(this.data, HEAD, JSON.stringify(next));
+            if (this.head) await write(data, PREVIOUS, JSON.stringify(this.head));
+            await write(data, HEAD, JSON.stringify(next));
             const obsolete = this.previous;
             this.previous = this.head; this.head = next; this.base = graph; this.assetsByNode = nextAssetCache;
             // Keep the current and previous complete revisions. Never scan
             // or delete unrelated user files; only our known obsolete blobs.
             const retained = new Set([next, this.previous].flatMap(m => m ? [...m.nodes, ...m.edges, ...m.assets].map(e => e.file) : []));
             for (const entry of obsolete ? [...obsolete.nodes, ...obsolete.edges, ...obsolete.assets] : []) {
-                if (!retained.has(entry.file)) await this.data.removeEntry(entry.file).catch(() => undefined);
+                if (!retained.has(entry.file)) await data.removeEntry(entry.file).catch(() => undefined);
             }
         });
     }

@@ -21,6 +21,7 @@ import tableStyles from '../../../editor/blocks/table/TableBlock.module.css';
 import columnsStyles from '../../../editor/blocks/layout/ColumnsBlock.module.css';
 import containerStyles from '../../../editor/blocks/layout/ContainerBlock.module.css';
 import galleryStyles from '../../../editor/gallery/GalleryBlock.module.css';
+import { focalStyle } from '../../../editor/gallery/tile/focalPoint';
 import linkStyles from '../../../editor/blocks/link/LinkBlock.module.css';
 import pageStyles from '../../../editor/blocks/layout/PageBlock.module.css';
 import styles from './NoteBodyPreview.module.css';
@@ -214,7 +215,8 @@ function StaticGallery({ block, complete }: { block: Block; complete?: boolean }
                         const video = item.type === 'video';
                         const poster = item.metadata?.poster;
                         return <div key={item.id} className={galleryStyles.tile} style={{ gridColumn: item.metadata?.span === 'wide' || item.metadata?.span === 'lg' ? 'span 2' : undefined, gridRow: item.metadata?.span === 'tall' || item.metadata?.span === 'lg' ? 'span 2' : undefined }}>
-                            {image ? <AssetImage className={galleryStyles.tileMedia} src={item.metadata?.thumb ?? item.content} alt={item.metadata?.name || ''} loading="lazy" draggable={false} /> : video && poster ? <><AssetImage className={galleryStyles.tileMedia} src={poster} alt="" loading="lazy" draggable={false} /><span className={galleryStyles.playBadge}><Play size={14} fill="currentColor" /></span></> : <div className={galleryStyles.tileFile}>{video ? <Play size={20} /> : <FileText size={20} />}<span>{staticFileName(item)}</span></div>}
+                            {/* The focal point must match the live tile, or the crop jumps on selection. */}
+                            {image ? <AssetImage className={galleryStyles.tileMedia} src={item.metadata?.thumb ?? item.content} alt={item.metadata?.name || ''} loading="lazy" draggable={false} style={focalStyle(item.metadata?.focal)} /> : video && poster ? <><AssetImage className={galleryStyles.tileMedia} src={poster} alt="" loading="lazy" draggable={false} style={focalStyle(item.metadata?.focal)} /><span className={galleryStyles.playBadge}><Play size={14} fill="currentColor" /></span></> : <div className={galleryStyles.tileFile}>{video ? <Play size={20} /> : <FileText size={20} />}<span>{staticFileName(item)}</span></div>}
                         </div>;
                     })}
                     {complete && count < costs.length && <div data-reading-pending="" aria-hidden="true" style={{ gridColumn: '1 / -1', gridRow: `span ${Math.ceil((costs.length - count) / 3)}` }} />}

@@ -124,7 +124,7 @@ const committed = new Map<string, Committed>();
 
 export class LocalWorkspaceConflictError extends Error {
     constructor() {
-        super('Another tab has saved a newer workspace. Keep this tab open and download your changes before reopening the saved workspace.');
+        super('Another tab has saved a newer workspace, so this tab did not overwrite it.');
         this.name = 'LocalWorkspaceConflictError';
     }
 }

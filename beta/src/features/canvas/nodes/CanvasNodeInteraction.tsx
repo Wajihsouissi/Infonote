@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { useConnection } from '@xyflow/react';
+import { Handle, useConnection, type Position } from '@xyflow/react';
 import { useStore } from '../../../store/useStore';
 import { getNodeBlocks, type AppNodeData } from '../../../types';
 import { dragHasType } from '../../editor/drag/dragSession';
@@ -13,9 +13,17 @@ const connecting = (connection: { inProgress: boolean }) => connection.inProgres
 /** One selection-before-interaction policy for every canvas node renderer.
  * Keep the content mounted: inert protects native controls and iframe documents
  * without replacing editors or attaching handlers to every descendant.
+ *
+ * The connection source dot is rendered HERE, outside the inert content and
+ * above the overlay: inside the content an unselected card could never start
+ * a connection, because inert elements receive no pointer events.
  */
-export function CanvasNodeInteraction({ id, selected, nodeType, data, children, controls }: {
+export function CanvasNodeInteraction({ id, selected, nodeType, data, children, controls, sourcePosition, connectable = true }: {
     id: string; selected: boolean; nodeType: string; data: AppNodeData; children: ReactNode; controls?: ReactNode;
+    /** Side the outgoing edge leaves from; the dot itself sits on the top-right corner. */
+    sourcePosition: Position;
+    /** False in the far-zoom overview: the dot still anchors saved edges but offers no new connection. */
+    connectable?: boolean;
 }) {
     const soleSelection = useStore(s => s.selectedCanvasNodeIds.size === 1 && s.selectedCanvasNodeIds.has(id));
     const linking = useStore(s => s.isLinkingMode);
@@ -58,6 +66,8 @@ export function CanvasNodeInteraction({ id, selected, nodeType, data, children, 
         </div>
         {!linking && !isConnecting && <CanvasNodeToolbar id={id} nodeType={nodeType} data={data} />}
         {!linking && !isConnecting && controls}
+        {!isConnecting && <Handle type="source" id="out" position={sourcePosition} isConnectableEnd={false} isConnectableStart={connectable}
+            className={connectable ? 'topRightHandle' : 'topRightHandle overviewHandle'} />}
         {passive && <div ref={surfaceRef}
             className={`interaction-overlay custom-drag-handle ${styles.surface}`}
             aria-hidden="true"

@@ -103,10 +103,10 @@ export const MediaLightbox = ({ src: content, type, name, onClose, onPrev, onNex
                             <div className={styles.divider} />
                         </>
                     )}
-                    <button className={styles.controlBtn} onClick={download} title="Download">
+                    <button className={styles.controlBtn} onClick={download} title="Download" disabled={!src}>
                         <Download size={18} />
                     </button>
-                    <button className={styles.controlBtn} onClick={() => window.open(src, '_blank', 'noopener,noreferrer')} title="Open in new tab">
+                    <button className={styles.controlBtn} onClick={() => window.open(src, '_blank', 'noopener,noreferrer')} title="Open in new tab" disabled={!src}>
                         <ExternalLink size={18} />
                     </button>
                     <div className={styles.divider} />
@@ -137,7 +137,10 @@ export const MediaLightbox = ({ src: content, type, name, onClose, onPrev, onNex
                         </button>
                     </>
                 )}
-                {type === 'image' ? (
+                {/* Never render src="": it re-requests the page. Wait for the file. */}
+                {!src ? (
+                    <div className={styles.loading} role="status" aria-label="Loading media" />
+                ) : type === 'image' ? (
                     <img
                         src={src}
                         alt={name || 'Media'}

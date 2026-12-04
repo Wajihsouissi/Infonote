@@ -129,18 +129,23 @@
   box-shadow: none !important;
 }
 
-/* Source handles hidden by default — shown only on NoteCard hover */
+/* Source handles are invisible until their card is hovered, but always
+   hittable: half of the dot sits outside the card on its corner, so a pointer
+   arriving from the canvas must still be able to reach it. Touching it hovers
+   the card, which reveals it. */
 .topRightHandle,
 .react-flow__handle-source,
 .react-flow__handle.source {
   opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
   z-index: 3000 !important;
-  /* Centred on the corner, outside the header: inset by 8px it sat on top of
-     the card's header actions (Add cover), stealing their clicks. */
-  top: calc(var(--handle-size) / -2) !important;
-  right: calc(var(--handle-size) / -2) !important;
+  /* Just outside the card's corner. Inside the box it is covered by the card's
+     interaction overlay (z 1000, a different stacking context), so pressing it
+     moved the card instead of starting a connection; inset further it also sat
+     on the header actions (Add cover). Outside, nothing covers it. */
+  top: calc(var(--handle-size) * -1) !important;
+  right: calc(var(--handle-size) * -1) !important;
   left: auto !important;
   bottom: auto !important;
   transform: none !important;
@@ -299,4 +304,11 @@
 
 [data-tooltip-position="top"]:hover::before {
   transform: translateX(-50%) translateY(0);
+}
+
+/* Far-zoom overview: the dot stays as an edge anchor but is never shown or
+   grabbed. Same specificity as the hover reveal above, declared after it. */
+.react-flow__node .react-flow__handle.source.overviewHandle {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }

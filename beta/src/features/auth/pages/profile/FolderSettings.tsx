@@ -15,15 +15,23 @@ export function FolderSettings() {
         catch (e) { if (!(e instanceof DOMException && e.name === 'AbortError')) setError(e instanceof Error ? e.message : String(e)); }
         finally { setBusy(false); }
     };
+    const paused = status.phase === 'error' || status.phase === 'permission';
+    const tone = paused ? 'paused' : status.phase === 'saved' ? 'saved' : 'busy';
+    const label = connecting ? 'Connecting your folder…' : status.phase === 'saved' ? 'Saved to folder'
+        : status.phase === 'saving' ? 'Saving to folder…' : status.phase === 'permission' ? 'Reconnect to allow folder access' : 'Folder save paused';
     return <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Autosave to a folder</h2>
         <p className={styles.sectionText}>Choose a folder on your computer. Changes and uploaded files save there automatically, with a recovery copy in this browser. Open that folder to bring your workspace back.</p>
-        {status.name && <p className={styles.sectionText} style={{ overflowWrap: 'anywhere' }} role="status">{status.name} — {connecting ? 'Connecting your folder…' : status.phase === 'saved' ? 'Saved to folder' : status.phase === 'saving' ? 'Saving to folder…' : status.phase === 'permission' ? 'Reconnect to allow folder access' : 'Folder save paused'}</p>}
+        {status.name && <p className={styles.folderStatus} data-tone={tone} role="status">
+            <span className={styles.folderDot} aria-hidden="true" />
+            <span className={styles.folderName}>{status.name} — {label}</span>
+        </p>}
         {(error || status.error) && <p className={styles.error} role="alert">{error || status.error}</p>}
         <div className={styles.actions}>
-            <Button variant="primary" size="sm" leadingIcon={<Folder size={14} />} disabled={busy || connecting || !folderSupported()} loading={busy} onClick={() => void run(connectFolder)}>Choose or open folder</Button>
+            <Button variant={status.name ? 'secondary' : 'primary'} size="sm" leadingIcon={<Folder size={14} />} disabled={busy || connecting || !folderSupported()} loading={busy} onClick={() => void run(connectFolder)}>Choose or open folder</Button>
             {status.name && <>
-                <Button variant="secondary" size="sm" disabled={busy || connecting} onClick={() => void run(retryFolderSave)}>Retry folder save</Button>
+                {/* Retry only means something while saving is paused. */}
+                {paused && <Button variant="primary" size="sm" disabled={busy || connecting} onClick={() => void run(retryFolderSave)}>Retry folder save</Button>}
                 <Button variant="ghost" size="sm" disabled={busy || connecting || status.phase === 'saving'} onClick={() => void run(disconnectFolder)}>Disconnect folder</Button>
             </>}
         </div>

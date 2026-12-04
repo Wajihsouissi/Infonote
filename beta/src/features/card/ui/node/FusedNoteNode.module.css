@@ -158,34 +158,6 @@
     color: var(--on-accent);
 }
 
-.handle {
-    opacity: 0;
-    visibility: hidden;
-    width: var(--handle-size) !important;
-    height: var(--handle-size) !important;
-    border-radius: 50%;
-    background: var(--handle-bg) !important;
-    border: var(--handle-ring) !important;
-    transition: opacity var(--transition-fast), transform var(--transition-fast);
-    pointer-events: none;
-    left: auto !important;
-    right: -6px !important;
-    top: -6px !important;
-    transform: none !important;
-    z-index: 50;
-}
-
-.fusedNoteNode:hover .handle {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.handle:hover {
-    transform: scale(1.4) !important;
-    box-shadow: var(--handle-halo);
-}
-
 .modernResizeHandle {
     --resize-handle-start: var(--color-text-muted);
     --resize-handle-end: var(--text-soft);

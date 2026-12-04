@@ -2,10 +2,13 @@ import { useRef, useState } from 'react';
 import { AlertCircle, ArrowLeft, Check, Download, LogOut, Trash2, Upload, User } from '../../../../shared/icons';
 import { Button } from '../../../../shared/ui/controls/button/Button';
 import { useStore } from '../../../../store/useStore';
-import { downloadBackup, restoreBackup } from '../../../../services/storage/workspace/workspaceBackup';
+import { applyRestore, downloadBackup, readBackup } from '../../../../services/storage/workspace/workspaceBackup';
 import { authErrorMessage, isSupabaseConfigured, signOut, updateDisplayName } from '../../session';
 import styles from './ProfilePage.module.css';
 import { FolderSettings } from './FolderSettings';
+
+/** "3 cards", "1 file"; empty for zero so lists can drop it. */
+const count = (n: number, noun: string) => (n ? `${n} ${noun}${n === 1 ? '' : 's'}` : '');
 
 /**
  * The account page: a name, a way out, and the backup file. Guests reach it
@@ -29,7 +32,12 @@ export function ProfilePage() {
     const fileRef = useRef<HTMLInputElement>(null);
 
     const say = (message: string) => { setError(null); setNotice(message); };
-    const fail = (err: unknown) => { setNotice(null); setError(authErrorMessage(err)); };
+    // Account errors get friendly wording; backup and restore messages are
+    // already written for people and must not be rewritten by keyword.
+    const fail = (err: unknown, account = false) => {
+        setNotice(null);
+        setError(account ? authErrorMessage(err) : err instanceof Error ? err.message : String(err));
+    };
 
     const saveName = async () => {
         setSavingName(true);
@@ -37,7 +45,7 @@ export function ProfilePage() {
             await updateDisplayName(name);
             say('Name saved.');
         } catch (err) {
-            fail(err);
+            fail(err, true);
         } finally {
             setSavingName(false);
         }
@@ -56,19 +64,23 @@ export function ProfilePage() {
     };
 
     const restore = async (file: File) => {
-        /* A restore replaces what is on the canvas, so it asks first. The
-           browser's own confirm is deliberate here: this is the one action on
-           the page that can destroy work, and it should not be possible to
-           style it into something that looks routine. */
-        const ok = window.confirm(
-            `Restore “${file.name}”?\n\nThis replaces the ${nodeCount} card${nodeCount === 1 ? '' : 's'} currently on your canvas. Save a backup first if you want to keep them.`,
-        );
-        if (!ok) return;
-
         setBusy('restore');
         try {
-            const result = await restoreBackup(file);
-            say(`Restored ${result.nodes} card${result.nodes === 1 ? '' : 's'}${result.files ? ` and ${result.files} file${result.files === 1 ? '' : 's'}` : ''}.`);
+            // Validate the whole file first: a foreign or damaged file is
+            // refused before anyone is asked to replace their work.
+            const prepared = await readBackup(file);
+            /* A restore replaces what is on the canvas, so it asks first. The
+               browser's own confirm is deliberate here: this is the one action on
+               the page that can destroy work, and it should not be possible to
+               style it into something that looks routine. */
+            const contents = [count(prepared.nodes.length, 'card'), count(prepared.files.length, 'file'), count(prepared.chats.length, 'AI conversation')]
+                .filter(Boolean).join(', ');
+            const ok = window.confirm(
+                `Restore “${file.name}” (${contents || 'empty'})?\n\nThis replaces the ${count(nodeCount, 'card') || '0 cards'} currently on your canvas. Save a backup first if you want to keep them. AI conversations are added to your history, not replaced.`,
+            );
+            if (!ok) return;
+            const result = await applyRestore(prepared);
+            say(`Restored ${[count(result.nodes, 'card') || '0 cards', count(result.files, 'file'), count(result.chats, 'AI conversation')].filter(Boolean).join(', ')}.`);
         } catch (err) {
             fail(err);
         } finally {
@@ -184,8 +196,9 @@ export function ProfilePage() {
                         />
                     </div>
                     <p className={styles.footnote}>
-                        The backup holds every card, every connection and every file you uploaded, in one
-                        file you keep.
+                        The backup holds every card, every connection, every file you uploaded and your AI
+                        conversations, in one file you keep. It does not include your sign-in or the folder
+                        connection.
                     </p>
                 </section>
 

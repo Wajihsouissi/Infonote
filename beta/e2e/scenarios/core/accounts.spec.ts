@@ -133,7 +133,7 @@ test.describe('core: backup file (B)', () => {
             await goTo(other, 'profile');
             other.once('dialog', (dialog) => void dialog.accept());
             await other.locator('input[type="file"]').setInputFiles(backupPath);
-            await expect(other.getByRole('status')).toContainText('Restored 2 cards and 1 file');
+            await expect(other.getByRole('status')).toContainText('Restored 2 cards, 1 file');
 
             await waitForCanvasState(other, (state) => state.nodes.length === 2 && state.edges.length === 1, 'the restored graph');
             const restoredCover = await other.evaluate(async ({ id, path }) => {

@@ -9,7 +9,7 @@
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
     "knip": "knip",
-    "check": "npm run lint && npm run check:editor && npm run check:inline && npm run check:reading && npm run check:autosave && npm run check:transactions && npm run check:startup && npm run check:metadata && npm run check:folder && npm run build && npm run knip",
+    "check": "npm run lint && npm run check:editor && npm run check:inline && npm run check:reading && npm run check:autosave && npm run check:transactions && npm run check:startup && npm run check:metadata && npm run check:folder && npm run check:files && npm run build && npm run knip",
     "preview": "vite preview",
     "measure": "node scripts/measure-canvas-load.mjs",
     "measure:editor:production": "node scripts/measure-production-editor.mjs",
@@ -23,7 +23,7 @@
     "check:autosave": "node scripts/check-local-autosave.mjs",
     "check:startup": "node scripts/check-workspace-startup.mjs",
     "check:metadata": "node scripts/check-metadata-cache.mjs",
-    "check:folder": "node scripts/check-folder-storage.mjs",
+    "check:folder": "node scripts/check-folder-storage.mjs && node scripts/check-folder-recovery.mjs",
     "check:diagnostics": "node scripts/diagnostics/run-jira-unit.mjs",
     "build:editor-benchmark": "node scripts/build-editor-benchmark.mjs",
     "preview:editor-benchmark": "vite preview --host localhost --port 5176 --strictPort --outDir node_modules/.cache/editor-benchmark",
@@ -33,7 +33,8 @@
     "test:diagnostics:cases": "playwright test --config=e2e/config/jira-case-studies.config.ts",
     "test:diagnostics:coverage": "playwright test --config=e2e/config/jira-coverage.config.ts",
     "test:diagnostics:full": "playwright test --config=e2e/config/jira-full-audit.config.ts",
-    "test:heavy:headed": "node scripts/run-heavy-study.mjs"
+    "test:heavy:headed": "node scripts/run-heavy-study.mjs",
+    "check:files": "node scripts/check-delimited.mjs"
   },
   "dependencies": {
     "@fontsource/outfit": "^5.2.8",

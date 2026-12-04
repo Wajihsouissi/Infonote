@@ -14,11 +14,13 @@ test.describe('core: workspace asset reachability', () => {
             const paths = {
                 assets: '/src/services/assets/assetStore.ts',
                 backup: '/src/services/storage/workspace/workspaceBackup.ts',
+                exporter: '/src/services/storage/workspace/backupExport.ts',
                 folder: '/src/services/storage/workspace/FolderWorkspace.ts',
                 store: '/src/store/useStore.ts',
             };
             const { putAssetRecord, getAsset, assetBlob } = await import(/* @vite-ignore */ paths.assets);
-            const { createBackup, restoreBackup } = await import(/* @vite-ignore */ paths.backup);
+            const { readBackup, applyRestore } = await import(/* @vite-ignore */ paths.backup);
+            const { createGraphBackup } = await import(/* @vite-ignore */ paths.exporter);
             const { FolderWorkspace } = await import(/* @vite-ignore */ paths.folder);
             const { useStore } = await import(/* @vite-ignore */ paths.store);
             const ids = ['body', 'poster', 'thumb', 'gallery', 'nested', 'legacy', 'column', 'old-column', 'cover', 'icon', 'second'];
@@ -41,7 +43,7 @@ test.describe('core: workspace asset reachability', () => {
                 content: [{ content: 'asset:second' }], coverImage: 'asset:body', icon: 'emoji:star',
             } }] as unknown as AppNode[];
             useStore.setState({ nodes, edges: [] });
-            const backup = await createBackup();
+            const backup = await createGraphBackup(useStore.getState());
             const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('reachability', { create: true });
             const writer = new FolderWorkspace(root); await writer.load(); await writer.save({ nodes, edges: [] });
             const data = await root.getDirectoryHandle('chnk-it-workspace');
@@ -50,7 +52,7 @@ test.describe('core: workspace asset reachability', () => {
                 const request = indexedDB.deleteDatabase('chnk-it-assets');
                 request.onsuccess = () => resolve(); request.onerror = () => reject(request.error);
             });
-            const restored = await restoreBackup(new File([JSON.stringify(backup)], 'backup.json'));
+            const restored = await applyRestore(await readBackup(new File([JSON.stringify(backup)], 'backup.json')));
             const bytes = [];
             for (const id of ids) bytes.push(Array.from(new Uint8Array(await assetBlob(await getAsset(id)).arrayBuffer())));
             return { backupIds: backup.assets.map((asset: { id: string }) => asset.id),
@@ -59,16 +61,16 @@ test.describe('core: workspace asset reachability', () => {
         const ids = ['body', 'poster', 'thumb', 'gallery', 'nested', 'legacy', 'column', 'old-column', 'cover', 'icon', 'second'];
         expect(result.backupIds).toEqual(ids);
         expect(result.folderIds).toEqual(ids);
-        expect(result.restored).toEqual({ nodes: 2, edges: 0, files: 11 });
+        expect(result.restored).toEqual({ nodes: 2, edges: 0, files: 11, chats: 0 });
         expect(result.bytes).toEqual(ids.map((_, index) => [index, 255]));
     });
 
     test('folder reuses immutable-node discovery and keeps its stricter missing-file policy', async ({ page }) => {
         const result = await page.evaluate(async () => {
             const paths = { folder: '/src/services/storage/workspace/FolderWorkspace.ts',
-                backup: '/src/services/storage/workspace/workspaceBackup.ts', store: '/src/store/useStore.ts' };
+                exporter: '/src/services/storage/workspace/backupExport.ts', store: '/src/store/useStore.ts' };
             const { FolderWorkspace } = await import(/* @vite-ignore */ paths.folder);
-            const { createBackup } = await import(/* @vite-ignore */ paths.backup);
+            const { createGraphBackup } = await import(/* @vite-ignore */ paths.exporter);
             const { useStore } = await import(/* @vite-ignore */ paths.store);
             let traversals = 0;
             const content: unknown[] = [];
@@ -84,7 +86,7 @@ test.describe('core: workspace asset reachability', () => {
             const replaced = traversals;
             const missing = { ...node, data: { content: [{ id: 'missing', type: 'image', content: 'asset:missing' }] } } as AppNode;
             useStore.setState({ nodes: [missing], edges: [] });
-            const backup = await createBackup();
+            const backup = await createGraphBackup(useStore.getState());
             let error = '';
             try { await writer.save({ nodes: [missing], edges: [] }); }
             catch (cause) { error = cause instanceof Error ? cause.message : String(cause); }

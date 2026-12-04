@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo } from 'react';
-import { Handle, Position, type NodeProps, useConnection } from '@xyflow/react';
+import { Handle, Position, type NodeProps } from '@xyflow/react';
 import styles from './NoteCard.module.css';
 import type { NoteNode } from '../../../../types';
 import { useStore } from '../../../../store/useStore';
@@ -18,7 +18,6 @@ export const NoteCard = memo(({ id, data, selected, cardRef, contentRef }: NodeP
     cardRef: React.RefObject<HTMLDivElement | null>;
     contentRef: React.RefObject<HTMLDivElement | null>;
 }) => {
-    const isConnecting = useConnection(connection => connection.inProgress);
 
     // Atomic selectors: re-render only when what this card shows changes.
     const navigateToNode = useStore(s => s.navigateToNode);
@@ -119,15 +118,6 @@ export const NoteCard = memo(({ id, data, selected, cardRef, contentRef }: NodeP
                 isConnectableStart={false}
                 style={{ top: '50%', left: '50%', width: '100%', height: '100%', border: 'none', background: 'transparent', transform: 'translate(-50%, -50%)', zIndex: -1 }}
             />
-            {!isConnecting && (
-                <Handle
-                    type="source"
-                    position={Position.Right}
-                    className={styles.topRightHandle}
-                    isConnectableEnd={false}
-                    id="out"
-                />
-            )}
 
             {/* In expanded mode NoteExpandedContent renders its own picker
                 against the same `activeIconMenuId`. */}

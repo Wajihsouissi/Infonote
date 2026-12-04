@@ -35,7 +35,3 @@
     z-index: -1;
 }
 
-.overview .source {
-    opacity: 0;
-    pointer-events: none;
-}

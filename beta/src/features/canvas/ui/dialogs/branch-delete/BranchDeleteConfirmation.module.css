@@ -8,14 +8,32 @@
     background: color-mix(in srgb, var(--bg-inset) 76%, transparent);
 }
 
+/* §8 glass frame: the dialog is the frosted rim; ::before is the solid inner
+   panel the content sits on. */
 .dialog {
+    position: relative;
+    isolation: isolate;
     width: min(430px, 100%);
-    padding: 26px;
-    border: 1px solid var(--line-strong);
+    padding: calc(26px + var(--frame-pad));
+    border: 1px solid var(--frame-rim-border);
     border-radius: var(--panel-radius);
     corner-shape: var(--corner-smooth);
-    background: var(--bg-raised);
-    box-shadow: var(--shadow-lg);
+    background: var(--frame-rim-bg);
+    -webkit-backdrop-filter: var(--frame-blur);
+    backdrop-filter: var(--frame-blur);
+    box-shadow: var(--frame-rim-highlight), var(--frame-shadow);
+}
+
+.dialog::before {
+    content: '';
+    position: absolute;
+    inset: var(--frame-pad);
+    z-index: -1;
+    border: 1px solid var(--frame-inner-border);
+    border-radius: calc(var(--panel-radius) - var(--frame-pad));
+    corner-shape: var(--corner-smooth);
+    background: var(--frame-inner-bg);
+    box-shadow: var(--frame-inner-highlight);
 }
 
 .icon {

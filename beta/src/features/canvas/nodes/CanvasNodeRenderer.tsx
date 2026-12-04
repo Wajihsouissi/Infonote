@@ -36,7 +36,6 @@ function OverviewNode({ id, data, width, height, selected, fused = false }: {
             }}>
             <span className={styles.label}>{label}</span>
             <Handle type="target" id={fused ? 'in' : undefined} position={Position.Left} className={styles.target} />
-            <Handle type="source" id="out" position={fused ? Position.Top : Position.Right} className={styles.source} />
             <LinkTargetOverlay nodeId={id} />
         </div>
     );
@@ -48,7 +47,7 @@ export const CanvasNoteNode = memo((props: NodeProps<NoteNode>) => {
     const overview = useOverviewProjection(props.id, props.selected, props.data.viewMode === 'expanded');
     const cardRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
-    return <CanvasNodeInteraction id={props.id} selected={props.selected} nodeType="note" data={props.data}
+    return <CanvasNodeInteraction id={props.id} selected={props.selected} nodeType="note" data={props.data} sourcePosition={Position.Right} connectable={!overview}
         controls={!overview && <CardResizeHandle id={props.id} cardRef={cardRef} contentRef={contentRef} />}>
         {overview ? <OverviewNode {...props} /> : <NoteCard {...props} cardRef={cardRef} contentRef={contentRef} />}
     </CanvasNodeInteraction>;
@@ -56,14 +55,14 @@ export const CanvasNoteNode = memo((props: NodeProps<NoteNode>) => {
 
 export const CanvasBlockNode = memo((props: NodeProps<NoteNode>) => {
     const overview = useOverviewProjection(props.id, props.selected);
-    return <CanvasNodeInteraction id={props.id} selected={props.selected} nodeType="block" data={props.data}>
+    return <CanvasNodeInteraction id={props.id} selected={props.selected} nodeType="block" data={props.data} sourcePosition={Position.Right} connectable={!overview}>
         {overview ? <OverviewNode {...props} /> : <BlockNode {...props} />}
     </CanvasNodeInteraction>;
 }, samePropsIgnoringPosition);
 
 export const CanvasFusedNode = memo((props: NodeProps<FusedNode>) => {
     const overview = useOverviewProjection(props.id, props.selected);
-    return <CanvasNodeInteraction id={props.id} selected={props.selected} nodeType="fused-note" data={props.data}>
+    return <CanvasNodeInteraction id={props.id} selected={props.selected} nodeType="fused-note" data={props.data} sourcePosition={Position.Top} connectable={!overview}>
         {overview ? <OverviewNode {...props} fused /> : <FusedNoteNode {...props} />}
     </CanvasNodeInteraction>;
 }, samePropsIgnoringPosition);

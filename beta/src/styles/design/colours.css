@@ -7,7 +7,8 @@
 
    Art direction: 80% pure-charcoal structure, 10% Hot Coral action, 10% highlights.
    Dark theme is neutral charcoal; light theme uses the reference soft whites.
-   No glassmorphism, no cheap glows.
+   No glassmorphism, no cheap glows — except the one quiet frosted
+   rim of section 8 (glass frame) around floating chrome.
 
    Sections:
      1. Static tokens (typography, radius, motion)
@@ -17,6 +18,7 @@
      5. Canvas & UI Component layer
      6. Corner shape — Apple-style continuous curvature
      7. Accent palette — ten user-assignable hues, three shades each
+     8. Glass frame — frosted rim + solid inner panel for floating chrome
    ============================================================ */
 
 /* ---------- 1. static tokens ---------- */
@@ -479,4 +481,43 @@
   --rf-controls-border: var(--line-strong);
   --rf-controls-text: var(--text-main);
   --rf-controls-hover-bg: var(--hover-wash);
+}
+
+/* ---------- 8. Glass frame — a quiet frosted rim around a solid panel ----------
+   The one place translucency is allowed. A floating surface is two layers:
+     rim    a thin translucent band with a small backdrop blur and a hairline,
+            so the canvas reads faintly through the EDGE only;
+     inner  a solid, slightly lighter panel with its own hairline, where all
+            the content lives. Text never sits on blur.
+   Use for floating chrome: the dock, its popovers, toasts and dialogs.
+   Keep blur small; this is a material, not an effect. */
+:root,
+:root[data-theme='dark'] {
+  --frame-pad: 5px;
+  --frame-blur: blur(18px) saturate(140%);
+  --frame-rim-bg: rgba(30, 30, 30, 0.72);
+  --frame-rim-border: rgba(255, 255, 255, 0.09);
+  --frame-rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --frame-inner-bg: #262626;
+  --frame-inner-border: rgba(255, 255, 255, 0.08);
+  --frame-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --frame-tile-bg: #2e2e2e;
+  --frame-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='light'] {
+  --frame-rim-bg: rgba(255, 255, 255, 0.68);
+  --frame-rim-border: rgba(26, 22, 14, 0.10);
+  --frame-rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --frame-inner-bg: #ffffff;
+  --frame-inner-border: rgba(26, 22, 14, 0.08);
+  --frame-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 1);
+  --frame-tile-bg: #f6f5f2;
+  --frame-shadow: 0 18px 48px rgba(36, 26, 12, 0.14), 0 2px 8px rgba(36, 26, 12, 0.08);
+}
+
+/* Without backdrop-filter the rim falls back to an opaque band. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, :root[data-theme='dark'] { --frame-rim-bg: #1e1e1e; }
+  :root[data-theme='light'] { --frame-rim-bg: #fbfaf8; }
 }

@@ -562,6 +562,12 @@
     opacity: 1;
 }
 
+/* Nothing to enlarge when the media can't be shown; the button would also sit
+   on top of the explanation. */
+.mediaWrapper:has([data-media-unavailable]) .mediaExpandBtn {
+    display: none;
+}
+
 .mediaExpandBtn:hover {
     background: rgba(0, 0, 0, 0.78);
 }

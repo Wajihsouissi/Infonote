@@ -46,9 +46,12 @@
     margin-top: 0.25rem;
 }
 
+/* A video without a poster frame. Solid like the live player's placeholder:
+   on the canvas it can overlap other cards. */
 .mediaFallback {
     align-items: center;
-    background: var(--block-hover);
+    gap: 6px;
+    background: color-mix(in srgb, var(--text-faint) 7%, var(--bg-card));
     border: 1px dashed var(--line-strong);
     border-radius: var(--media-radius);
     color: var(--text-faint);
