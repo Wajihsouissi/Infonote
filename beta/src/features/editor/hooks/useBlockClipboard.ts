@@ -10,10 +10,15 @@ import {
     payloadBlocks,
 } from '../../clipboard/clipboardPayload';
 import { writeRichClipboard } from '../../clipboard/writeClipboard';
-import { parseFiles, parseTextOrHtml } from '../pasteUtils';
+import { parseFiles, parseTextOrHtml } from '../text/pasteUtils';
 import { useStableCallback } from '../../../utils/useStableCallback';
+import { blocksForDrag } from '../drag/blockReorder';
+import { rebasePastedBlocks } from '../document/pasteBlocks';
+import { isHiddenByCollapsedToggle } from '../document/blockTree';
+import { sameDocument } from '../document/documentMerge';
 
 interface UseBlockClipboardOptions {
+    editorRef: React.RefObject<HTMLDivElement | null>;
     blocksRef: React.RefObject<Block[]>;
     selectedBlockIdsRef: React.RefObject<Set<string>>;
     writeBlocks: (next: Block[]) => void;
@@ -29,6 +34,7 @@ interface UseBlockClipboardOptions {
  * headings, checkboxes, images and tables exactly as they were.
  */
 export function useBlockClipboard({
+    editorRef,
     blocksRef,
     selectedBlockIdsRef,
     writeBlocks,
@@ -37,7 +43,7 @@ export function useBlockClipboard({
 }: UseBlockClipboardOptions) {
     /** The selected blocks, in document order. */
     const selectedBlocks = useCallback(
-        () => blocksRef.current.filter((block) => selectedBlockIdsRef.current.has(block.id)),
+        () => blocksForDrag(blocksRef.current, selectedBlockIdsRef.current),
         [blocksRef, selectedBlockIdsRef],
     );
 
@@ -65,7 +71,12 @@ export function useBlockClipboard({
         const blocks = selectedBlocks();
         if (blocks.length === 0) return;
         const { text, html } = flavours(blocks);
-        void writeRichClipboard(text, html).then(() => removeBlocks(new Set(blocks.map((b) => b.id))));
+        const ids = new Set(blocks.map(block=>block.id));
+        void writeRichClipboard(text, html).then(written => {
+            // Clipboard access can fail or resolve after another edit. Never
+            // delete content that was not successfully copied in this snapshot.
+            if (written && sameDocument(blocks,blocksRef.current.filter(block=>ids.has(block.id)))) removeBlocks(ids);
+        });
     });
 
     /**
@@ -78,6 +89,10 @@ export function useBlockClipboard({
      * keeps the browser's own behaviour.
      */
     useEffect(() => {
+        const ownsEvent = (event: ClipboardEvent) => {
+            const target = event.target instanceof Element ? event.target : document.activeElement;
+            return target?.closest('[data-chnk-it-block-editor]') === editorRef.current;
+        };
         const writeToEvent = (event: ClipboardEvent, blocks: Block[]) => {
             if (blocks.length === 0 || !event.clipboardData) return false;
             const { text, html } = flavours(blocks);
@@ -88,12 +103,12 @@ export function useBlockClipboard({
         };
 
         const onCopy = (event: ClipboardEvent) => {
-            if (selectedBlockIdsRef.current.size === 0) return;
+            if (!ownsEvent(event) || selectedBlockIdsRef.current.size === 0) return;
             writeToEvent(event, selectedBlocks());
         };
 
         const onCut = (event: ClipboardEvent) => {
-            if (selectedBlockIdsRef.current.size === 0) return;
+            if (!ownsEvent(event) || selectedBlockIdsRef.current.size === 0) return;
             const blocks = selectedBlocks();
             if (!writeToEvent(event, blocks)) return;
             removeBlocks(new Set(blocks.map((b) => b.id)));
@@ -105,7 +120,7 @@ export function useBlockClipboard({
             document.removeEventListener('copy', onCopy);
             document.removeEventListener('cut', onCut);
         };
-    }, [selectedBlocks, flavours, removeBlocks, selectedBlockIdsRef]);
+    }, [selectedBlocks, flavours, removeBlocks, selectedBlockIdsRef, editorRef]);
 
     /**
      * A paste that landed on the editor itself rather than in a line: files,
@@ -118,7 +133,7 @@ export function useBlockClipboard({
             target.tagName === 'INPUT'
             || target.tagName === 'TEXTAREA'
             || target.isContentEditable
-            || !!target.closest('[contenteditable]')
+            || !!target.closest('[contenteditable="true"]')
         );
         if (inEditable) return; // The block's own paste handler owns this.
 
@@ -138,17 +153,21 @@ export function useBlockClipboard({
         if (pasted.length === 0) return;
 
         const current = blocksRef.current;
-        const selected = selectedBlockIdsRef.current;
+        const chosen = selectedBlocks();
+        const selected = new Set(chosen.map(block=>block.id));
         let at = current.length;
         if (selected.size > 0) {
             const last = current.reduce((acc, block, i) => (selected.has(block.id) ? i : acc), -1);
             if (last >= 0) at = last + 1;
         }
-        const next = [...current];
-        next.splice(at, 0, ...pasted);
+        const targetIndent = chosen.length ? chosen.reduce((depth,block)=>Math.min(depth,block.indent||0),Infinity) : 0;
+        pasted = rebasePastedBlocks(pasted,targetIndent);
+        const next = current.slice(0,at).concat(pasted,current.slice(at));
         writeBlocks(next);
         setSelectedBlockIds(new Set());
-        focusBlock(pasted[pasted.length - 1].id);
+        let visible = pasted.length-1;
+        while (visible>0 && isHiddenByCollapsedToggle(pasted,visible)) visible--;
+        focusBlock(pasted[visible].id);
     });
 
     return { copySelection, cutSelection, pasteIntoDocument };

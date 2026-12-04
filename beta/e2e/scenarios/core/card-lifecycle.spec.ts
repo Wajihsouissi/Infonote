@@ -21,7 +21,7 @@ test.describe('core: card lifecycle (B6)', () => {
         await page.keyboard.press('Control+n');
         await waitForCanvasState(page, (s) => s.nodes.length === start + 1, 'Ctrl+N to create a card');
 
-        await page.getByTitle('Add New Note Card (Hover for modes)').click();
+        await page.getByRole('button', { name: 'Add new note card' }).click();
         // Step off the button so its hover flyout ("Card modes") closes and
         // does not swallow the next interaction.
         await page.mouse.move(200, 200);
@@ -86,15 +86,6 @@ test.describe('core: card lifecycle (B6)', () => {
 
     test(
         'B6c every view mode closes with Escape',
-        {
-            annotation: {
-                type: 'known-defect',
-                description:
-                    'None of the four card view modes respond to Escape. FullscreenModal registers only a '
-                    + 'Ctrl+\\ keydown handler and no Escape handler, so the overlay stays mounted, full-size '
-                    + 'and click-blocking. Spec B6 step 3 requires Escape to close each one.',
-            },
-        },
         async ({ page }) => {
             await openCanvas(page);
             const node = await addNote(page, 'View mode tour');
@@ -122,8 +113,7 @@ test.describe('core: card lifecycle (B6)', () => {
     );
 
     test('B6c2 every view mode opens and dismisses via the backdrop', async ({ page }) => {
-        // The path that does work today, kept green as a regression guard so a
-        // future Escape fix cannot quietly break the existing way out.
+        // Keep backdrop dismissal covered alongside the Escape path.
         await openCanvas(page);
         const node = await addNote(page, 'Backdrop tour');
         const id = await nodeId(node);

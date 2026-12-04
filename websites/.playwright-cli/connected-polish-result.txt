@@ -1,0 +1,21 @@
+### Result
+{"samples":[{"height":106.80870819091797,"top":664.7916259765625,"phase":"original"},{"height":106.9223403930664,"top":665.48291015625,"phase":"moving"},{"height":75.38825225830078,"top":588.7310180664062,"phase":"moving"}],"titleVisible":true}
+### Ran Playwright code
+```js
+await (async page => {
+ await page.bringToFront();await page.reload();await page.waitForLoadState('networkidle');
+ const samples=[];
+ for(const offset of [1.001,.999,.5]){
+  await page.locator('.connected-ai').evaluate((el,n)=>scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*n,behavior:'instant'}),offset);await page.waitForTimeout(180);
+  samples.push(await page.locator('.ai-chat').evaluate(el=>({height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top,phase:el.dataset.bridge||'original'})));
+ }
+ await page.screenshot({path:'.playwright-cli/connected-final-bridge.png'});
+ await page.locator('.connected-story-scroll').evaluate(el=>scrollTo({top:scrollY+el.getBoundingClientRect().top+(el.offsetHeight-innerHeight)*.56,behavior:'instant'}));await page.waitForTimeout(180);await page.screenshot({path:'.playwright-cli/connected-final-morph.png'});
+ const titleVisible=await page.locator('[data-chat-provider="chatgpt"] .connection-root-title').evaluate(el=>getComputedStyle(el).opacity==='1');
+ if(Math.abs(samples[0].height-samples[1].height)>2||!titleVisible)throw Error(JSON.stringify({samples,titleVisible}));
+ return {samples,titleVisible};
+}
+)(page);
+```
+### Events
+- New console entries: .playwright-cli\console-2026-11-04T01-10-59-215Z.log#L5

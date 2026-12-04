@@ -1,0 +1,5 @@
+
+> chnk-it-beta@0.1.0 knip
+> knip --reporter json
+
+{"files":[],"issues":[]}

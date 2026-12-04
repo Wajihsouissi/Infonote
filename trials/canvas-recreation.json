@@ -1,0 +1,107 @@
+{
+  "v": 1,
+  "kind": "medical-study-trial",
+  "title": "Abdominal anatomy · medical student notes",
+  "nodes": [
+    {
+      "id": "trial-abdomen-overview",
+      "type": "fused-note",
+      "position": { "x": 0, "y": 0 },
+      "style": { "width": 360, "height": 880 },
+      "data": {
+        "label": "01 · Abdominal overview",
+        "isStandaloneBlock": true,
+        "color": "#8fb5aa",
+        "content": [
+          { "id": "overview-h1", "type": "heading1", "content": "Abdominal anatomy" },
+          { "id": "overview-intro", "type": "text", "content": "Study map · follow the digestive tract, then add blood supply and organ relations." },
+          { "id": "overview-image", "type": "image", "content": "https://commons.wikimedia.org/wiki/Special:FilePath/Digestive_system_diagram_en.svg", "metadata": { "name": "Human digestive system · Wikimedia Commons / LadyofHats", "height": 290 } },
+          { "id": "overview-h2", "type": "heading2", "content": "Trace the route" },
+          { "id": "overview-b1", "type": "bullet", "content": "Esophagus → stomach → duodenum → jejunum → ileum → colon → rectum." },
+          { "id": "overview-b2", "type": "bullet", "content": "Accessory organs: liver makes bile; gallbladder stores and concentrates it; pancreas contributes enzymes and bicarbonate." },
+          { "id": "overview-h3", "type": "heading2", "content": "Spatial anchors" },
+          { "id": "overview-b3", "type": "bullet", "content": "Right upper quadrant: liver and gallbladder. Left upper quadrant: stomach and spleen." },
+          { "id": "overview-b4", "type": "bullet", "content": "The duodenum curves around the pancreatic head. The jejunum and ileum occupy much of the central abdomen." },
+          { "id": "overview-callout", "type": "callout", "content": "Recall: lumen → mucosa → submucosa → muscularis externa → serosa/adventitia." },
+          { "id": "overview-source", "type": "text", "content": "Diagram: LadyofHats, public domain · commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg" }
+        ]
+      }
+    },
+    {
+      "id": "trial-stomach",
+      "type": "fused-note",
+      "position": { "x": 416, "y": 0 },
+      "style": { "width": 360, "height": 880 },
+      "data": {
+        "label": "02 · Stomach",
+        "isStandaloneBlock": true,
+        "color": "#dfaa8d",
+        "content": [
+          { "id": "stomach-h1", "type": "heading1", "content": "Stomach" },
+          { "id": "stomach-intro", "type": "text", "content": "A distensible reservoir between the esophagus and duodenum; it mixes food into chyme." },
+          { "id": "stomach-image", "type": "image", "content": "https://commons.wikimedia.org/wiki/Special:FilePath/Regions_of_stomach.svg", "metadata": { "name": "Stomach regions · Wikimedia Commons / Mcstrother", "height": 240 } },
+          { "id": "stomach-h2", "type": "heading2", "content": "Regions and borders" },
+          { "id": "stomach-b1", "type": "bullet", "content": "Cardia receives the esophagus; fundus rises above it; body is the main chamber; pylorus leads to the duodenum." },
+          { "id": "stomach-b2", "type": "bullet", "content": "Lesser curvature is the short medial border; greater curvature is the long lateral border." },
+          { "id": "stomach-b3", "type": "bullet", "content": "The pyloric sphincter meters gastric emptying into the duodenum." },
+          { "id": "stomach-h3", "type": "heading2", "content": "Histology high yield" },
+          { "id": "stomach-b4", "type": "bullet", "content": "Parietal cells: hydrochloric acid + intrinsic factor. Chief cells: pepsinogen." },
+          { "id": "stomach-b5", "type": "bullet", "content": "Mucus and bicarbonate protect the surface epithelium from the acidic lumen." },
+          { "id": "stomach-callout", "type": "callout", "content": "Clinical link: loss of intrinsic factor can impair vitamin B12 absorption." },
+          { "id": "stomach-source", "type": "text", "content": "Diagram: Mcstrother, CC BY 3.0 · commons.wikimedia.org/wiki/File:Regions_of_stomach.svg" }
+        ]
+      }
+    },
+    {
+      "id": "trial-small-bowel",
+      "type": "fused-note",
+      "position": { "x": 832, "y": 0 },
+      "style": { "width": 360, "height": 880 },
+      "data": {
+        "label": "03 · Small intestine",
+        "isStandaloneBlock": true,
+        "color": "#a1add8",
+        "content": [
+          { "id": "bowel-h1", "type": "heading1", "content": "Small intestine" },
+          { "id": "bowel-intro", "type": "text", "content": "Three segments; most digestion and nutrient absorption occur here." },
+          { "id": "bowel-image", "type": "image", "content": "https://commons.wikimedia.org/wiki/Special:FilePath/Intestine.svg", "metadata": { "name": "Human intestine · Wikimedia Commons / Duncan Lock", "height": 270 } },
+          { "id": "bowel-h2", "type": "heading2", "content": "Duodenum → jejunum → ileum" },
+          { "id": "bowel-b1", "type": "bullet", "content": "Duodenum receives chyme, bile, and pancreatic secretions." },
+          { "id": "bowel-b2", "type": "bullet", "content": "Jejunum is a major site of nutrient absorption; ileum ends at the ileocecal valve." },
+          { "id": "bowel-b3", "type": "bullet", "content": "Villi and microvilli increase absorptive surface area." },
+          { "id": "bowel-h3", "type": "heading2", "content": "Supply and movement" },
+          { "id": "bowel-b4", "type": "bullet", "content": "Superior mesenteric artery supplies most of the small bowel distal to the proximal duodenum." },
+          { "id": "bowel-b5", "type": "bullet", "content": "Segmentation mixes contents; peristalsis propels them distally." },
+          { "id": "bowel-callout", "type": "callout", "content": "Recall: ileum is where vitamin B12–intrinsic factor complexes are absorbed." },
+          { "id": "bowel-source", "type": "text", "content": "Diagram: Duncan Lock, public domain · commons.wikimedia.org/wiki/File:Intestine.svg" }
+        ]
+      }
+    },
+    {
+      "id": "trial-hepatobiliary",
+      "type": "fused-note",
+      "position": { "x": 1248, "y": 0 },
+      "style": { "width": 360, "height": 880 },
+      "data": {
+        "label": "04 · Liver, bile & pancreas",
+        "isStandaloneBlock": true,
+        "color": "#c7b189",
+        "content": [
+          { "id": "hep-h1", "type": "heading1", "content": "Liver · bile · pancreas" },
+          { "id": "hep-intro", "type": "text", "content": "Accessory organs coordinate bile delivery and enzyme secretion into the duodenum." },
+          { "id": "hep-image", "type": "image", "content": "https://commons.wikimedia.org/wiki/Special:FilePath/GallbladderAnatomy-en.svg", "metadata": { "name": "Gallbladder and biliary ducts · Wikimedia Commons / LukesAnatomy", "height": 250 } },
+          { "id": "hep-h2", "type": "heading2", "content": "Bile pathway" },
+          { "id": "hep-b1", "type": "bullet", "content": "Right + left hepatic ducts → common hepatic duct. Cystic duct connects the gallbladder." },
+          { "id": "hep-b2", "type": "bullet", "content": "Common hepatic duct + cystic duct → common bile duct → duodenum." },
+          { "id": "hep-b3", "type": "bullet", "content": "Bile salts emulsify dietary fat; the gallbladder stores and concentrates bile." },
+          { "id": "hep-h3", "type": "heading2", "content": "Pancreas at a glance" },
+          { "id": "hep-b4", "type": "bullet", "content": "Exocrine acini release digestive enzymes; duct cells add bicarbonate to neutralize acidic chyme." },
+          { "id": "hep-b5", "type": "bullet", "content": "The pancreatic head lies in the duodenal curve; the tail extends toward the spleen." },
+          { "id": "hep-callout", "type": "callout", "content": "Clinical orientation: pancreatic and biliary ducts meet near the major duodenal papilla." },
+          { "id": "hep-source", "type": "text", "content": "Diagram: LukesAnatomy / Angelito7, CC BY-SA 3.0 · commons.wikimedia.org/wiki/File:GallbladderAnatomy-en.svg" }
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

@@ -2,6 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Edge } from '@xyflow/react';
 import type { AppNode } from '../types';
 import type { Block } from '../features/editor/types';
+import { clampUIHeight } from '../features/intelligent-ui/types';
 import { BASE_UNIT, snapToGridValue, MIN_EXPANDED_SIZE } from '../config/layout';
 import { FILE_CLOSED_SIZE, FILE_OPEN_SIZE } from '../features/file/fileView';
 
@@ -85,6 +86,8 @@ export const getBlockNodeStyle = (
             return { ...profile.code };
         case 'table':
             return { ...profile.table };
+        case 'intelligent-ui':
+            return { width: 640, height: (clampUIHeight(block.metadata?.intelligentUI?.artifact?.initialHeight) ?? 160) + 52 };
         case 'callout':
         case 'quote':
         case 'link':

@@ -1,11 +1,13 @@
 import type { StateCreator } from 'zustand';
-import type { Edge } from '@xyflow/react';
 import { v4 as uuidv4 } from 'uuid';
 import { type AppNode, getNodeBlocks } from '../../types';
 import { type NodesPayload, cloneBlocks } from '../../features/clipboard/clipboardPayload';
+import { materializeGraphClipboard } from '../../features/clipboard/graphClipboard';
+import { historyEquality, selectionAfterHistory } from '../historyConfig';
 import { BASE_UNIT } from '../../config/layout';
 import { collectNodeBranch, remapBlockNodeReferences } from '../graphHelpers';
 import type { AppState, NodeBulkSlice } from '../types';
+import { flushPendingEditorWrites } from '../../services/storage/workspace/pendingEditorWrites';
 
 /**
  * Actions on many nodes at once: confirmed (and undoable) deletion of whole
@@ -61,7 +63,8 @@ export const createNodeBulkSlice: StateCreator<AppState, [], [], NodeBulkSlice> 
 
         // Never roll back work made after the delete. The toast turns into a
         // normal history action as soon as anything else changes.
-        if (get().nodes !== deletion.afterNodes || get().edges !== deletion.afterEdges) {
+        const state = get();
+        if (!historyEquality({ nodes: state.nodes, edges: state.edges }, { nodes: deletion.afterNodes, edges: deletion.afterEdges })) {
             set({ lastNodeDeletion: null });
             return;
         }
@@ -71,12 +74,17 @@ export const createNodeBulkSlice: StateCreator<AppState, [], [], NodeBulkSlice> 
             edges: deletion.beforeEdges,
             lastNodeDeletion: null,
         });
+        get().setSelectedCanvasNodeIds(selectionAfterHistory(deletion.beforeNodes, state.selectedCanvasNodeIds, state.currentParentId));
     },
 
     dismissLastNodeDeletion: () => set({ lastNodeDeletion: null }),
 
     bulkDeleteNodes: (nodeIds: string[], skipConfirm?: boolean) => {
         if (nodeIds.length === 0) return;
+        // Land debounced editor text first: the delete's undo snapshot must hold
+        // what the user typed, and a flush after removal would target a gone card.
+        flushPendingEditorWrites();
+        flushPendingEditorWrites(); // A child flush may enqueue its owning editor.
         const { nodes, edges, currentParentId } = get();
         const selectedIds = new Set(nodeIds);
         const selectedNodes = nodes.filter((node) => selectedIds.has(node.id));
@@ -234,59 +242,19 @@ export const createNodeBulkSlice: StateCreator<AppState, [], [], NodeBulkSlice> 
      * The payload stores positions relative to the copied selection and refers
      * to nodes by index, so a paste can land anywhere — including a different
      * canvas level — without knowing anything about the ids it came from.
-     * Everything is re-parented to whichever canvas is open now, which is what
-     * makes copying between a board and a card's inner canvas work at all.
+     * Branch roots join the active canvas; descendants keep their hierarchy.
      */
     pasteClipboardNodes: (payload: NodesPayload, origin: { x: number; y: number }) => {
-        if (!payload?.nodes?.length) return [];
-
         const { currentParentId } = get();
-        const parentId = currentParentId ?? undefined;
-        const idByRef = new Map<number, string>();
-
-        const newNodes = payload.nodes.map((entry, index) => {
-            const newId = uuidv4();
-            idByRef.set(typeof entry.ref === 'number' ? entry.ref : index, newId);
-
-            const data = { ...(entry.data || {}) } as Record<string, unknown>;
-            const blocks = getNodeBlocks(data as never);
-            if (blocks) data.content = cloneBlocks(blocks);
-
-            return {
-                id: newId,
-                type: entry.type,
-                position: { x: origin.x + (entry.dx || 0), y: origin.y + (entry.dy || 0) },
-                data,
-                selected: true,
-                ...(parentId ? { parentId } : {}),
-                ...(entry.width || entry.height
-                    ? { style: { width: entry.width, height: entry.height } }
-                    : {}),
-            } as AppNode;
-        });
-
-        const newEdges = (payload.edges || [])
-            .filter(e => idByRef.has(e.source) && idByRef.has(e.target))
-            .map(e => ({
-                id: uuidv4(),
-                source: idByRef.get(e.source)!,
-                target: idByRef.get(e.target)!,
-                sourceHandle: e.sourceHandle ?? null,
-                targetHandle: e.targetHandle ?? null,
-                type: e.type || 'centered',
-                // Edges are scoped to the canvas they live on, so a pasted edge
-                // belongs to the canvas being pasted INTO, not the one it left.
-                data: { ...(e.data || {}), parentId: currentParentId ?? null },
-            })) as Edge[];
-
-        const newIds = new Set(newNodes.map(n => n.id));
+        const pasted = materializeGraphClipboard(payload, origin, currentParentId);
+        if (!pasted) return [];
         set((state) => ({
-            nodes: [...state.nodes.map(n => ({ ...n, selected: false })), ...newNodes],
-            edges: [...state.edges, ...newEdges],
-            selectedCanvasNodeIds: newIds,
+            nodes: [...state.nodes.map(n => ({ ...n, selected: false })), ...pasted.nodes],
+            edges: [...state.edges, ...pasted.edges],
+            selectedCanvasNodeIds: pasted.selectedIds,
         }));
-        return Array.from(newIds);
-
+        if (currentParentId) get().syncParentContent(currentParentId);
+        return Array.from(pasted.selectedIds);
     },
 
     bulkApplyColor: (nodeIds: string[], color: string) => {

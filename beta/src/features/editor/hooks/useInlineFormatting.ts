@@ -10,10 +10,9 @@ import {
     serializeInline,
     type HighlightHue,
     type InlineFormat,
-} from '../inlineFormat';
-import { offsetsToRange } from '../caret';
+} from '../text/inlineFormat';
+import { offsetsToRange } from '../text/caret';
 import { useStore } from '../../../store/useStore';
-import { throttle } from '../../../utils/throttle';
 import type { Block } from '../types';
 
 /** Ignore a selection rect that moved less than this (in px). */
@@ -56,7 +55,9 @@ export function useInlineFormatting({ editorRef, blockRefs, updateBlock }: UseIn
     }, [blockRefs]);
 
     useEffect(() => {
-        const measureRect = throttle((range: Range | null) => {
+        // Measure in the native event: retaining a live Range in a timer lets
+        // a subsequent DOM format collapse it and hide a valid new selection.
+        const measureRect = (range: Range | null) => {
             if (!range) {
                 if (rectRef.current !== null) {
                     rectRef.current = null;
@@ -81,13 +82,15 @@ export function useInlineFormatting({ editorRef, blockRefs, updateBlock }: UseIn
                 rectRef.current = rect;
                 setSelectionRect(rect);
             }
-        }, 100);
+        };
 
         const onSelectionChange = () => {
             const selection = window.getSelection();
             const inEditor = selection
                 && selection.rangeCount > 0
-                && editorRef.current?.contains(selection.getRangeAt(0).commonAncestorContainer);
+                && editorRef.current?.contains(selection.getRangeAt(0).commonAncestorContainer)
+                && (selection.anchorNode?.nodeType === Node.ELEMENT_NODE ? selection.anchorNode as Element : selection.anchorNode?.parentElement)
+                    ?.closest('[data-chnk-it-block-editor]') === editorRef.current;
 
             if (!inEditor || selection.isCollapsed) {
                 measureRect(null);
@@ -145,14 +148,13 @@ export function useInlineFormatting({ editorRef, blockRefs, updateBlock }: UseIn
      * is still where we last saw it, otherwise the saved one restored.
      */
     const editTarget = useCallback((): { host: HTMLElement; range?: Range } | null => {
-        const saved = savedRef.current;
         const selection = window.getSelection();
-        const stillLive = selection
-            && selection.rangeCount > 0
-            && saved?.host?.contains(selection.anchorNode ?? null);
-        if (stillLive && saved?.host) return { host: saved.host };
+        const anchor = selection?.anchorNode;
+        const element = anchor?.nodeType === Node.ELEMENT_NODE ? anchor as Element : anchor?.parentElement;
+        const host = element?.closest<HTMLElement>('[contenteditable="true"]');
+        if (selection?.rangeCount && host?.closest('[data-chnk-it-block-editor]') === editorRef.current) return { host };
         return restoreSelection();
-    }, [restoreSelection]);
+    }, [restoreSelection, editorRef]);
 
     /**
      * Writes the host's live HTML back as markdown (`serializeInline` is the
@@ -280,6 +282,7 @@ export function useInlineFormatting({ editorRef, blockRefs, updateBlock }: UseIn
         applyLink,
         createPageChip,
         persistHost,
+        restoreSelection,
     };
 }
 

@@ -3,6 +3,7 @@ import type { Edge } from '@xyflow/react';
 import { v4 as uuidv4 } from 'uuid';
 import { type AppNode, getNodeBlocks, getNodeLabel } from '../../types';
 import type { Block } from '../../features/editor/types';
+import { normalizeBlockIds } from '../../features/editor/document/blockIdentity';
 import { MIN_FUSED_SIZE, BASE_UNIT, snapToGridValue, ICON_SIZE } from '../../config/layout';
 import { computeParentContentUpdate } from '../contentSync';
 import { withoutHistory } from '../temporalControl';
@@ -388,6 +389,10 @@ export const createNodeContentSlice: StateCreator<AppState, [], [], NodeContentS
                                 data: {
                                     ...n.data,
                                     ...(result.shouldUpdate ? { content: result.parentContent } : {}),
+                                    ...(result.shouldUpdate && n.type === 'note' && n.data.mapRole === 'outline-section'
+                                        ? { label: result.parentContent.find((block) => block.id === n.data.outlineHeadingId)?.content
+                                            || n.data.label }
+                                        : {}),
                                     ...(shouldMarkSynced
                                         ? {
                                             hasNestedCanvasSync: true,
@@ -406,6 +411,13 @@ export const createNodeContentSlice: StateCreator<AppState, [], [], NodeContentS
                     })
                 }));
             });
+            // A generated section is part of the document one level above it.
+            // Carry nested edits outward through every open outline level.
+            if (result.shouldUpdate && parent?.type === 'note'
+                && parent.data.mapRole === 'outline-section' && parent.parentId) {
+                const ancestorId = parent.parentId;
+                scheduleParentSync(ancestorId, () => get().syncParentContent(ancestorId));
+            }
         }
     },
 
@@ -460,7 +472,7 @@ export const createNodeContentSlice: StateCreator<AppState, [], [], NodeContentS
             type: 'fused-note',
             position: { x: avgX, y: avgY },
             data: {
-                content: allContent,
+                content: normalizeBlockIds(allContent),
                 isStandaloneBlock: true
             },
             style: {

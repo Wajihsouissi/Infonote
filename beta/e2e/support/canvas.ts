@@ -43,6 +43,13 @@ export async function selectNode(node: Locator, modifiers?: Array<'Shift' | 'Con
         await shield.click({ force: true, modifiers });
         return;
     }
+    if (await node.locator('[data-complete-reader]').count()) {
+        // Expanded content owns reading/editing gestures now. Select by the
+        // upper header padding rather than clicking through its document body.
+        const box = await node.boundingBox();
+        await node.click({ modifiers, position: { x: box!.width / 2, y: Math.min(4, box!.height * .01) } });
+        return;
+    }
     await node.locator('.custom-drag-handle').first().click({ force: true, modifiers });
 }
 
@@ -65,7 +72,12 @@ export async function addNote(page: Page, label?: string): Promise<Locator> {
     if (!id) throw new Error('Newly created card has no React Flow data-id');
     const node = nodeById(page, id);
 
-    if (label) await setTitle(node, label);
+    if (label) {
+        // New cards have a drag shield until selected. Filling the obscured
+        // title loses focus and the app keeps "New Note".
+        await selectNode(node);
+        await setTitle(node, label);
+    }
     return node;
 }
 

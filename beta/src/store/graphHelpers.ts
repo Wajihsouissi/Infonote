@@ -3,24 +3,43 @@ import type { Block } from '../features/editor/types';
 
 /* Graph helpers shared by the node slices. */
 
-// Debounce map for parent content sync to prevent thrashing
-const pendingSyncTimers = new Map<string, number>();
+interface PendingParentSync {
+    quiet: number;
+    maximum: number;
+    run: () => void;
+}
+const pendingSyncs = new Map<string, PendingParentSync>();
 
-// Helper to schedule debounced sync
-export function scheduleParentSync(parentId: string, syncFn: () => void, delayMs: number = 250) {
-    // Clear existing timer for this parent
-    const existingTimer = pendingSyncTimers.get(parentId);
-    if (existingTimer) {
-        clearTimeout(existingTimer);
+function flushParentSync(parentId: string): void {
+    const pending = pendingSyncs.get(parentId);
+    if (!pending) return;
+    pendingSyncs.delete(parentId);
+    window.clearTimeout(pending.quiet);
+    window.clearTimeout(pending.maximum);
+    pending.run();
+}
+
+/** Quiet debounce with a maximum wait, always executing the latest callback. */
+export function scheduleParentSync(parentId: string, syncFn: () => void, delayMs = 250) {
+    const pending = pendingSyncs.get(parentId);
+    if (pending) window.clearTimeout(pending.quiet);
+    pendingSyncs.set(parentId, {
+        run: syncFn,
+        quiet: window.setTimeout(() => flushParentSync(parentId), delayMs),
+        maximum: pending?.maximum ?? window.setTimeout(() => flushParentSync(parentId), 1500),
+    });
+}
+
+/** Drain before persistence, including newly scheduled ancestors. A malformed
+ * cycle cannot lock the page: each parent is flushed at most once per drain. */
+export function flushParentSyncs(): void {
+    const visited = new Set<string>();
+    while (pendingSyncs.size) {
+        const parentId = [...pendingSyncs.keys()].find(id => !visited.has(id));
+        if (!parentId) break;
+        visited.add(parentId);
+        flushParentSync(parentId);
     }
-    
-    // Schedule new sync
-    const timerId = window.setTimeout(() => {
-        pendingSyncTimers.delete(parentId);
-        syncFn();
-    }, delayMs);
-    
-    pendingSyncTimers.set(parentId, timerId);
 }
 
 /** Return a selected branch in document order, including every descendant.

@@ -1,0 +1,163 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "id": "para",
+    "width": 720,
+    "height": 484,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "id": "map",
+    "width": 720,
+    "height": 484,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "id": "zettel",
+    "width": 720,
+    "height": 484,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "mediaPreferenceChanges": "passed",
+    "reducedMotion": "finished static scenes",
+    "theme": "light and dark"
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "id": "para",
+    "width": 568,
+    "height": 402,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "id": "map",
+    "width": 568,
+    "height": 402,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "id": "zettel",
+    "width": 568,
+    "height": 402,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "id": "para",
+    "width": 310,
+    "height": 423,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "id": "map",
+    "width": 310,
+    "height": 423,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "id": "zettel",
+    "width": 310,
+    "height": 404,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "passed",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "id": "para",
+    "width": 240,
+    "height": 362,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "scrollable cards",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "id": "map",
+    "width": 240,
+    "height": 362,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "scrollable cards",
+    "textWithinViewBox": true
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "id": "zettel",
+    "width": 240,
+    "height": 362,
+    "overflow": false,
+    "replay": "passed",
+    "navigation": "scrollable cards",
+    "textWithinViewBox": true
+  }
+]

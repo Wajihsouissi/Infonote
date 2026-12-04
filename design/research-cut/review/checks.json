@@ -1,0 +1,44 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "runtimeErrors": [],
+    "externalRequests": [],
+    "accessibility": [],
+    "interactions": "passed",
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "runtimeErrors": [],
+    "externalRequests": [],
+    "accessibility": [],
+    "interactions": "passed",
+    "horizontalOverflow": false
+  },
+  {
+    "name": "reduced",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "runtimeErrors": [],
+    "externalRequests": [],
+    "accessibility": [],
+    "interactions": "passed",
+    "horizontalOverflow": false
+  },
+  {
+    "name": "no-javascript",
+    "readableChapters": 8,
+    "canvasLinks": 4,
+    "prerender": "passed"
+  }
+]

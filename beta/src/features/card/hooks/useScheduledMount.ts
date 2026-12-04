@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { scheduleMount, notifyMountCommitted } from './mountScheduler';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { scheduleMount } from './mountScheduler';
+import type { RenderTicket } from '../reading/CommitQueue';
 
 /**
  * Follows `desired`, but takes its time turning on.
@@ -13,10 +14,10 @@ import { scheduleMount, notifyMountCommitted } from './mountScheduler';
  *
  * Turning off is immediate: dropping work should never wait.
  */
-export function useScheduledMount(desired: boolean): boolean {
+export function useScheduledMount(desired: boolean, immediate = false): boolean {
     const [mounted, setMounted] = useState(false);
     const [lastDesired, setLastDesired] = useState(desired);
-    const cancelRef = useRef<(() => void) | null>(null);
+    const ticketRef = useRef<RenderTicket | null>(null);
 
     /* Render-phase reset on the falling edge (React's documented pattern for
        adjusting state when a prop changes). It has to happen: without it a card
@@ -28,29 +29,34 @@ export function useScheduledMount(desired: boolean): boolean {
         if (!desired && mounted) setMounted(false);
     }
 
+    // A directly requested editor has really mounted too. Retain that fact
+    // when composition temporarily keeps it alive after ownership changes.
+    if (desired && immediate && !mounted) setMounted(true);
+
     useEffect(() => {
-        cancelRef.current?.();
-        cancelRef.current = null;
+        ticketRef.current?.cancel();
+        ticketRef.current = null;
 
-        if (!desired || mounted) return;
+        if (!desired || mounted || immediate) return;
 
-        cancelRef.current = scheduleMount(() => {
-            cancelRef.current = null;
-            setMounted(true);
-        });
+        const ticket = scheduleMount(() => setMounted(true));
+        ticketRef.current = ticket;
 
         return () => {
-            cancelRef.current?.();
-            cancelRef.current = null;
+            ticket.cancel();
+            if (ticketRef.current === ticket) ticketRef.current = null;
         };
-    }, [desired, mounted]);
+    }, [desired, mounted, immediate]);
 
     /* Report back once the mount has actually committed. The scheduler holds
        the next card until this lands, which is what stops a heavy canvas from
        batching a whole queue into one render. */
-    useEffect(() => {
-        if (mounted) notifyMountCommitted();
+    useLayoutEffect(() => {
+        if (mounted) {
+            ticketRef.current?.commit();
+            ticketRef.current = null;
+        }
     }, [mounted]);
 
-    return desired && mounted;
+    return desired && (immediate || mounted);
 }

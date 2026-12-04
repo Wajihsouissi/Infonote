@@ -4,6 +4,9 @@ import { v4 as uuidv4 } from 'uuid';
 import type { AppState, StorageSlice } from '../types';
 import { isAppNodeType, type AppNode } from '../../types';
 import { withoutHistory, clearHistory } from '../temporalControl';
+import { normalizeBlockIds } from '../../features/editor/document/blockIdentity';
+import type { Block } from '../../features/editor/types';
+import { recoverRepeatedContent } from '../../services/storage/workspace/repeatedContentRecovery';
 
 /**
  * Bring one stored node into a shape the canvas can render, or reject it.
@@ -17,23 +20,35 @@ function sanitizeNode(raw: unknown): AppNode | null {
     if (!node.id || !isAppNodeType(node.type)) return null;
     if (!node.data || typeof node.data !== 'object') return null;
 
-    const data: Record<string, unknown> = { ...node.data };
+    // Preserve valid records by reference: the storage writer compares their
+    // data references to its committed graph. Cloning every payload here made
+    // the first one-card edit after reload rewrite every saved node.
+    let data = node.data as Record<string, unknown>;
     if (node.type === 'note' || node.type === 'fused-note') {
         const content = data.content;
         if (typeof content === 'string') {
             // Very old notes stored their body as one plain string.
-            data.content = content ? [{ id: uuidv4(), type: 'text', content }] : [];
+            data = { ...data, content: content ? [{ id: uuidv4(), type: 'text', content }] : [] };
         } else if (content == null) {
-            data.content = [];
+            data = { ...data, content: [] };
         } else if (!Array.isArray(content)) {
             // Unreadable body: keep the original beside an empty one rather than
             // lose it, so it can still be recovered from the stored record.
             console.error(`[loadGraph] Unknown content format on node ${node.id}; preserved as _lostContent.`);
-            data._lostContent = content;
-            data.content = [];
+            data = { ...data, _lostContent: content, content: [] };
         }
     }
-    return { ...node, data } as AppNode;
+    if (Array.isArray(data.content)) {
+        const recovered = recoverRepeatedContent(data.content as Block[]);
+        if (recovered) data = {
+            ...data,
+            content: recovered.content,
+            _contentRecovery: { ...recovered.recovery, ...(data._contentRecovery !== undefined ? { previous: data._contentRecovery } : {}) },
+        };
+        const content = normalizeBlockIds(data.content as Block[]);
+        if (content !== data.content) data = { ...data, content };
+    }
+    return data === node.data ? node as AppNode : { ...node, data } as AppNode;
 }
 
 const isEdge = (raw: unknown): raw is Edge => {

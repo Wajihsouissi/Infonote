@@ -1,42 +1,9 @@
-export interface LinkMetadata {
-    url: string;
-    title: string;
-    description: string;
-    favicon: string;
-    image: string;
-    provider: string;
-    embedUrl?: string;
-    isEmbeddable: boolean;
-    error?: boolean;
-}
+import { MetadataCache } from './metadata/MetadataCache';
+import type { LinkMetadata } from './metadata/types';
+export type { LinkMetadata } from './metadata/types';
 
-// In-memory cache for speed
-const memoryCache = new Map<string, LinkMetadata>();
-
-// Retrieve from localStorage cache on load
-const loadCacheFromStorage = (): Record<string, LinkMetadata> => {
-    try {
-        const stored = localStorage.getItem('chnk_metadata_cache');
-        return stored ? JSON.parse(stored) : {};
-    } catch (e) {
-        console.error('Failed to load metadata cache from storage', e);
-        return {};
-    }
-};
-
-const saveCacheToStorage = (cache: Record<string, LinkMetadata>) => {
-    try {
-        localStorage.setItem('chnk_metadata_cache', JSON.stringify(cache));
-    } catch (e) {
-        console.error('Failed to save metadata cache to storage', e);
-    }
-};
-
-// Initialize memory cache from localStorage
-const initialCache = loadCacheFromStorage();
-Object.entries(initialCache).forEach(([url, data]) => {
-    memoryCache.set(url, data);
-});
+const cache = new MetadataCache();
+const inFlight = new Map<string, Promise<LinkMetadata>>();
 
 /**
  * Clean and normalize URLs to ensure consistent caching and fetching
@@ -318,14 +285,18 @@ function createFallbackMetadata(urlStr: string): LinkMetadata {
 /**
  * Fetch Open Graph metadata with caching, retries, and high-fidelity fallback
  */
-export async function fetchMetadata(urlStr: string, retries = 2): Promise<LinkMetadata> {
+export function fetchMetadata(urlStr: string, retries = 2): Promise<LinkMetadata> {
     const url = normalizeUrl(urlStr);
-    
-    // Check cache first
-    if (memoryCache.has(url)) {
-        return memoryCache.get(url)!;
-    }
+    const saved = cache.get(url);
+    if (saved) return Promise.resolve(saved);
+    const pending = inFlight.get(url);
+    if (pending) return pending;
+    const request = fetchUncachedMetadata(url, retries).finally(() => { inFlight.delete(url); });
+    inFlight.set(url, request);
+    return request;
+}
 
+async function fetchUncachedMetadata(url: string, retries: number): Promise<LinkMetadata> {
     const { provider, isEmbeddable, embedUrl } = detectProvider(url);
     const fallback = createFallbackMetadata(url);
 
@@ -347,10 +318,7 @@ export async function fetchMetadata(urlStr: string, retries = 2): Promise<LinkMe
                         isEmbeddable: true
                     };
 
-                    memoryCache.set(url, result);
-                    const currentStorage = loadCacheFromStorage();
-                    currentStorage[url] = result;
-                    saveCacheToStorage(currentStorage);
+                    cache.set(url, result);
 
                     return result;
                 }
@@ -392,10 +360,7 @@ export async function fetchMetadata(urlStr: string, retries = 2): Promise<LinkMe
                 };
 
                 // Add to cache
-                memoryCache.set(url, result);
-                const currentStorage = loadCacheFromStorage();
-                currentStorage[url] = result;
-                saveCacheToStorage(currentStorage);
+                cache.set(url, result);
 
                 return result;
             } else {
@@ -413,7 +378,7 @@ export async function fetchMetadata(urlStr: string, retries = 2): Promise<LinkMe
     // If fetch failed completely, return the fallback metadata but store it in memory only 
     // to allow retries in future sessions, or cache it with an 'error' flag so we don't spam requests in this session.
     const errorResult = { ...fallback, error: true };
-    memoryCache.set(url, errorResult);
+    cache.set(url, errorResult, false);
     
     return errorResult;
 }

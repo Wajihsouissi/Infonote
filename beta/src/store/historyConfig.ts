@@ -80,6 +80,15 @@ export function historyEquality(past: HistoryState, curr: HistoryState): boolean
     return true; // only volatile differences → not a real change
 }
 
+/** Keep a live selection when possible; structural Undo can restore its old
+ * selected roots when the currently selected objects no longer exist. */
+export function selectionAfterHistory(nodes: AppNode[], currentIds: Set<string>, parentId: string | null, restoreSnapshot = true): Set<string> {
+    const visible = nodes.filter(n => (n.parentId ?? null) === parentId);
+    const surviving = new Set(visible.filter(n => currentIds.has(n.id)).map(n => n.id));
+    if (surviving.size || !restoreSnapshot) return surviving;
+    return new Set(visible.filter(n => n.selected).map(n => n.id));
+}
+
 /**
  * Coalesce a burst of rapid mutations into a SINGLE undo step using a
  * leading-edge debounce.
@@ -94,10 +103,19 @@ export function historyEquality(past: HistoryState, curr: HistoryState): boolean
  * Typing commits land ~300ms apart (editor debounce), so they stay as separate,
  * sentence-sized steps rather than collapsing into one.
  */
+let historyBoundary = 0;
+export function resetHistoryCoalescing() { historyBoundary++; }
+
 export function createCoalescingHandleSet(waitMs: number) {
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let boundary = historyBoundary;
     return <Args extends unknown[]>(handleSet: (...args: Args) => void) =>
         (...args: Args) => {
+            if (boundary !== historyBoundary) {
+                if (timer) clearTimeout(timer);
+                timer = null;
+                boundary = historyBoundary;
+            }
             const isLeadingEdge = timer === null;
             if (timer) clearTimeout(timer);
             timer = setTimeout(() => { timer = null; }, waitMs);

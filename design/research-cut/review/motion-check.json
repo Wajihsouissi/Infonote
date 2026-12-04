@@ -1,0 +1,10 @@
+{
+  "from": "matrix(0.818876, -0.0429155, 0.0429155, 0.818876, -493, 139)",
+  "to": "matrix(0.998629, 0.0523394, -0.0523394, 0.998629, 0, 0)",
+  "reverse": "matrix(0.818876, -0.0429155, 0.0429155, 0.818876, -493, 139)",
+  "waitsForViewport": true,
+  "reversible": true,
+  "mobileBefore": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, 0, 28)",
+  "mobileAfter": "matrix(1, 0, 0, 1, 0, 0)",
+  "mobileWaitsForViewport": true
+}

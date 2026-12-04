@@ -1,6 +1,6 @@
 import type { Block } from '../editor/types';
 import { parseAIContent } from '../editor/text/aiMarkdown';
-import { normalizeChunkBlocks } from '../card/chunkItUtils';
+import { normalizeChunkBlocks } from '../card/ui/chunking/chunkItUtils';
 
 export type AIResultPart = {
     start: number;

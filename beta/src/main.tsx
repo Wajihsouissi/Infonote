@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/design-system.css'; // global design tokens — must load first
 import '@xyflow/react/dist/style.css';
@@ -9,9 +9,15 @@ import '@fontsource/outfit/400.css';
 import '@fontsource/outfit/500.css';
 import '@fontsource/outfit/600.css';
 import '@fontsource/outfit/700.css';
-import { App } from './App';
-import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorBoundary } from './app/errors/ErrorBoundary';
 import { startErrorReports } from './services/errorReports';
+import { WorkspaceLoading } from './app/recovery/WorkspaceLoading';
+
+// Recovery must remain reachable without importing the application/store or
+// starting persistence. This is an independent entry, not another canvas view.
+const Root = lazy(() => window.location.pathname.replace(/\/+$/, '') === '/recovery'
+    ? import('./app/recovery/RecoveryPage').then(module => ({ default: module.RecoveryPage }))
+    : import('./app/App').then(module => ({ default: module.App })));
 
 /* The canvas owns zoom. The browser's own page zoom (Ctrl +/-, Ctrl+wheel,
    trackpad pinch) would scale the whole UI instead, so it is suppressed. */
@@ -37,7 +43,7 @@ startErrorReports();
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <ErrorBoundary>
-            <App />
+            <Suspense fallback={<WorkspaceLoading />}><Root /></Suspense>
         </ErrorBoundary>
     </StrictMode>,
 );

@@ -3,12 +3,13 @@ import { type Edge, addEdge, applyNodeChanges, applyEdgeChanges, reconnectEdge }
 import { v4 as uuidv4 } from 'uuid';
 import { type AppNode, getNodeLabel } from '../../types';
 import type { Block } from '../../features/editor/types';
+import { normalizeBlockIds } from '../../features/editor/document/blockIdentity';
 import { MIN_FUSED_SIZE, BASE_UNIT, snapToGridValue } from '../../config/layout';
 import { computeCanvasContentReconciliation } from '../contentSync';
 import { withoutHistory } from '../temporalControl';
 import { checkNodeCreationLimits } from '../nodeLimits';
 import { getBlockNodeStyle, HYDRATE_SIZE_PROFILE } from '../blockNodeStyle';
-import { scheduleParentSync } from '../graphHelpers';
+import { collectNodeBranch, scheduleParentSync } from '../graphHelpers';
 import type { AppState, NodeCoreSlice } from '../types';
 
 /**
@@ -147,6 +148,7 @@ export const createNodeSlice: StateCreator<AppState, [], [], NodeCoreSlice> = (s
             data: defaultData as AppNode['data'],
             parentId: targetParentId,
         } as AppNode;
+        if (Array.isArray(newNode.data.content)) newNode.data.content = normalizeBlockIds(newNode.data.content);
 
 
         set((state) => {
@@ -180,6 +182,22 @@ export const createNodeSlice: StateCreator<AppState, [], [], NodeCoreSlice> = (s
     },
 
     updateNodeData: (id, data) => {
+        const existingNode = get().nodes.find((node) => node.id === id);
+        if (existingNode?.type === 'note' && existingNode.data.mapRole === 'outline-section') {
+            const headingId = existingNode.data.outlineHeadingId;
+            if (Array.isArray(data.content)) {
+                const heading = data.content.find((block) => block.id === headingId);
+                if (heading) data = { ...data, label: heading.content || 'Untitled section' };
+            } else if (typeof data.label === 'string' && Array.isArray(existingNode.data.content)) {
+                data = {
+                    ...data,
+                    content: existingNode.data.content.map((block) => block.id === headingId
+                        ? { ...block, content: data.label as string }
+                        : block),
+                };
+            }
+        }
+        if (Array.isArray(data.content)) data = { ...data, content: normalizeBlockIds(data.content) };
         const updatedAt = new Date().toISOString();
         set({
             nodes: get().nodes.map((node) => {
@@ -190,10 +208,17 @@ export const createNodeSlice: StateCreator<AppState, [], [], NodeCoreSlice> = (s
         });
 
         const { currentParentId } = get();
+        const editedNode = get().nodes.find((node) => node.id === id);
         
         // Sync parent content if we're updating a child node
         if (currentParentId) {
             scheduleParentSync(currentParentId, () => get().syncParentContent(currentParentId));
+        }
+        // An outline section is also a note on its own parent canvas. Editing it
+        // while viewing its deeper canvas must still update the enclosing note.
+        if (data.content && editedNode?.parentId && editedNode.parentId !== currentParentId) {
+            const parentId = editedNode.parentId;
+            scheduleParentSync(parentId, () => get().syncParentContent(parentId));
         }
 
         // BIDIRECTIONAL SYNC: once a note has been intentionally mapped, a
@@ -210,7 +235,8 @@ export const createNodeSlice: StateCreator<AppState, [], [], NodeCoreSlice> = (s
                 if (reconciliation) {
                     const directChildren = get().nodes.filter((node) => node.parentId === id);
                     const remainingChildren = directChildren.filter((node) => !reconciliation.nodeIdsToRemove.includes(node.id));
-                    const limitViolation = reconciliation.missingBlocks.length > 0
+                    const missingCount = reconciliation.missingBlocks.length + reconciliation.missingOutlineSections.length;
+                    const limitViolation = missingCount > 0
                         ? checkNodeCreationLimits({
                             nodes: get().nodes,
                             targetParentId: id,
@@ -246,21 +272,40 @@ export const createNodeSlice: StateCreator<AppState, [], [], NodeCoreSlice> = (s
                         additionY = snapToGridValue(additionY + style.height + BASE_UNIT);
                         return node;
                     });
+                    const sectionAdditions: AppNode[] = limitViolation ? [] : reconciliation.missingOutlineSections.map((section) => {
+                        const style = { width: MIN_FUSED_SIZE, height: BASE_UNIT * 18 };
+                        const node: AppNode = {
+                            id: uuidv4(), type: 'note', parentId: id,
+                            position: { x: BASE_UNIT, y: additionY }, style,
+                            data: {
+                                label: section.heading.content || 'Untitled section',
+                                content: section.blocks,
+                                viewMode: 'expanded', icon: 'FileText',
+                                mapRole: 'outline-section',
+                                outlineLevel: section.level,
+                                outlineHeadingId: section.heading.id,
+                            },
+                        };
+                        additionY = snapToGridValue(additionY + style.height + BASE_UNIT);
+                        return node;
+                    });
 
                     // Do not reshuffle a tree a person has arranged. A new
                     // written idea stays as a clear, unclassified peer until
                     // the person decides which section it belongs beneath.
                     const additionEdges: Edge[] = [];
-                    const hasNewMapIdeaToReview = additions.length > 0;
+                    const hasNewMapIdeaToReview = additions.length + sectionAdditions.length > 0;
 
                     const updatesById = new Map(reconciliation.nodesToUpdate.map((update) => [update.id, update.data]));
-                    const removals = new Set(reconciliation.nodeIdsToRemove);
-                    const hasDerivedChange = reconciliation.shouldUpdate || additions.length > 0 || !updatedNode.data.hasNestedCanvasSync;
+                    const removals = new Set(reconciliation.nodeIdsToRemove.length > 0
+                        ? collectNodeBranch(get().nodes, reconciliation.nodeIdsToRemove).map((node) => node.id)
+                        : []);
+                    const hasDerivedChange = reconciliation.shouldUpdate || additions.length + sectionAdditions.length > 0 || !updatedNode.data.hasNestedCanvasSync;
                     const syncNeedsReview = Boolean(limitViolation) || hasNewMapIdeaToReview;
                     const syncMessage = limitViolation
-                        ? `Your note changed, but ${reconciliation.missingBlocks.length} idea${reconciliation.missingBlocks.length === 1 ? '' : 's'} could not be added to this canvas because it is full.`
+                        ? `Your note changed, but ${missingCount} idea${missingCount === 1 ? '' : 's'} could not be added to this canvas because it is full.`
                         : hasNewMapIdeaToReview
-                            ? `Your note and map are synced. ${additions.length} new idea${additions.length === 1 ? ' is' : 's are'} ready to organize on the map.`
+                            ? `Your note and map are synced. ${additions.length + sectionAdditions.length} new idea${additions.length + sectionAdditions.length === 1 ? ' is' : 's are'} ready to organize on the map.`
                         : 'The note and its canvas are synced.';
 
                     if (hasDerivedChange) {
@@ -287,12 +332,23 @@ export const createNodeSlice: StateCreator<AppState, [], [], NodeCoreSlice> = (s
                                             return update ? { ...node, data: update } as AppNode : node;
                                         }),
                                     ...additions,
+                                    ...sectionAdditions,
                                 ],
                                 edges: [
                                     ...state.edges.filter((edge) => !removals.has(edge.source) && !removals.has(edge.target)),
                                     ...additionEdges,
                                 ],
                             }));
+                        });
+                        // An edited parent section may itself have an open map.
+                        // Reconcile that map from the same block identities so
+                        // deeper canvases do not keep stale copies of the text.
+                        reconciliation.nodesToUpdate.forEach((update) => {
+                            const child = get().nodes.find((node) => node.id === update.id);
+                            if (child?.type === 'note' && child.data.mapRole === 'outline-section'
+                                && child.data.hasNestedCanvasSync && Array.isArray(child.data.content)) {
+                                withoutHistory(() => get().updateNodeData(child.id, { content: child.data.content }));
+                            }
                         });
                     }
                 }

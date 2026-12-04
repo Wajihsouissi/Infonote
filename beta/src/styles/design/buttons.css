@@ -21,8 +21,8 @@
   --orb-ground: transparent;
 
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: var(--dock-primary-size);
+  height: var(--dock-primary-size);
   --corner-smooth: superellipse(2);
   /* Rounder than a panel: the FAB is the one control that reads as an object
      rather than a surface. Capped at half the box so the same class on the
@@ -180,6 +180,14 @@
   to {
     --orb-sweep: 1turn;
   }
+}
+
+/* These idle shadow/gradient animations repaint continuously. Keep their
+   current appearance through canvas gestures, then resume from the same point
+   once the camera/card settles. New editor mounts use the same gesture gate. */
+html[data-canvas-streaming] .special-primary-btn,
+html[data-canvas-streaming] .special-primary-btn::after {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,136 @@
+{
+  "generationMode": "built-in ImageGen",
+  "imageCount": 14,
+  "nativeResolution": {
+    "width": 1672,
+    "height": 941
+  },
+  "frames": [
+    {
+      "id": "01",
+      "file": "01-the-idea.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-b4cd8146-25bf-42bf-91c9-51c9116b105d.png",
+      "File": "01-the-idea.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1545093
+    },
+    {
+      "id": "02",
+      "file": "02-one-idea-three-tools.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-f374b5f4-6eb9-451e-99be-94479c1babf0.png",
+      "File": "02-one-idea-three-tools.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1714721
+    },
+    {
+      "id": "03",
+      "file": "03-one-place.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-b4df49ba-eaf6-487d-a1e0-1cfcbc553f5c.png",
+      "File": "03-one-place.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1561528
+    },
+    {
+      "id": "04",
+      "file": "04-collect-and-connect.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-40211d81-e8b9-46a7-b4b6-1b210f7e7153.png",
+      "File": "04-collect-and-connect.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1640303
+    },
+    {
+      "id": "05",
+      "file": "05-a-real-document.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-db4def17-0508-4d8e-9aad-ac0990346bdc.png",
+      "File": "05-a-real-document.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1693974
+    },
+    {
+      "id": "06a",
+      "file": "06a-open-the-note.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-377f9a03-8e5c-414c-820d-804ef724af9a.png",
+      "File": "06a-open-the-note.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1545379
+    },
+    {
+      "id": "06b",
+      "file": "06b-note-becomes-mindmap.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-cfcf8380-7fca-4770-bde9-aceb2fe5b0dd.png",
+      "File": "06b-note-becomes-mindmap.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1635663
+    },
+    {
+      "id": "07",
+      "file": "07-a-canvas-inside-every-card.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-d495392d-45f7-4f5c-930d-c8d50b8257d4.png",
+      "File": "07-a-canvas-inside-every-card.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1742335
+    },
+    {
+      "id": "08",
+      "file": "08-overview-and-focus.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-906d0c4d-bf57-4069-a5f5-692129801d75.png",
+      "File": "08-overview-and-focus.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1719046
+    },
+    {
+      "id": "09a",
+      "file": "09a-ai-ask.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-eab33fab-1c93-4dd2-a256-786af037ec4f.png",
+      "File": "09a-ai-ask.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1673171
+    },
+    {
+      "id": "09b",
+      "file": "09b-ai-create.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-2786ac52-b048-43bf-84d8-94a288b7f6c8.png",
+      "File": "09b-ai-create.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1659030
+    },
+    {
+      "id": "09c",
+      "file": "09c-ai-write.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-2918ad42-221f-4e30-b77b-67f6bf2d4994.png",
+      "File": "09c-ai-write.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1585027
+    },
+    {
+      "id": "10",
+      "file": "10-the-whole-picture.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-13702ea5-c6ae-4a9d-8e18-11b1a3ba5dca.png",
+      "File": "10-the-whole-picture.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1747824
+    },
+    {
+      "id": "11",
+      "file": "11-end-card.png",
+      "original": "C:\\Users\\Wajih souissi\\.codex\\generated_images\\01a116dc-3f19-73e0-ac90-d303a21b4f45\\exec-462f9d6f-a8a8-47ea-9afc-ea597981b76d.png",
+      "File": "11-end-card.png",
+      "Width": 1672,
+      "Height": 941,
+      "Bytes": 1546788
+    }
+  ]
+}

@@ -3,11 +3,14 @@ import type { MutableRefObject } from 'react';
 import type { Block, BlockType, BlockMetadata, BlockDropPosition } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 import { useStore } from '../../../store/useStore';
-import { getNodeBlocks } from '../../../types';
-import { endBlockDrag } from '../blockDragLock';
+import { removeTransferredBlocks, finishBlockTransfer } from '../drag/blockTransfer';
 import { ingestFiles } from '../../../services/assets';
-import { canAbsorbIntoGallery, mergeIntoGallery, claimGalleryItem, GALLERY_DRAG_MIME } from '../galleryTypes';
-import { startDragSession } from '../dragSession';
+import { canAbsorbIntoGallery, mergeIntoGallery, claimGalleryItem, GALLERY_DRAG_MIME } from '../gallery/galleryTypes';
+import { startDragSession, readDragData } from '../drag/dragSession';
+import { blocksForDrag, reorderBlocks, transferWithinDocument } from '../drag/blockReorder';
+import { beginHistoryGesture, endHistoryGesture } from '../../../store/temporalControl';
+import { resolveBlockDragPayload } from '../drag/blockDragPayload';
+import { currentBlockInsertionRoot, currentBlockInsertionTarget } from '../drag/blockInsertionPreview';
 
 interface DragAndDropProps {
     blocks: Block[];
@@ -31,70 +34,70 @@ export function useBlockDragAndDrop({
     editorId
 }: DragAndDropProps) {
 
-    // Helper: Remove blocks from source node (if different from current)
+    // The document adapter retains its same-node guard and graph deletion API.
     const removeBlocksFromSource = useCallback((blockIds: string[], sourceNodeId: string | null) => {
-
         if (sourceNodeId && sourceNodeId !== nodeId) {
             const { nodes, updateNodeData, setNodes } = useStore.getState();
-            const sourceNode = nodes.find(n => n.id === sourceNodeId);
-
-
-            const currentContent = sourceNode ? getNodeBlocks(sourceNode.data) : undefined;
-            if (sourceNode && currentContent) {
-                const newContent = currentContent.filter((b) => !blockIds.includes(b.id));
-
-
-                updateNodeData(sourceNodeId, { content: newContent });
-
-                // If source node is now empty and is a fused-note, delete it
-                if (newContent.length === 0 && sourceNode.type === 'fused-note') {
-                    setTimeout(() => {
-                        setNodes(nds => nds.filter(n => n.id !== sourceNodeId));
-                    }, 0);
-                }
-            }
-
-            // Trigger cleanup events
-            if (window.chnkItMultiDragCleanup) {
-                window.chnkItMultiDragCleanup();
-                delete window.chnkItMultiDragCleanup;
-            }
-            // Signal SortableBlockWrapper.handleDragEnd that the drop was already handled.
-            window.chnkItCrossEditorDropHandled = true;
-            endBlockDrag();
-            window.dispatchEvent(new CustomEvent('chnk-it-clear-selection'));
+            removeTransferredBlocks(sourceNodeId, blockIds, {
+                nodes, updateNodeData,
+                removeNode: id => setNodes(nds => nds.filter(node => node.id !== id)),
+            }, 'document');
+            finishBlockTransfer();
         }
     }, [nodeId]);
 
     const handleMoveBlock = useCallback((sourceId: string, targetId: string, position: BlockDropPosition, dataTransfer?: DataTransfer) => {
+        if (sourceId === targetId || !blocks.some(block => block.id === targetId)) return;
+        const rawPayload=dataTransfer?readDragData({dataTransfer},'application/chnk-it-block-data'):'';
+        const resolved=rawPayload?resolveBlockDragPayload(rawPayload,useStore.getState().nodes):null;
+        if(rawPayload&&!resolved)return;
 
         // Check for cross-editor or cross-node move via DataTransfer
         let isCrossEditor = false;
         if (dataTransfer) {
-            const sourceEditorId = dataTransfer.getData('application/chnk-it-editor-id');
+            const sourceEditorId = readDragData({ dataTransfer }, 'application/chnk-it-editor-id');
             if (sourceEditorId && sourceEditorId !== editorId) {
                 isCrossEditor = true;
             }
         }
 
+        if (isCrossEditor && nodeId && dataTransfer) {
+            const raw = readDragData({dataTransfer}, 'application/chnk-it-block-data');
+            const payload=resolved;
+            if(!raw||!payload)return;
+            if (payload.sourceNodeId === nodeId) {
+                const state = useStore.getState(), root = state.nodes.find(node=>node.id===nodeId)?.data.content;
+                if (!Array.isArray(root)) return;
+                const next = transferWithinDocument(root, payload.blocks, targetId, position);
+                if (next === root) return;
+                beginHistoryGesture(state);
+                try { state.updateNodeData(nodeId, {content:next}); }
+                finally { endHistoryGesture(useStore.getState()); }
+                window.chnkItRemoveDraggedBlocks = null;
+                finishBlockTransfer('cross-editor');
+                return;
+            }
+        }
+
+        let sourceNodeToRemove: string | null = null;
+        const accepted = { moved:false, ids:[] as string[] };
         if (dataTransfer && !isCrossEditor) {
             try {
-                const rawData = dataTransfer.getData('application/chnk-it-block-data');
+                const rawData = readDragData({ dataTransfer }, 'application/chnk-it-block-data');
                 if (rawData) {
-                    const parsed = JSON.parse(rawData);
+                    const parsed = resolved!;
                     const sourceNodeId = parsed.sourceNodeId;
 
                     if (sourceNodeId && sourceNodeId !== nodeId) {
 
                         let blocksToRemove: string[] = [];
                         if (parsed.blocks) blocksToRemove = parsed.blocks.map((b: { id: string }) => b.id);
-                        else if (parsed.block) blocksToRemove = [parsed.block.id];
 
                         // If parsing failed to get blocks but we have sourceId, use that
                         if (blocksToRemove.length === 0 && sourceId) blocksToRemove = [sourceId];
 
                         // Execute removal from source
-                        removeBlocksFromSource(blocksToRemove, sourceNodeId);
+                        if (blocksToRemove.length) sourceNodeToRemove = sourceNodeId;
                     }
                 }
             } catch (e) {
@@ -102,21 +105,20 @@ export function useBlockDragAndDrop({
             }
         }
 
+        beginHistoryGesture(useStore.getState());
+        try {
         setBlocks(prev => {
             let blocksToMove: Block[] = [];
             let sourceIds: string[] = [];
 
             if (dataTransfer) {
                 try {
-                    const rawData = dataTransfer.getData('application/chnk-it-block-data');
+                    const rawData = readDragData({ dataTransfer }, 'application/chnk-it-block-data');
                     if (rawData) {
-                        const parsed = JSON.parse(rawData);
+                        const parsed = resolved!;
                         if (parsed.blocks) {
                             blocksToMove = parsed.blocks;
                             sourceIds = blocksToMove.map(b => b.id);
-                        } else if (parsed.block) {
-                            blocksToMove = [parsed.block];
-                            sourceIds = [parsed.block.id];
                         }
                     }
                 } catch (e) { console.error("Failed to parse drop data", e); }
@@ -126,8 +128,8 @@ export function useBlockDragAndDrop({
             if (blocksToMove.length === 0) {
                 const fromIndex = prev.findIndex(b => b.id === sourceId);
                 if (fromIndex !== -1) {
-                    blocksToMove = [prev[fromIndex]];
-                    sourceIds = [sourceId];
+                    blocksToMove = blocksForDrag(prev, selectedBlockIds.has(sourceId) ? selectedBlockIds : new Set([sourceId]));
+                    sourceIds = blocksToMove.map(block => block.id);
                 }
             }
 
@@ -137,14 +139,18 @@ export function useBlockDragAndDrop({
             }
 
             if (blocksToMove.length === 0) return prev;
+            // Local state owns the latest text and document order, not the
+            // dragstart snapshot. A selected target is a deliberate no-op.
+            if (!isCrossEditor && sourceIds.every(id => prev.some(block => block.id === id))) {
+                blocksToMove = blocksForDrag(prev, new Set(sourceIds));
+                sourceIds = blocksToMove.map(block => block.id);
+            }
+            if (sourceIds.includes(targetId)) return prev;
 
 
             const originalTargetIndex = prev.findIndex(b => b.id === targetId);
             if (originalTargetIndex === -1 && prev.length > 0) {
-                console.warn(`Target block ${targetId} not found, appending to end`);
-                const newBlocks = prev.filter(b => !sourceIds.includes(b.id));
-                newBlocks.push(...blocksToMove);
-                return newBlocks;
+                return prev;
             }
 
             /* Dropped INTO a piece of media rather than beside it: the two become
@@ -160,74 +166,44 @@ export function useBlockDragAndDrop({
                         .map(b => (b.id === targetId ? gallery : b));
                     debouncedOnUpdate(merged);
 
-                    claimGalleryItem(sourceIds);
-                    if (isCrossEditor && typeof window.chnkItRemoveDraggedBlocks === 'function') {
-                        window.chnkItRemoveDraggedBlocks(sourceIds);
-                        window.chnkItRemoveDraggedBlocks = null;
-                    }
+                    accepted.moved = true; accepted.ids = sourceIds;
                     return merged;
                 }
             }
 
-            let insertIndex = originalTargetIndex;
-            if (position === 'bottom') insertIndex += 1;
-
-            let removedBefore = 0;
-            for (let i = 0; i < insertIndex; i++) {
-                if (sourceIds.includes(prev[i].id)) removedBefore++;
-            }
-
-            const finalInsertIndex = insertIndex - removedBefore;
-            const newBlocks = prev.filter(b => !sourceIds.includes(b.id));
-            
-            const targetBlock = originalTargetIndex !== -1 ? prev[originalTargetIndex] : null;
-            
-            // Notion-like behavior: If dropping on the bottom of an expanded toggle, 
-            // make the moved blocks children of that toggle.
-            const updatedBlocksToMove = blocksToMove.map(b => {
-                if (targetBlock && targetBlock.type === 'toggle' && !targetBlock.metadata?.isCollapsed && position === 'bottom') {
-                    // Calculate relative indent: if moving multiple blocks, maintain their relative indentation
-                    const baseIndent = blocksToMove[0].indent || 0;
-                    const relativeIndent = (b.indent || 0) - baseIndent;
-                    return { ...b, indent: (targetBlock.indent || 0) + 1 + relativeIndent };
-                }
-                return b;
-            });
-
-            newBlocks.splice(finalInsertIndex, 0, ...updatedBlocksToMove);
+            const newBlocks = reorderBlocks(prev, blocksToMove, targetId, position);
+            if (newBlocks === prev) return prev;
             debouncedOnUpdate(newBlocks);
 
             /* Dragged out of a gallery and dropped between blocks: the picture is
                a block in this document now, so the board has to let go of it. */
-            claimGalleryItem(sourceIds);
-
-            // If it is a cross-editor drop, trigger source removal callback
-            if (isCrossEditor && typeof window.chnkItRemoveDraggedBlocks === 'function') {
-                window.chnkItRemoveDraggedBlocks(sourceIds);
-                window.chnkItRemoveDraggedBlocks = null;
-            }
+            accepted.moved = true; accepted.ids = sourceIds;
 
             return newBlocks;
         });
+
+        if (!accepted.moved) return;
+        claimGalleryItem(accepted.ids);
+        if (isCrossEditor && typeof window.chnkItRemoveDraggedBlocks === 'function') {
+            window.chnkItRemoveDraggedBlocks(accepted.ids);
+            window.chnkItRemoveDraggedBlocks = null;
+        } else if (sourceNodeToRemove) removeBlocksFromSource(accepted.ids,sourceNodeToRemove);
 
         if (isCrossEditor) {
             // The source editor just dropped the block from its own state, so the drag
             // source element unmounts before `dragend` fires — and a detached element's
             // dragend never reaches SortableBlockWrapper. Run the end-of-drag cleanup
             // here instead, or the drag lock stays raised and blocks all editing.
-            window.chnkItCrossEditorDropHandled = true;
-            endBlockDrag();
-            window.dispatchEvent(new CustomEvent('chnk-it-clear-selection'));
+            finishBlockTransfer('cross-editor');
         }
-    }, [debouncedOnUpdate, setBlocks, removeBlocksFromSource, nodeId, editorId]);
+        } finally { endHistoryGesture(useStore.getState()); }
+    }, [blocks, selectedBlockIds, debouncedOnUpdate, setBlocks, removeBlocksFromSource, nodeId, editorId]);
 
     const handleBlockDragStart = useCallback((e: React.DragEvent, block: Block) => {
         const isMulti = selectedBlockIds.has(block.id) && selectedBlockIds.size > 1;
         e.dataTransfer.effectAllowed = 'copyMove';
 
-        const blocksToDrag = isMulti
-            ? blocks.filter(b => selectedBlockIds.has(b.id))
-            : [block];
+        const blocksToDrag = blocksForDrag(blocks, isMulti ? selectedBlockIds : new Set([block.id]));
 
         startDragSession(e.dataTransfer, {
             'application/chnk-it-block-id': block.id,
@@ -291,29 +267,41 @@ export function useBlockDragAndDrop({
             return;
         }
 
-        const type = e.dataTransfer.getData('application/reactflow-block-type') as BlockType;
+        const type = readDragData(e, 'application/reactflow-block-type') as BlockType;
         if (type) {
-            const sourceBlockId = e.dataTransfer.getData('application/chnk-it-block-id');
+            const sourceBlockId = readDragData(e, 'application/chnk-it-block-id');
+            const rawPayload=readDragData(e,'application/chnk-it-block-data');
+            const resolved=rawPayload?resolveBlockDragPayload(rawPayload,useStore.getState().nodes):null;
+            if(rawPayload&&!resolved)return;
 
             // Parse block data to get source info
             let sourceNodeId: string | null = null;
             let blocksFromData: Block[] = [];
 
             try {
-                const rawData = e.dataTransfer.getData('application/chnk-it-block-data');
+                const rawData = readDragData(e, 'application/chnk-it-block-data');
                 if (rawData) {
-                    const parsed = JSON.parse(rawData);
+                    const parsed = resolved!;
                     sourceNodeId = parsed.sourceNodeId || null;
                     if (parsed.blocks) {
                         blocksFromData = parsed.blocks;
-                    } else if (parsed.block) {
-                        blocksFromData = [parsed.block];
                     }
                 }
             } catch (err) { console.error("Failed to parse drop data", err); }
 
 
             if (sourceBlockId) {
+                // A preview can move the hovered frame away before release.
+                // WebKit may deliver that drop directly to the editor gap,
+                // without another dragover to update its legacy target ref.
+                const previewRoot = currentBlockInsertionRoot();
+                const shown = previewRoot?.dataset.editorId === editorId
+                    ? currentBlockInsertionTarget(previewRoot) : null;
+                const tracked = shown ?? pendingDropTargetRef?.current;
+                if (tracked) {
+                    handleMoveBlock(sourceBlockId, tracked.blockId, tracked.position, e.dataTransfer);
+                    return;
+                }
                 if (blocks.length === 0) {
                     // Drop into empty editor
                     if (blocksFromData.length > 0) {
@@ -321,7 +309,7 @@ export function useBlockDragAndDrop({
                         debouncedOnUpdate(blocksFromData);
 
                         claimGalleryItem(blocksFromData.map(b => b.id));
-                        const sourceEditorId = e.dataTransfer.getData('application/chnk-it-editor-id');
+                        const sourceEditorId = readDragData(e, 'application/chnk-it-editor-id');
                         if (sourceEditorId && sourceEditorId !== editorId && typeof window.chnkItRemoveDraggedBlocks === 'function') {
                             window.chnkItRemoveDraggedBlocks(blocksFromData.map(b => b.id));
                             window.chnkItRemoveDraggedBlocks = null;
@@ -348,13 +336,8 @@ export function useBlockDragAndDrop({
                 }
 
                 // Same-node move (internal reorder) — use container-tracked target if available
-                const tracked = pendingDropTargetRef?.current;
-                if (tracked) {
-                    handleMoveBlock(sourceBlockId, tracked.blockId, tracked.position, e.dataTransfer);
-                } else {
-                    const lastId = blocks[blocks.length - 1].id;
-                    handleMoveBlock(sourceBlockId, lastId, 'bottom', e.dataTransfer);
-                }
+                const lastId = blocks[blocks.length - 1].id;
+                handleMoveBlock(sourceBlockId, lastId, 'bottom', e.dataTransfer);
                 return;
             }
 
@@ -388,7 +371,7 @@ export function useBlockDragAndDrop({
     const handleDragOver = useCallback((e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
-        e.dataTransfer.dropEffect = 'copy';
+        e.dataTransfer.dropEffect = 'move';
     }, []);
 
     return {

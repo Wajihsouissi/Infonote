@@ -1,0 +1,6 @@
+{
+  "prompts": [
+    "[MODE] ASK\n[CARDS SELECTED] no\n[CONTEXT ATTACHED] no\n[REQUEST]\nSummarise what is on this canvas and what is missing.",
+    "Summarise what is on this canvas and what is missing."
+  ]
+}

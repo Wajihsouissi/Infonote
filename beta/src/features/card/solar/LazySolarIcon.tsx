@@ -1,4 +1,4 @@
-import type { LucideProps } from '../../../components/icons';
+import type { LucideProps } from '../../../shared/icons';
 import { useId } from 'react';
 import { useSolarBody } from './index';
 

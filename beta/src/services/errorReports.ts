@@ -1,5 +1,4 @@
 import { insertRow, isSupabaseConfigured } from './supabase/client';
-import { useStore } from '../store/useStore';
 
 /**
  * Crash reports.
@@ -23,6 +22,7 @@ type ErrorSource = 'window-error' | 'unhandled-rejection' | 'error-boundary';
 const MAX_PER_SESSION = 10;
 const seen = new Set<string>();
 let sent = 0;
+let accessToken: () => string | null | undefined = () => undefined;
 
 export function reportError(source: ErrorSource, error: unknown, extra?: string): void {
     try {
@@ -52,7 +52,7 @@ export function reportError(source: ErrorSource, error: unknown, extra?: string)
             stack: err.stack ? String(err.stack).slice(0, 8000) : null,
             url: window.location.pathname,
             user_agent: navigator.userAgent.slice(0, 400),
-        }, useStore.getState().auth.accessToken);
+        }, accessToken());
     } catch {
         // A reporter that throws would turn one crash into two.
     }
@@ -61,7 +61,8 @@ export function reportError(source: ErrorSource, error: unknown, extra?: string)
 let started = false;
 
 /** Listen for the two kinds of crash the app never sees itself. */
-export function startErrorReports(): void {
+export function startErrorReports(getAccessToken?: typeof accessToken): void {
+    if (getAccessToken) accessToken = getAccessToken;
     if (started) return;
     started = true;
     window.addEventListener('error', (event) => reportError('window-error', event.error ?? event.message));

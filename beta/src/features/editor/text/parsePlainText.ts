@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { Block } from '../types';
-import { matchMarkerShortcut } from '../markdownShortcuts';
+import { matchMarkerShortcut } from './markdownShortcuts';
 import { isTableDelimiterLine, normalizeTableRows, splitTableCells } from './markdownTables';
 
 /**

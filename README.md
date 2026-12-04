@@ -1,53 +1,48 @@
-# Chnk it (Infonote)
+# Chnk it
 
-An infinite-canvas note-taking app: atomic note cards, a block-based editor,
-kanban boards, mindmaps, real-time workspace collaboration, and AI-assisted
-content generation — in the browser.
+`beta/` is the application that will ship to production. The former full application is preserved in `future-features/legacy-app/` as a source for future integrations.
 
-## Stack
+```text
+beta/                         Production application, API, tests and migrations
+future-features/
+  README.md                   Feature catalog and integration process
+  legacy-app/                 Preserved full application with its own toolchain
+docs/                         Repository organization and cleanup decisions
+to-delete/                    Preserved deletion candidates and restore manifest
+.github/workflows/            Production checks
+design/                       Design work and media; retained for review
+output/                       Reports and audit evidence; retained for review
+reports/                      Historical QA material; retained for review
+```
 
-- **Frontend:** React 19 + TypeScript + Vite, Zustand (+ zundo undo history), @xyflow/react canvas, Tailwind CSS 4
-- **Backend:** Supabase (auth, Postgres + RLS, realtime), Vercel serverless functions under `api/`
-- **AI:** Google Gemini API proxied through `api/ai/*` (auth-gated, server-chosen models)
-- **Email:** Resend (workspace invitations), with Supabase Auth fallback
+## Run the production application
 
-## Getting started
+Use Node.js 24, matching CI. From the repository root:
 
-```bash
-npm install
-cp .env.example .env   # fill in your Supabase project values
+```sh
+npm run setup
 npm run dev
 ```
 
-The dev server mirrors the production `api/` routes as Vite middleware (see
-`vite.config.ts`), so AI, Notion import, and invitations work locally.
+The app runs at `http://localhost:5174`. Root commands target `beta/`:
 
-## Scripts
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Production lint, editor checks, build and unused-code analysis |
+| `npm run build` | Build the production app into `beta/dist/` |
+| `npm run test:e2e` | Production smoke and core scenarios |
+| `npm run test:e2e:browsers` | Additional browser scenarios |
+| `npm run dev:legacy` | Open the preserved full app on port 5173 |
+| `npm run legacy -- run <script>` | Explicitly run an old application's script |
 
-| Script | What it does |
-|---|---|
-| `npm run dev` | Vite dev server with local API middleware |
-| `npm run build` | Typecheck (`tsc -b`) + production build |
-| `npm run lint` | ESLint over the repo |
-| `npm run preview` | Serve the production build locally |
-| `npm run check:invite-env` | Validate invitation email env wiring |
-| `npm run stress:canvas` | Canvas stress-test script |
+The root package is a command launcher with no application dependencies. `npm ci` at the root installs no app; use `npm run setup` for production and `npm run setup:legacy` when working on future features. Existing root `node_modules/` is retained pending cleanup approval.
 
-## Environment
+See [beta setup](beta/README.md), [future features](future-features/README.md), [organization rules](docs/REPOSITORY-ORGANIZATION.md), and [cleanup review](docs/CLEANUP-REVIEW.md).
 
-See [.env.example](.env.example) for the full annotated list. Highlights:
+The [current source tree](docs/SOURCE-TREE.md) documents responsibility groups in both applications. Use [beta UI navigation](beta/docs/UI-ORGANIZATION.md) to find shared controls, application panels and feature surfaces. The [future-feature catalogue](future-features/catalogue/README.md) lists retained code and dependencies; [to-delete](to-delete/README.md) contains historical candidates for your deletion choices.
 
-- `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` — client Supabase config
-- `GEMINI_API_KEY` — **server-side only**; required for AI features
-- `RESEND_API_KEY`, `INVITE_FROM_EMAIL` — server-side invitation emails
-- `SUPABASE_SERVICE_ROLE_KEY` — optional, server-side only, never `VITE_`-prefixed
+## Production deployment
 
-## Data storage
+For Vercel, set the project's **Root Directory to `beta`**. Install with `npm ci`, build with `npm run build`, and publish `dist`. This makes `beta/api/` and `beta/vercel.json` belong to the same application. Building from the repository root is a local convenience, not a replacement for that deployment setting. No deployment was performed during repository organization.
 
-Canvas state is persisted through three layers:
-
-1. **Cloud sync** (Supabase, per-workspace, RLS-enforced) — auto-saves for signed-in users
-2. **Local folder** (File System Access API, Chromium only) — explicit opt-in
-3. **IndexedDB safety-net snapshot** — automatic, keeps work across refreshes even when neither backend is connected
-
-Database schema lives in `supabase/migrations/`.
+Local `.env` and `.env.local` files remain at the repository root. Beta's existing server-side development configuration can still read them. Use `beta/.env.example` for configuration names and supply production variables in the beta deployment project. Never move private environment values into source or documentation.

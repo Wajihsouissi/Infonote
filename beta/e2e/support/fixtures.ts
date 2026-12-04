@@ -21,6 +21,9 @@ const IGNORED = [
     /net::ERR_NETWORK_ACCESS_DENIED/i,
     /ERR_NAME_NOT_RESOLVED/i,
     /Download the React DevTools/i,
+    // Playwright's context init scripts also target deliberately inert srcdoc
+    // previews. Chromium reports their expected sandbox denial as an error.
+    /Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission is not set\./,
     // A layout notice, not a failure: WebKit reports it as an uncaught error
     // where Chrome stays quiet. Nothing is lost when it fires.
     /ResizeObserver loop/i,
@@ -42,6 +45,9 @@ export const test = base.extend<{
         if (!firstVisit) {
             // The marker services/storage/welcomeCanvas.ts leaves after greeting someone.
             await context.addInitScript(() => {
+                // The welcome marker belongs to the host. Opaque-origin UI
+                // sandboxes correctly have no localStorage access.
+                if (window.top !== window || location.origin === 'null') return;
                 if (!localStorage.getItem('chnk-it-welcomed')) localStorage.setItem('chnk-it-welcomed', '1');
             });
         }

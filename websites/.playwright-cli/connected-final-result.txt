@@ -1,0 +1,49 @@
+### Result
+{"bridge":[{"phase":"original","top":664.7916259765625,"bottom":771.6003341674805,"headingTop":1188.73095703125,"clear":true},{"phase":"moving","top":665.48291015625,"bottom":779.4033584594727,"headingTop":1186.912841796875,"clear":true},{"phase":"moving","top":733.9677734375,"bottom":833.2670059204102,"headingTop":988.1249389648438,"clear":true},{"phase":"moving","top":679.5264892578125,"bottom":764.1192855834961,"headingTop":788.1249389648438,"clear":true},{"phase":"moving","top":494.22344970703125,"bottom":564.1098098754883,"headingTop":588.1249389648438,"clear":true},{"phase":"moving","top":420.1136169433594,"bottom":484.1192932128906,"headingTop":508.1249694824219,"clear":true}],"preview":true,"replay":"translate(137,70)","collisions":[{"p":0.32,"overlapWidth":184.00001525878906,"overlapHeight":0},{"p":0.4,"overlapWidth":38.17311096191406,"overlapHeight":0},{"p":0.45,"overlapWidth":11.395477294921875,"overlapHeight":0},{"p":0.5,"overlapWidth":0,"overlapHeight":9.775146484375},{"p":0.56,"overlapWidth":0,"overlapHeight":62.830326080322266},{"p":0.65,"overlapWidth":0,"overlapHeight":62.830326080322266},{"p":0.8,"overlapWidth":0,"overlapHeight":0},{"p":1,"overlapWidth":0,"overlapHeight":0}],"effectsPaused":true,"responsive":[{"width":900,"overflow":0},{"width":390,"overflow":0},{"width":320,"overflow":0}],"reduced":{"canvas":true,"noSticky":true,"marks":true},"restored":{"phase":"original","interactive":true},"logos":true,"errors":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.bringToFront();await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:1000});await page.reload();await page.waitForLoadState('networkidle');await page.evaluate(()=>document.fonts.ready);
+ const intro=page.locator('.connected-ai'),story=page.locator('.connected-story-scroll');
+ const seek=async p=>{await story.evaluate((el,p)=>scrollTo({top:scrollY+el.getBoundingClientRect().top+(el.offsetHeight-innerHeight)*p,behavior:'instant'}),p);await page.waitForTimeout(160);};
+ const bridge=[];
+ for(const offset of [1.001,.999,.8,.6,.4,.32]){
+  await intro.evaluate((el,offset)=>scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*offset,behavior:'instant'}),offset);await page.waitForTimeout(160);
+  bridge.push(await intro.evaluate(el=>{const bar=document.querySelector('.ai-chat'),b=bar.getBoundingClientRect(),h=el.querySelector('h2').getBoundingClientRect();return {phase:bar.dataset.bridge||'original',top:b.top,bottom:b.bottom,headingTop:h.top,clear:b.bottom<=h.top-20};}));
+ }
+ await page.screenshot({path:'.playwright-cli/connected-final-intro.png'});
+ await seek(0);await page.getByRole('button',{name:'Visualize the ChatGPT conversation',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[data-chat-provider="chatgpt"] button').textContent.includes('Replay'));
+ const preview=await page.locator('[data-chat-provider="chatgpt"]').evaluate(el=>getComputedStyle(el).getPropertyValue('--canvas-opacity')==='1');
+ await page.getByRole('button',{name:'Replay the ChatGPT conversation',exact:true}).click();
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-chat-provider="chatgpt"]')).getPropertyValue('--conversation-opacity')==='1');
+ const replay=await page.locator('.connection-origin').first().getAttribute('transform');
+ const collisions=[];
+ for(const p of [.32,.4,.45,.5,.56,.65,.8,1]){
+  await seek(p);
+  collisions.push(await page.locator('[data-chat-provider="chatgpt"]').evaluate((el,p)=>{const a=el.querySelector('.connection-origin-surface').getBoundingClientRect();const b=el.querySelector('.connection-chunk-surface').getBoundingClientRect();return {p,overlapWidth:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)),overlapHeight:Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))};},p));
+  if(p===.56)await page.screenshot({path:'.playwright-cli/connected-final-morph.png'});
+ }
+ await page.screenshot({path:'.playwright-cli/connected-final-canvas.png'});
+ const effectsPaused=await page.locator('.ai-showcase').evaluate(el=>!el.hasAttribute('data-in-view'));
+ const responsive=[];
+ for(const [width,height] of [[900,700],[390,844],[320,640]]){
+  await page.setViewportSize({width,height});await seek(1);
+  responsive.push(await page.evaluate(()=>({width:innerWidth,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth)})));
+  if(width===390){await page.getByRole('button',{name:'Claude',exact:true}).click();await page.screenshot({path:'.playwright-cli/connected-final-mobile.png'});}
+ }
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(180);
+ const reduced=await intro.evaluate(el=>({canvas:[...el.querySelectorAll('.connected-chat-card')].every(card=>getComputedStyle(card).getPropertyValue('--canvas-opacity')==='1'),noSticky:getComputedStyle(el.querySelector('.connected-story-stage')).position==='relative',marks:getComputedStyle(el.querySelector('.connected-marks-anchor > div')).opacity==='1'}));
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:1000});
+ await intro.evaluate(el=>scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*1.01,behavior:'instant'}));await page.waitForTimeout(200);
+ const restored=await page.locator('.ai-chat').evaluate(el=>{el.querySelector('button').focus();return {phase:el.dataset.bridge||'original',interactive:!el.inert&&el.contains(document.activeElement)};});
+ const logos=await page.locator('.connected-provider-mark img').evaluateAll(els=>els.every(el=>el.complete&&el.naturalWidth>0));
+ const result={bridge,preview,replay,collisions,effectsPaused,responsive,reduced,restored,logos,errors};
+ if(!preview||!effectsPaused||responsive.some(r=>r.overflow)||Object.values(reduced).some(v=>!v)||!restored.interactive||!logos||errors.length||bridge.some(b=>!b.clear)||collisions.some(c=>c.overlapWidth>1&&c.overlapHeight>1))throw Error(JSON.stringify(result));
+ return result;
+}
+)(page);
+```
+### Events
+- New console entries: .playwright-cli\console-2026-11-04T01-10-59-215Z.log#L4

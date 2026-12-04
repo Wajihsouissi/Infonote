@@ -11,16 +11,18 @@
      sits in a frame with an even reveal on left/right/bottom, so the
      canvas reads as a sheet laid inside the app rather than under it. */
   --shell-bg: var(--bg-frame);
-  --shell-inset: 12px;
-  --shell-radius: 40px;
-  --topbar-h: 56px;
-  --topbar-pad-x: 20px;
+  --shell-inset: var(--workspace-inset);
+  --shell-radius: var(--workspace-radius);
+  --topbar-h: var(--workspace-header-height);
+  --topbar-pad-x: var(--workspace-header-padding);
   --topbar-gap: 8px;
 
   /* Side panels get the same treatment as the canvas: the panel itself is
      chrome, continuous with the shell around it, and its content sits in an
      inset surface with the frame's radius. The whole app then reads as one
      ground with rounded content islands floating in it. */
+  /* Note navigation uses the deeper Graphite rail; panel chrome stays separate. */
+  --sidebar-bg: var(--bg-rail);
   --panel-bg: var(--shell-bg);
   --panel-body-bg: var(--bg-workspace);
   --panel-radius: var(--shell-radius);
@@ -88,13 +90,13 @@
 
   /* buttons */
   --btn-radius: var(--r-surface);
-  --btn-pad: 9px 16px;
-  --btn-height-sm: 32px;
-  --btn-height-md: 40px;
-  --btn-height-lg: 48px;
-  --btn-icon-sm: 32px;
-  --btn-icon-md: 40px;
-  --btn-icon-lg: 48px;
+  --btn-pad: var(--control-padding);
+  --btn-height-sm: var(--control-height-sm);
+  --btn-height-md: var(--control-height);
+  --btn-height-lg: var(--control-height-lg);
+  --btn-icon-sm: var(--control-height-sm);
+  --btn-icon-md: var(--control-height);
+  --btn-icon-lg: var(--control-height-lg);
   --bottom-menu-icon-radius: 20px;
   --btn-primary-bg: var(--accent);
   --btn-primary-bg-hover: var(--accent-hover);
@@ -111,9 +113,12 @@
   /* form controls & chips */
   --input-bg: var(--bg-inset);
   --input-border: var(--line);
-  --input-border-focus: var(--accent);
+  --input-border-focus: var(--input-border);
+  --input-focus-wash: var(--inset-wash);
+  --input-selection-bg: color-mix(in srgb, var(--text-main) 65%, var(--bg-base));
+  --input-selection-fg: var(--bg-base);
   --input-radius: var(--r-control);
-  --input-pad: 9px 12px;
+  --input-pad: var(--field-padding);
   --chip-radius: var(--radius-pill);
   --chip-bg: var(--accent-dim);
   --chip-fg: var(--accent-ink);

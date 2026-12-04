@@ -1,0 +1,100 @@
+/* Method scenes. Base styles are each scene's finished state; the keyframes
+   describe how it got there. Every animation starts paused and the method deck
+   plays it when its card opens. */
+.mscene { display:block;width:100%;height:100%;overflow:visible;font-family:var(--font-sans); }
+.mscene .ms-lines { fill:var(--site-text-muted);opacity:.28; }
+.ms-note-rule { fill:none;stroke:var(--text-main);stroke-opacity:.09;stroke-width:.7; }
+.ms-map-caption { fill:var(--site-text-muted);font-size:10px; }
+.ms-zk-kind { font-size:10px; }
+
+/* Type */
+.ms-chip-text { font-size:11px;font-weight:600; }
+.ms-chip-tiny { font-size:9px;font-weight:600; }
+.ms-ring-label { font-size:10px;font-weight:700;letter-spacing:.18em; }
+.ms-para-caption { fill:var(--site-text-muted);font-size:11px;font-weight:500; }
+.ms-note-title { fill:var(--text-main);font-size:11px;font-weight:600;letter-spacing:-.01em; }
+.ms-project-title { fill:var(--text-main);font-size:12px;font-weight:600;letter-spacing:-.01em; }
+.ms-card-row { fill:var(--site-text-secondary);font-size:10.5px; }
+.ms-map-root { fill:var(--text-main);font-size:15px;font-weight:600;letter-spacing:-.015em; }
+.ms-map-branch { fill:var(--text-main);font-size:13px;font-weight:500;letter-spacing:-.01em; }
+.ms-leaf { fill:var(--site-text-secondary);font-size:12px;font-weight:500; }
+.ms-zk-meta { fill:var(--site-text-muted);font-size:11px;font-weight:500; }
+.ms-zk-quote { fill:var(--text-main);font-size:13px;font-weight:500; }
+.ms-zk-title { fill:var(--text-main);font-size:14.5px;font-weight:600;letter-spacing:-.01em; }
+.ms-zk-title-small { font-size:13px; }
+.ms-zk-note { fill:var(--text-main);font-size:16.5px;font-weight:600;letter-spacing:-.015em; }
+.ms-address { font-size:11px;font-weight:600;font-variant-numeric:tabular-nums; }
+.ms-address-small { font-size:10px; }
+.mscene[data-compact] .ms-ring-label { font-size:8.5px;letter-spacing:.14em; }
+.mscene[data-compact] .ms-para-caption { font-size:9.5px; }
+.mscene[data-compact] .ms-map-root { font-size:12.5px; }
+.mscene[data-compact] .ms-map-branch { font-size:11.5px; }
+.mscene[data-compact] .ms-map-caption { font-size:8.5px; }
+.mscene[data-compact] .ms-leaf { font-size:11px; }
+.mscene[data-compact] .ms-zk-quote { font-size:12px; }
+.mscene[data-compact] .ms-zk-note { font-size:15px; }
+
+/* Story engine */
+.mscene .ms-a { animation-duration:var(--d);animation-delay:var(--t);animation-fill-mode:both;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-play-state:paused; }
+.mscene :is(.ms-pop,.ms-rise,.ms-stamp,.ms-plus,.ms-ring,.ms-ring-in,.para-pull,.para-project,.para-spawn) { transform-box:fill-box;transform-origin:center; }
+.mscene :is(.ms-sweep,.ms-type) { transform-box:fill-box;transform-origin:0 50%; }
+
+.ms-rise { animation-name:msRise; }
+.ms-pop { animation-name:msPop; }
+.ms-fade { animation-name:msFade; }
+.ms-fade-out { opacity:0;animation-name:msFadeOut; }
+.ms-draw { stroke-dasharray:1;animation-name:msDraw;animation-timing-function:cubic-bezier(.65,0,.35,1); }
+.ms-pulse { opacity:0;animation-name:msPulse; }
+.ms-ring { opacity:0;animation-name:msRing;animation-timing-function:cubic-bezier(.2,.7,.3,1); }
+.ms-check { stroke-dasharray:11;animation-name:msCheck;--t:2.1s;--d:.3s; }
+.ms-check.para-tick-2 { --t:2.4s; }
+.ms-ring-in { animation-name:msRingIn; }
+.ms-trail { opacity:0;stroke-dasharray:1;animation-name:msTrail;animation-timing-function:cubic-bezier(.4,0,.2,1); }
+.ms-cool { filter:saturate(.15);animation-name:msCool; }
+.ms-sweep { animation-name:msSweep;animation-timing-function:cubic-bezier(.4,0,.2,1); }
+.ms-type { animation-name:msSweep;animation-timing-function:steps(14,end); }
+.ms-stamp { animation-name:msStamp; }
+.ms-brighten { animation-name:msBrighten; }
+.ms-ghost-up { animation-name:msGhostUp; }
+.ms-plus { opacity:0;animation-name:msPlus; }
+.ms-cursor { opacity:0;animation-name:msCursor;animation-timing-function:cubic-bezier(.45,0,.2,1); }
+.para-pull { opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25);animation-name:paraPull;animation-timing-function:cubic-bezier(.55,0,.25,1); }
+.para-project { opacity:.6;transform:translate(var(--dx),var(--dy)) scale(.7);animation-name:paraProject;animation-timing-function:cubic-bezier(.55,0,.25,1); }
+.para-spawn { animation-name:paraSpawn; }
+
+@keyframes msRise { from { opacity:0;transform:translateY(12px); } }
+@keyframes msPop { from { opacity:0;transform:scale(.9); } }
+@keyframes msFade { from { opacity:0; } }
+@keyframes msFadeOut { from { opacity:1; } }
+@keyframes msDraw { from { stroke-dashoffset:1; } }
+@keyframes msPulse { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+@keyframes msRing { 0% { opacity:0;transform:scale(.97); } 25% { opacity:1; } 100% { opacity:0;transform:scale(1.14); } }
+@keyframes msCheck { from { stroke-dashoffset:11; } }
+@keyframes msSweep { from { transform:scaleX(0); } }
+@keyframes msStamp { 0% { opacity:0;transform:scale(1.35); } 60% { opacity:1;transform:scale(.96); } 100% { opacity:1;transform:scale(1); } }
+@keyframes msBrighten { from { opacity:.38; } }
+@keyframes msGhostUp { from { opacity:.55; } }
+@keyframes msPlus { 0% { opacity:0;transform:scale(.6); } 30%,58% { opacity:1;transform:scale(1); } 66% { transform:scale(1.25); } 76% { opacity:1;transform:scale(1); } 100% { opacity:0;transform:scale(1); } }
+@keyframes msCursor {
+  0% { opacity:0;transform:translate(var(--cx),var(--cy)); }
+  10% { opacity:1; }
+  44% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(0,0) scale(.82); }
+  56%,78% { opacity:1;transform:translate(0,0) scale(1); }
+  100% { opacity:0;transform:translate(26px,30px); }
+}
+@keyframes msRingIn { from { opacity:0;transform:scale(.9); } }
+@keyframes msTrail { 0% { opacity:.85;stroke-dashoffset:1; } 55% { opacity:.85;stroke-dashoffset:0; } 100% { opacity:0;stroke-dashoffset:0; } }
+@keyframes msCool { from { filter:saturate(1); } }
+/* PARA: a reference is pulled into the center, where it becomes the project. */
+@keyframes paraPull { 0% { opacity:1;transform:translate(0,0) scale(1); } 70% { opacity:1; } 100% { opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25); } }
+/* The project appears, is worked on, then moves out to Archives, smaller and cooler. */
+@keyframes paraProject {
+  0% { opacity:0;transform:translate(0,0) scale(.86); }
+  13%,61% { opacity:1;transform:translate(0,0) scale(1); }
+  100% { opacity:.6;transform:translate(var(--dx),var(--dy)) scale(.7); }
+}
+/* The next project grows out of its area. */
+@keyframes paraSpawn { 0% { opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5); } 30% { opacity:1; } }
+
+@media(prefers-reduced-motion:reduce) { .mscene .ms-a { animation:none!important; } }

@@ -1,7 +1,7 @@
 import type { AIAssistantMessage, AIContextType, AIIntent, AIMessage, AIMode, AIStep } from '../features/ai/aiTypes';
 import type { AIScopeSource } from '../features/ai/aiScope';
 import type { AIEffort } from '../config/aiEffort';
-import type { AIChatSummary } from '../services/storage/AIChatStore';
+import type { AIChatSummary } from '../services/storage/chat/AIChatStore';
 import type { AppView } from '../app/routes';
 import type {
     Edge,

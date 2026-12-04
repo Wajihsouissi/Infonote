@@ -1,7 +1,7 @@
 import { test, expect } from '../../support/fixtures';
 import {
     addNote, clickEmptyCanvas, confirmNodeDeletion, deleteNode, fitView, focusNode, nodeById, nodeId,
-    openCanvas, PANE, selectNode,
+    openCanvas, PANE, reload, selectNode,
 } from '../../support/canvas';
 import { nodeByLabel, nodesOnCanvas, seedCanvasState, waitForCanvasState } from '../../support/canvasState';
 
@@ -77,6 +77,35 @@ test.describe('core: canvas graph (B)', () => {
             after.edges.some((e) => e.source === edge.source && e.target === edge.target),
             'the connection was not retained in the canvas graph',
         ).toBe(true);
+    });
+
+    test('B8a saved connection markers, labels and selection survive rendering and reload', async ({ page }) => {
+        await openCanvas(page);
+        await seedCanvasState(page, [
+            { id: 'edge-a', type: 'note', position: { x: 100, y: 150 }, style: { width: 220, height: 56 }, data: { label: 'Evidence', viewMode: 'titleview', content: [] } },
+            { id: 'edge-b', type: 'note', position: { x: 650, y: 150 }, style: { width: 220, height: 56 }, data: { label: 'Conclusion', viewMode: 'titleview', content: [] } },
+            { id: 'edge-c', type: 'note', position: { x: 650, y: 550 }, style: { width: 220, height: 56 }, data: { label: 'Review', viewMode: 'titleview', content: [] } },
+        ], [
+            { id: 'edge-plain', source: 'edge-a', target: 'edge-b', sourceHandle: 'out', type: 'centered', data: { parentId: null } },
+            { id: 'edge-styled', source: 'edge-b', target: 'edge-c', sourceHandle: 'out', type: 'centered', data: { parentId: null, markerStartType: 'arrow', markerEndType: 'circle', label: 'Evidence link', animated: true } },
+        ]);
+        await fitView(page);
+        const plain = page.locator('.react-flow__edge[data-id="edge-plain"]');
+        const styled = page.locator('.react-flow__edge[data-id="edge-styled"]');
+        await expect(page.getByText('Evidence link', { exact: true })).toBeVisible();
+        await expect(styled.locator('path[marker-start]')).toHaveAttribute('marker-start', 'url(#marker-edge-styled-arrow-start)');
+        await expect(styled.locator('path[marker-end]')).toHaveAttribute('marker-end', 'url(#marker-edge-styled-circle)');
+        await expect(styled.locator('marker')).toHaveCount(2);
+        await expect(plain.locator('marker')).toHaveCount(0);
+        const edgeBox = (await plain.boundingBox())!;
+        await page.mouse.click(edgeBox.x + edgeBox.width / 2, edgeBox.y + edgeBox.height / 2);
+        await expect(plain.locator('circle')).not.toHaveCount(0);
+        const gradients = await page.locator('.react-flow__edge linearGradient').evaluateAll(elements => elements.map(el => el.id));
+        expect(new Set(gradients).size).toBe(gradients.length);
+        await page.waitForTimeout(900);
+        await page.reload();
+        await expect(page.getByText('Evidence link', { exact: true })).toBeVisible();
+        await expect(styled.locator('marker')).toHaveCount(2);
     });
 
     test('B8b deleting a card takes its edges with it', async ({ page }) => {
@@ -352,7 +381,7 @@ test.describe('core: canvas graph (B)', () => {
         expect(state.nodes.find((node) => node.id === parentId)?.data?.content).toHaveLength(3);
     });
 
-    test('B9f entering a written card creates a top-to-bottom document tree without an import prompt', async ({ page }) => {
+    test('B9f entering a written card reveals its main sections as drillable notes', async ({ page }) => {
         await openCanvas(page);
         const parentId = 'automatic-topic-map-parent';
         await seedCanvasState(page, [{
@@ -384,13 +413,14 @@ test.describe('core: canvas graph (B)', () => {
             page,
             (canvas) => {
                 const nested = nodesOnCanvas(canvas, parentId);
-                const chapters = nested.filter((node) => node.data?.mapRole === 'chapter');
-                return !nested.some((node) => node.data?.mapRole === 'topic-root') && chapters.length === 2;
+                const sections = nested.filter((node) => node.data?.mapRole === 'outline-section');
+                return !nested.some((node) => node.data?.mapRole === 'topic-root') && sections.length === 2;
             },
             'the automatically generated document tree',
         );
         const nested = nodesOnCanvas(state, parentId);
-        const chapters = nested.filter((node) => node.data?.mapRole === 'chapter');
+        const chapters = nested.filter((node) => node.data?.mapRole === 'outline-section');
+        expect(chapters.every((node) => node.type === 'note' && node.data?.outlineLevel === 1)).toBe(true);
         expect(nested.some((node) => node.data?.mapRole === 'topic-root')).toBe(false);
         expect(state.edges.filter((edge) => chapters.some((chapter) => edge.source === chapter.id || edge.target === chapter.id))).toHaveLength(0);
 
@@ -473,7 +503,7 @@ test.describe('core: canvas graph (B)', () => {
         expect(state.edges.some((edge) => edge.source === topicId || edge.target === topicId)).toBe(false);
     });
 
-    test('B9f1 a deeply structured note builds a clear top-to-bottom tree', async ({ page }) => {
+    test('B9f1 a deeply structured note reveals one heading level at a time', async ({ page }) => {
         await openCanvas(page);
         const parentId = 'dense-topic-map-parent';
         await seedCanvasState(page, [{
@@ -509,23 +539,104 @@ test.describe('core: canvas graph (B)', () => {
 
         const state = await waitForCanvasState(
             page,
-            (canvas) => nodesOnCanvas(canvas, parentId).length >= 7,
-            'the dense generated document tree',
+            (canvas) => nodesOnCanvas(canvas, parentId).filter((node) => node.data?.mapRole === 'outline-section').length === 2,
+            'the two main sections',
         );
         const mapNodes = nodesOnCanvas(state, parentId);
-        const chapters = mapNodes.filter((node) => node.data?.mapRole === 'chapter');
+        const chapters = mapNodes.filter((node) => node.data?.mapRole === 'outline-section');
         expect(new Set(chapters.map((chapter) => chapter.position?.y)).size,
             'main sections should align across the top row on desktop').toBe(1);
-        const hierarchyEdges = state.edges.filter((edge) => (
-            mapNodes.some((node) => node.id === edge.source)
-            && mapNodes.some((node) => node.id === edge.target)
-        ));
-        hierarchyEdges.forEach((edge) => {
-            const parent = mapNodes.find((node) => node.id === edge.source)!;
-            const child = mapNodes.find((node) => node.id === edge.target)!;
-            expect(child.position!.y, `child ${child.id} must sit below ${parent.id}`).toBeGreaterThan(parent.position!.y);
-        });
+        expect(mapNodes).toHaveLength(2);
         expect(overlappingPairs(mapNodes), 'generated map cards must never overlap').toEqual([]);
+
+        const firstChapter = chapters.find((node) => node.data?.outlineHeadingId === 'main-1')!;
+        await focusNode(page, nodeById(page, firstChapter.id));
+        await nodeById(page, firstChapter.id).getByRole('button', { name: 'Open Canvas' }).click();
+        const deeper = await waitForCanvasState(page,
+            (canvas) => nodesOnCanvas(canvas, firstChapter.id).filter((node) => node.data?.mapRole === 'outline-section').length === 2,
+            'the second-level sections');
+        const subSections = nodesOnCanvas(deeper, firstChapter.id).filter((node) => node.data?.mapRole === 'outline-section');
+        expect(subSections.map((node) => node.data?.outlineHeadingId)).toEqual(['main-1a', 'main-1c']);
+        expect(subSections.find((node) => node.data?.outlineHeadingId === 'main-1a')?.data?.content)
+            .toEqual(expect.arrayContaining([expect.objectContaining({ id: 'main-1b' })]));
+        expect(overlappingPairs(nodesOnCanvas(deeper, firstChapter.id))).toEqual([]);
+
+    });
+
+    test('B9f3 ten-chapter study keeps its hierarchy and edits after reload', async ({ page }) => {
+        await openCanvas(page);
+        const parentId = 'ten-chapter-study';
+        const content = [
+            { id: 'study-intro', type: 'text', content: 'A study guide with ten substantial chapters.' },
+            { id: 'study-blank', type: 'text', content: '' },
+            { id: 'study-divider', type: 'divider', content: '' },
+            ...Array.from({ length: 10 }, (_, index) => {
+                const chapter = index + 1;
+                return [
+                    { id: `chapter-${chapter}`, type: 'heading1', content: `Chapter ${chapter}` },
+                    { id: `chapter-${chapter}-intro`, type: 'text', content: `The main idea of chapter ${chapter}.` },
+                    { id: `section-${chapter}-a`, type: 'heading2', content: `Evidence ${chapter}` },
+                    { id: `section-${chapter}-a-body`, type: 'text', content: `Research notes for chapter ${chapter}.` },
+                    { id: `section-${chapter}-b`, type: 'heading2', content: `Practice ${chapter}` },
+                    { id: `section-${chapter}-b-body`, type: 'text', content: `Exercises for chapter ${chapter}.` },
+                ];
+            }).flat(),
+            { id: 'study-table', type: 'table', content: '', metadata: { rows: [['Topic', 'Owner'], ['Review', 'Reader']] } },
+            { id: 'study-media', type: 'media', content: 'https://example.com/study.png' },
+        ];
+        await seedCanvasState(page, [{
+            id: parentId, type: 'note', position: { x: 96, y: 96 },
+            style: { width: 432, height: 260 },
+            data: { label: 'Study guide', viewMode: 'expanded', content },
+        }]);
+        const parent = nodeById(page, parentId);
+        await focusNode(page, parent);
+        await parent.getByTitle('Open Card', { exact: true }).first().click();
+
+        const first = await waitForCanvasState(page, state =>
+            nodesOnCanvas(state, parentId).filter(node => node.data?.mapRole === 'outline-section').length === 10,
+        'ten first-level study chapters');
+        const firstMap = nodesOnCanvas(first, parentId);
+        expect(firstMap).toHaveLength(11); // The meaningful introduction has its own card.
+        expect(firstMap.filter(node => node.type === 'note')).toHaveLength(10);
+        expect(overlappingPairs(firstMap)).toEqual([]);
+        const represented = firstMap.flatMap(node => Array.isArray(node.data?.content) ? node.data.content : [])
+            .map(block => (block as { id: string }).id);
+        const visibleBlockIds = content.filter(block => block.id !== 'study-blank' && block.id !== 'study-divider')
+            .map(block => block.id);
+        expect(represented).toEqual(expect.arrayContaining(visibleBlockIds));
+        expect(represented).toHaveLength(visibleBlockIds.length);
+        expect((first.nodes.find(node => node.id === parentId)?.data?.content as Array<{ id: string }>).map(block => block.id))
+            .toEqual(content.map(block => block.id));
+
+        const chapterOne = firstMap.find(node => node.data?.outlineHeadingId === 'chapter-1')!;
+        await focusNode(page, nodeById(page, chapterOne.id));
+        await nodeById(page, chapterOne.id).getByRole('button', { name: 'Open Canvas' }).click();
+        const second = await waitForCanvasState(page, state =>
+            nodesOnCanvas(state, chapterOne.id).filter(node => node.data?.mapRole === 'outline-section').length === 2,
+        'the two sections inside chapter one');
+        const secondMap = nodesOnCanvas(second, chapterOne.id);
+        expect(overlappingPairs(secondMap)).toEqual([]);
+        const evidence = secondMap.find(node => node.data?.outlineHeadingId === 'section-1-a')!;
+        const evidenceCard = nodeById(page, evidence.id);
+        await focusNode(page, evidenceCard);
+        await evidenceCard.getByRole('textbox', { name: 'Untitled', exact: true }).fill('Evidence review');
+        await page.keyboard.press('Tab');
+        await waitForCanvasState(page, state => {
+            const original = state.nodes.find(node => node.id === parentId);
+            return (original?.data?.content as Array<{ id: string; content: string }> | undefined)
+                ?.some(block => block.id === 'section-1-a' && block.content === 'Evidence review') ?? false;
+        }, 'the chapter edit in the original note');
+
+        await reload(page);
+        const persisted = await waitForCanvasState(page, state => {
+            const original = state.nodes.find(node => node.id === parentId);
+            return (original?.data?.content as Array<{ id: string; content: string }> | undefined)
+                ?.some(block => block.id === 'section-1-a' && block.content === 'Evidence review') ?? false;
+        }, 'the edited hierarchy after reload');
+        const originalContent = persisted.nodes.find(node => node.id === parentId)!.data!.content as Array<{ id: string }>;
+        expect(originalContent.map(block => block.id)).toEqual(content.map(block => block.id));
+        expect(persisted.nodes.find(node => node.id === evidence.id)?.data?.label).toBe('Evidence review');
     });
 
     test('B9f2 a narrow screen keeps the same top-to-bottom tree without overlap', async ({ page }) => {
@@ -562,21 +673,17 @@ test.describe('core: canvas graph (B)', () => {
             (canvas) => {
                 const nested = nodesOnCanvas(canvas, parentId);
                 return !nested.some((node) => node.data?.mapRole === 'topic-root')
-                    && nested.filter((node) => node.data?.mapRole === 'chapter').length === 2
-                    && nested.filter((node) => node.data?.mapRole === 'section').length === 2;
+                    && nested.filter((node) => node.data?.mapRole === 'outline-section').length === 2;
             },
             'the compact document tree',
         );
         const mapNodes = nodesOnCanvas(state, parentId);
-        const chapters = mapNodes.filter((node) => node.data?.mapRole === 'chapter');
-        const sections = mapNodes.filter((node) => node.data?.mapRole === 'section');
-        expect(sections.every((section) => chapters.some((chapter) => (
-            (section.position?.y ?? 0) > (chapter.position?.y ?? 0)
-        )))).toBe(true);
+        const chapters = mapNodes.filter((node) => node.data?.mapRole === 'outline-section');
+        expect(chapters).toHaveLength(2);
         expect(overlappingPairs(mapNodes), 'compact map cards must never overlap').toEqual([]);
     });
 
-    test('B9g a new written idea joins the generated map without rearranging chapters', async ({ page }) => {
+    test('B9g new writing joins its outline section without rearranging cards', async ({ page }) => {
         await openCanvas(page);
         const parentId = 'incremental-topic-map-parent';
         await seedCanvasState(page, [{
@@ -602,10 +709,10 @@ test.describe('core: canvas graph (B)', () => {
 
         const mapped = await waitForCanvasState(
             page,
-            (canvas) => nodesOnCanvas(canvas, parentId).filter((node) => node.data?.mapRole === 'chapter').length === 2,
+            (canvas) => nodesOnCanvas(canvas, parentId).filter((node) => node.data?.mapRole === 'outline-section').length === 2,
             'the generated chapters',
         );
-        const chapter = nodesOnCanvas(mapped, parentId).find((node) => node.data?.mapRole === 'chapter')!;
+        const chapter = nodesOnCanvas(mapped, parentId).find((node) => node.data?.mapRole === 'outline-section')!;
         const chapterPosition = chapter.position;
 
         await page.evaluate((id) => {
@@ -642,7 +749,111 @@ test.describe('core: canvas graph (B)', () => {
         const updatedChapter = nodesOnCanvas(updated, parentId).find((node) => node.id === chapter.id)!;
         expect(updatedChapter.position).toEqual(chapterPosition);
         expect(overlappingPairs(nodesOnCanvas(updated, parentId)), 'late map additions must not overlap tall cards').toEqual([]);
-        expect(updated.nodes.find((node) => node.id === parentId)?.data?.nestedCanvasSync).toBe('needs-review');
+        expect(nodesOnCanvas(updated, parentId)).toHaveLength(2);
+        expect(updated.nodes.find((node) => node.id === parentId)?.data?.nestedCanvasSync).toBe('synced');
+    });
+
+    test('B9g1 editing a nested subsection updates the original card', async ({ page }) => {
+        await openCanvas(page);
+        const parentId = 'outline-roundtrip-parent';
+        await seedCanvasState(page, [{
+            id: parentId, type: 'note', position: { x: 96, y: 96 },
+            style: { width: 432, height: 260 },
+            data: {
+                label: 'Plan', viewMode: 'expanded', content: [
+                    { id: 'main', type: 'heading1', content: 'Plan' },
+                    { id: 'sub-a', type: 'heading2', content: 'Research' },
+                    { id: 'sub-a-body', type: 'text', content: 'Old research notes' },
+                    { id: 'sub-b', type: 'heading2', content: 'Delivery' },
+                    { id: 'sub-b-body', type: 'text', content: 'Delivery notes' },
+                ],
+            },
+        }]);
+        const parent = nodeById(page, parentId);
+        await focusNode(page, parent);
+        await parent.getByTitle('Open Card', { exact: true }).first().click();
+        const first = await waitForCanvasState(page,
+            (canvas) => nodesOnCanvas(canvas, parentId).some((node) => node.data?.outlineHeadingId === 'main'),
+            'the main section');
+        const main = nodesOnCanvas(first, parentId).find((node) => node.data?.outlineHeadingId === 'main')!;
+        await page.evaluate((id) => {
+            const store = (window as unknown as { __appStore?: { getState: () => { navigateToNode: (id: string) => void } } }).__appStore;
+            store?.getState().navigateToNode(id);
+        }, main.id);
+        const second = await waitForCanvasState(page,
+            (canvas) => nodesOnCanvas(canvas, main.id).filter((node) => node.data?.mapRole === 'outline-section').length === 2,
+            'the two subsections');
+        const research = nodesOnCanvas(second, main.id).find((node) => node.data?.outlineHeadingId === 'sub-a')!;
+        await page.evaluate((id) => {
+            const store = (window as unknown as { __appStore?: { getState: () => {
+                updateNodeData: (id: string, patch: Record<string, unknown>) => void;
+            } } }).__appStore;
+            store?.getState().updateNodeData(id, {
+                content: [
+                    { id: 'sub-a', type: 'heading2', content: 'Updated research' },
+                    { id: 'sub-a-body', type: 'text', content: 'New research notes' },
+                ],
+            });
+        }, research.id);
+        const updated = await waitForCanvasState(page, (canvas) => {
+            const content = canvas.nodes.find((node) => node.id === parentId)?.data?.content as Array<{ id?: string; content?: string }> | undefined;
+            return content?.find((item) => item.id === 'sub-a-body')?.content === 'New research notes';
+        }, 'the subsection edit to reach the original card');
+        const finalContent = updated.nodes.find((node) => node.id === parentId)?.data?.content as Array<{ id?: string; content?: string }>;
+        expect(finalContent.map((item) => item.id)).toEqual(['main', 'sub-a', 'sub-a-body', 'sub-b', 'sub-b-body']);
+        expect(finalContent.find((item) => item.id === 'sub-a')?.content).toBe('Updated research');
+    });
+
+    test('B9g2 editing the original card refreshes an already opened subsection canvas', async ({ page }) => {
+        await openCanvas(page);
+        const parentId = 'outline-downward-parent';
+        await seedCanvasState(page, [{
+            id: parentId, type: 'note', position: { x: 96, y: 96 },
+            style: { width: 432, height: 260 },
+            data: { label: 'Plan', viewMode: 'expanded', content: [
+                { id: 'main', type: 'heading1', content: 'Plan' },
+                { id: 'sub-a', type: 'heading2', content: 'Research' },
+                { id: 'sub-a-body', type: 'text', content: 'Original research' },
+                { id: 'sub-b', type: 'heading2', content: 'Delivery' },
+                { id: 'sub-b-body', type: 'text', content: 'Original delivery' },
+            ] },
+        }]);
+        const parent = nodeById(page, parentId);
+        await focusNode(page, parent);
+        await parent.getByTitle('Open Card', { exact: true }).first().click();
+        const first = await waitForCanvasState(page,
+            (canvas) => nodesOnCanvas(canvas, parentId).some((node) => node.data?.outlineHeadingId === 'main'),
+            'the main section');
+        const main = nodesOnCanvas(first, parentId).find((node) => node.data?.outlineHeadingId === 'main')!;
+        await page.evaluate((id) => {
+            const store = (window as unknown as { __appStore?: { getState: () => { navigateToNode: (id: string) => void } } }).__appStore;
+            store?.getState().navigateToNode(id);
+        }, main.id);
+        const second = await waitForCanvasState(page,
+            (canvas) => nodesOnCanvas(canvas, main.id).filter((node) => node.data?.mapRole === 'outline-section').length === 2,
+            'the previously opened subsection map');
+        const research = nodesOnCanvas(second, main.id).find((node) => node.data?.outlineHeadingId === 'sub-a')!;
+        await page.evaluate((id) => {
+            const store = (window as unknown as { __appStore?: { getState: () => {
+                navigateToNode: (id: string | null) => void;
+                updateNodeData: (id: string, patch: Record<string, unknown>) => void;
+            } } }).__appStore;
+            store?.getState().navigateToNode(null);
+            store?.getState().updateNodeData(id, { content: [
+                { id: 'main', type: 'heading1', content: 'Plan' },
+                { id: 'sub-a', type: 'heading2', content: 'Research' },
+                { id: 'sub-a-body', type: 'text', content: 'Updated from the original card' },
+                { id: 'sub-b', type: 'heading2', content: 'Delivery' },
+                { id: 'sub-b-body', type: 'text', content: 'Original delivery' },
+            ] });
+        }, parentId);
+        const updated = await waitForCanvasState(page, (canvas) => {
+            const child = canvas.nodes.find((node) => node.id === research.id);
+            return (child?.data?.content as Array<{ id?: string; content?: string }> | undefined)
+                ?.some((item) => item.id === 'sub-a-body' && item.content === 'Updated from the original card') ?? false;
+        }, 'the second-level card to reflect the original edit');
+        expect(updated.nodes.find((node) => node.id === main.id)?.data?.content)
+            .toEqual(expect.arrayContaining([expect.objectContaining({ id: 'sub-a-body', content: 'Updated from the original card' })]));
     });
 
     test('B9h a mapped note reconciles editor and canvas content in both directions', async ({ page }) => {

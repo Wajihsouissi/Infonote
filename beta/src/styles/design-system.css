@@ -2,8 +2,10 @@
 
 @import './design/colours.css';
 @import './design/component-tokens.css';
+@import './design/density.css';
 @import './design/buttons.css';
 @import './design/editor-text.css';
 @import './design/base.css';
+@import './design/inputs.css';
 @import './design/react-flow.css';
 @import './design/utilities.css';

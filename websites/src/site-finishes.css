@@ -1,0 +1,179 @@
+/* Marketing surface finish. Keep the native app palette and illustration paint
+   intact; all atmospheric light is static and scoped to the website. */
+.site-shell {
+  --site-ground: color-mix(in srgb, var(--bg-base) 90%, var(--bg-frame));
+  --site-rim: rgb(from var(--text-main) r g b / .12);
+  --site-hairline: rgb(from var(--text-main) r g b / .045);
+  --site-light: rgb(from var(--text-main) r g b / .055);
+  --site-contact: rgb(from var(--site-shadow) r g b / .22);
+  --site-ambient: rgb(from var(--site-shadow) r g b / .14);
+  --story-backdrop:
+    radial-gradient(ellipse 78% 65% at 12% 10%, var(--site-light), transparent 76%),
+    radial-gradient(ellipse 70% 90% at 100% 85%, rgb(from var(--site-tone-azure) r g b / .025), transparent 72%),
+    linear-gradient(115deg, transparent 35%, rgb(from var(--site-shadow) r g b / .1)),
+    var(--site-ground);
+}
+
+:root[data-theme='light'] .site-shell {
+  --site-ground: color-mix(in srgb, var(--bg-base) 80%, var(--bg-workspace));
+  --site-light: rgb(from var(--bg-card) r g b / .85);
+  --site-rim: rgb(from var(--text-main) r g b / .12);
+  --site-hairline: rgb(from var(--text-main) r g b / .035);
+  --site-contact: rgb(from var(--site-shadow) r g b / .08);
+  --site-ambient: rgb(from var(--site-shadow) r g b / .045);
+  --story-backdrop:
+    radial-gradient(ellipse 85% 70% at 16% 12%, var(--site-light), transparent 80%),
+    linear-gradient(125deg, transparent 45%, rgb(from var(--site-tone-amber) r g b / .035)),
+    var(--site-ground);
+}
+
+/* A quiet drawing surface: the canvas grid stays peripheral to reading. */
+.site-backdrop-dots {
+  background-image: radial-gradient(circle, var(--site-rim) .65px, transparent .9px);
+  background-size: 28px 28px;
+  opacity: .48;
+  mask-image: linear-gradient(90deg, #000, transparent 28%, transparent 72%, #000);
+}
+
+.site-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent calc(50% - 636px), var(--site-hairline) calc(50% - 636px),
+    var(--site-hairline) calc(50% - 635px), transparent calc(50% - 635px),
+    transparent calc(50% + 635px), var(--site-hairline) calc(50% + 635px),
+    var(--site-hairline) calc(50% + 636px), transparent calc(50% + 636px));
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+
+.site-header {
+  border-bottom-color: transparent;
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  bottom: 0;
+  left: clamp(24px, 4vw, 64px);
+  right: clamp(24px, 4vw, 64px);
+  background: linear-gradient(90deg, transparent, var(--site-rim) 20%, var(--site-rim) 80%, transparent);
+}
+
+.hero {
+  isolation: isolate;
+  padding-top: clamp(64px, 6.5vw, 94px);
+}
+
+/* Broad, neutral studio light gives the product a stage without a neon halo. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 20% -20% -8%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 38% at 50% 45%, rgb(from var(--text-main) r g b / .065), transparent 82%),
+    radial-gradient(ellipse 40% 40% at 20% 60%, rgb(from var(--site-tone-amber) r g b / .035), transparent 85%);
+}
+
+.hero-availability {
+  width: fit-content;
+  margin: 0 auto 28px;
+  padding: 8px 13px;
+  border: 1px solid var(--site-rim);
+  border-radius: 999px;
+  background: rgb(from var(--bg-frame) r g b / .45);
+  box-shadow: inset 0 1px 0 var(--site-hairline);
+}
+
+.site-shell .hero h1 {
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.07;
+}
+
+.hero h1 > span:not(.journey-caption-word) {
+  color: color-mix(in srgb, var(--text-main) 74%, var(--site-text-secondary));
+}
+
+.hero-copy > p {
+  max-width: 560px;
+  margin-top: 28px;
+}
+
+.hero-visual {
+  margin-top: 64px;
+  transform: none;
+  filter: none;
+}
+
+.hero-visual::before {
+  inset: -1px 6% auto;
+  height: 1px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgb(from var(--text-main) r g b / .35), transparent);
+}
+
+.hero-visual .app-chrome {
+  border-color: var(--site-rim);
+  background: linear-gradient(145deg, rgb(from var(--text-main) r g b / .045), transparent 45%), var(--bg-frame);
+  box-shadow: 0 2px 4px var(--site-contact), 0 24px 64px -24px var(--site-contact),
+    0 64px 100px -48px var(--site-ambient), inset 0 1px 0 var(--site-rim);
+}
+
+.hero-bottom {
+  padding-inline: 4px;
+  margin-top: 24px;
+}
+
+/* More breathing room and a consistent contact edge separate the materials. */
+.feature-bento-grid { gap: 12px; }
+
+.feature-card {
+  border-color: var(--site-rim);
+  box-shadow: inset 0 1px 0 var(--site-hairline), 0 2px 3px var(--site-contact),
+    0 16px 32px -24px var(--site-ambient);
+}
+
+.feature-section,
+.comparison-section,
+.faq-section,
+.pricing-section {
+  border-top-color: transparent;
+  background-image: linear-gradient(90deg, transparent, var(--site-rim) 25%, var(--site-rim) 75%, transparent);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.pricing-plan.feature-card {
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--site-rim));
+}
+
+.closing-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.closing-section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -10% -25%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 90%, rgb(from var(--site-tone-amber) r g b / .045), transparent 70%);
+}
+
+@media (max-width: 780px) {
+  .hero { padding-top: 52px; }
+  .hero-visual { margin-top: 44px; }
+  .site-backdrop::before { display: none; }
+  .site-backdrop-dots { opacity: .25; }
+  .feature-bento-grid { gap: 10px; }
+}
+
+@media (max-width: 520px) {
+  .hero-availability { font-size: .73rem; margin-bottom: 24px; }
+  .hero-copy > p { margin-top: 22px; }
+}

@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { Block } from '../types';
 import { cleanLatex, hasLatex } from './latex';
+import { serializeInline } from './inlineFormat';
 
 /**
  * Pasted HTML to blocks: the structure a web page or a document carries —
@@ -27,6 +28,7 @@ export function processNodes(nodes: ChildNode[], blocks: Block[]) {
 
         const el = node as HTMLElement;
         const tagName = el.tagName.toLowerCase();
+        if (['script','style','iframe','object','embed','meta','link','base'].includes(tagName)) continue;
 
         // --- KaTeX / MathJax math elements (ChatGPT) ---
         if (el.classList?.contains('katex') || el.classList?.contains('katex-display') ||
@@ -248,45 +250,11 @@ function processListItems(listEl: HTMLElement, blocks: Block[], listType: 'bulle
             }
         }
 
-        // Clone the list item and convert anchor tags to markdown format to preserve URLs
+        // Serialize this item's inline marks separately from its nested lists.
         const clone = child.cloneNode(true) as HTMLElement;
-        const cloneAnchors = clone.querySelectorAll('a');
-        cloneAnchors.forEach(a => {
-            const href = a.getAttribute('href');
-            const text = a.textContent || '';
-            
-            if (href && text.trim()) {
-                if (href !== text) {
-                    const markdownLink = `[${text}](${href})`;
-                    const textNode = clone.ownerDocument.createTextNode(markdownLink);
-                    a.parentNode?.replaceChild(textNode, a);
-                } else {
-                    const textNode = clone.ownerDocument.createTextNode(href);
-                    a.parentNode?.replaceChild(textNode, a);
-                }
-            }
-        });
-
-        // Get direct text content (excluding nested lists)
-        let textContent = '';
-        const nestedLists: HTMLElement[] = [];
-
-        for (const liChild of Array.from(clone.childNodes)) {
-            if (liChild.nodeType === Node.ELEMENT_NODE) {
-                const childTag = (liChild as HTMLElement).tagName.toLowerCase();
-                if (childTag === 'ul' || childTag === 'ol') {
-                    const origIndex = Array.from(clone.childNodes).indexOf(liChild);
-                    const origNestedList = child.childNodes[origIndex] as HTMLElement;
-                    if (origNestedList) {
-                        nestedLists.push(origNestedList);
-                    }
-                } else {
-                    textContent += (liChild as HTMLElement).textContent || '';
-                }
-            } else if (liChild.nodeType === Node.TEXT_NODE) {
-                textContent += liChild.textContent || '';
-            }
-        }
+        const nestedLists = Array.from(child.children).filter(el=>['ul','ol'].includes(el.tagName.toLowerCase())) as HTMLElement[];
+        for (const nested of Array.from(clone.children)) if (['ul','ol'].includes(nested.tagName.toLowerCase())) nested.remove();
+        const textContent = getCleanText(clone);
 
         blocks.push({
             id: uuidv4(),
@@ -309,25 +277,8 @@ function processListItems(listEl: HTMLElement, blocks: Block[], listType: 'bulle
  * Extract clean text content from an element, converting internal <a> tags to markdown links to preserve URLs.
  */
 function getCleanText(el: HTMLElement): string {
-    // Clone the element and convert anchor tags to markdown format to preserve URLs
     const clone = el.cloneNode(true) as HTMLElement;
-    const anchors = clone.querySelectorAll('a');
-    anchors.forEach(a => {
-        const href = a.getAttribute('href');
-        const text = a.textContent || '';
-        
-        if (href && text.trim()) {
-            if (href !== text) {
-                const markdownLink = `[${text}](${href})`;
-                const textNode = clone.ownerDocument.createTextNode(markdownLink);
-                a.parentNode?.replaceChild(textNode, a);
-            } else {
-                const textNode = clone.ownerDocument.createTextNode(href);
-                a.parentNode?.replaceChild(textNode, a);
-            }
-        }
-    });
-
-    const raw = (clone.innerText || clone.textContent || '').trim();
+    clone.querySelectorAll('script,style,iframe,object,embed,meta,link,base').forEach(node=>node.remove());
+    const raw = serializeInline(clone).trim();
     return hasLatex(raw) ? cleanLatex(raw) : raw;
 }

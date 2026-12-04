@@ -159,7 +159,23 @@ test.describe('core: files (F)', () => {
         const node = fileNode(page, PDF);
         await expect(node).toBeVisible();
         await selectNode(node);
-        await node.getByTitle('Full Screen').click();
+        // View actions follow hover, even when the file is already selected.
+        // Cross the hover bridge with native movement, as in the canvas
+        // interaction contract, rather than teleporting to a hidden action.
+        await node.hover();
+        await expect(node.getByRole('toolbar', { name: 'Node view options' })).toHaveCSS('opacity', '1');
+        const fullscreen = node.getByTitle('Full Screen');
+        const actionBox = await fullscreen.boundingBox();
+        if (!actionBox) throw new Error('Fullscreen action is not measured');
+        const start = await node.boundingBox();
+        if (!start) throw new Error('File is not measured');
+        for (let step = 1; step <= 12; step++) {
+            const x = start.x + start.width / 2 + (actionBox.x + actionBox.width / 2 - start.x - start.width / 2) * step / 12;
+            const y = start.y + start.height / 2 + (actionBox.y + actionBox.height / 2 - start.y - start.height / 2) * step / 12;
+            await page.mouse.move(x,y);
+            await expect(node.getByRole('toolbar', { name: 'Node view options' })).toHaveCSS('opacity', '1');
+        }
+        await fullscreen.click();
 
         const rail = page.locator('aside[aria-label="Notes on this canvas"]');
         await expect(rail).toBeVisible();

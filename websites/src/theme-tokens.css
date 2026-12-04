@@ -1,0 +1,103 @@
+/* Website semantic layer. Primitive colors and both themes come from the
+   application's colours.css. No second component tree or inverted page filter. */
+:root {
+  --site-text-secondary:#c4c4cc;
+  --site-text-muted:var(--text-faint);
+  --site-material-mid:#434343;
+  --site-material-high:#646464;
+  --site-bento-surface:#151617;
+  --site-material-face-top:#252525;
+  --site-material-face-middle:#212121;
+  --site-material-face-bottom:#1c1c1c;
+  --site-material-edge-top:#a3a3a3;
+  --site-material-edge-middle:#818181;
+  --site-material-edge-bottom:#8c8c8c;
+  --site-material-polish:#e0e0e0;
+  --site-material-ambient:#c6c6c6;
+  --site-material-sphere-top:#45464c;
+  --site-material-sphere-middle:#292a2f;
+  --site-material-sphere-bottom:#16171a;
+  --site-ai-send-bg:#c4a5f7;
+  --site-ai-send-ink:#21132e;
+  --site-shadow:#000;
+  --site-on-emphasis:var(--bg-base);
+  --site-surface-violet:color-mix(in srgb,var(--bg-node) 88%,var(--a-violet));
+  --site-tone-rose:#c7b3af;
+  --site-tone-amber:#c8b9a4;
+  --site-tone-citrine:#c9b49a;
+  --site-tone-olive:#b8be9e;
+  --site-tone-jade:#9cd4b2;
+  --site-tone-teal:#9fbec8;
+  --site-tone-azure:#8bbdce;
+  --site-tone-indigo:#b4b8cc;
+  --site-tone-violet:#bca2e9;
+  --site-tone-magenta:#c4a7be;
+  --feature-ghost-top:#777777;
+  --feature-ghost-middle:#434343;
+  --feature-ghost-bottom:#272727;
+  --provider-chatgpt-ground:#212121;--provider-chatgpt-rail:#171717;--provider-chatgpt-composer:#303030;--provider-chatgpt-edge:#454545;--provider-chatgpt-send:#ececec;--provider-chatgpt-ink:#242424;
+  --provider-claude-ground:#2b2a27;--provider-claude-rail:#22211f;--provider-claude-composer:#3c3a36;--provider-claude-edge:#59564f;--provider-claude-send:#d4a27f;--provider-claude-ink:#2b2a27;
+  --provider-gemini-ground:#131314;--provider-gemini-rail:#1e1f20;--provider-gemini-composer:#25272a;--provider-gemini-edge:#3b3d42;--provider-gemini-send:#c2d8ff;--provider-gemini-ink:#182b4c;
+  --provider-grok-ground:#171717;--provider-grok-rail:#101010;--provider-grok-composer:#252525;--provider-grok-edge:#414141;--provider-grok-send:#e8e8e8;--provider-grok-ink:#242424;
+}
+:root[data-theme='light'] {
+  --site-text-secondary:color-mix(in srgb,var(--text-soft) 55%,var(--text-faint));
+  --site-text-muted:color-mix(in srgb,var(--text-faint) 62%,var(--text-main));
+  --site-material-mid:color-mix(in srgb,var(--bg-node) 93%,var(--text-main));
+  --site-material-high:color-mix(in srgb,var(--bg-node) 84%,var(--text-main));
+  --site-shadow:color-mix(in srgb,var(--text-main) 80%,var(--bg-base));
+  --site-on-emphasis:var(--bg-card);
+  --site-svg-shadow-opacity:.12;
+  --site-bento-surface:var(--bg-card);
+  --site-material-face-top:var(--bg-card);
+  --site-material-face-middle:var(--bg-node);
+  --site-material-face-bottom:var(--bg-node-well);
+  --site-material-edge-top:var(--text-main);
+  --site-material-edge-middle:var(--text-soft);
+  --site-material-edge-bottom:var(--text-faint);
+  --site-material-polish:var(--text-main);
+  --site-material-ambient:var(--text-faint);
+  --site-material-sphere-top:var(--site-material-high);
+  --site-material-sphere-middle:var(--site-material-mid);
+  --site-material-sphere-bottom:var(--bg-node-well);
+  --site-ai-send-bg:var(--a-violet);
+  --site-ai-send-ink:var(--bg-card);
+  --site-tone-rose:color-mix(in srgb,var(--a-rose) 42%,var(--text-soft));
+  --site-tone-amber:color-mix(in srgb,var(--a-amber) 42%,var(--text-soft));
+  --site-tone-citrine:color-mix(in srgb,var(--a-citrine) 42%,var(--text-soft));
+  --site-tone-olive:color-mix(in srgb,var(--a-olive) 42%,var(--text-soft));
+  --site-tone-jade:color-mix(in srgb,var(--a-jade) 42%,var(--text-soft));
+  --site-tone-teal:color-mix(in srgb,var(--a-teal) 42%,var(--text-soft));
+  --site-tone-azure:color-mix(in srgb,var(--a-azure) 42%,var(--text-soft));
+  --site-tone-indigo:color-mix(in srgb,var(--a-indigo) 42%,var(--text-soft));
+  --site-tone-violet:color-mix(in srgb,var(--a-violet) 42%,var(--text-soft));
+  --site-tone-magenta:color-mix(in srgb,var(--a-magenta) 42%,var(--text-soft));
+  --feature-ghost-top:var(--site-material-high);
+  --feature-ghost-middle:var(--site-material-mid);
+  --feature-ghost-bottom:var(--bg-node-well);
+  --provider-chatgpt-ground:var(--bg-card);--provider-chatgpt-rail:var(--bg-node-well);--provider-chatgpt-composer:var(--bg-node-well);--provider-chatgpt-edge:var(--line-strong);--provider-chatgpt-send:var(--text-main);--provider-chatgpt-ink:var(--bg-card);
+  --provider-claude-ground:var(--bg-workspace);--provider-claude-rail:var(--bg-base);--provider-claude-composer:var(--bg-card);--provider-claude-edge:var(--line-strong);--provider-claude-send:var(--a-amber);--provider-claude-ink:var(--bg-card);
+  --provider-gemini-ground:var(--bg-card);--provider-gemini-rail:color-mix(in srgb,var(--bg-card) 96%,var(--a-azure));--provider-gemini-composer:color-mix(in srgb,var(--bg-card) 94%,var(--a-azure));--provider-gemini-edge:var(--line-strong);--provider-gemini-send:var(--a-azure);--provider-gemini-ink:var(--bg-card);
+  --provider-grok-ground:var(--bg-card);--provider-grok-rail:var(--bg-base);--provider-grok-composer:var(--bg-workspace);--provider-grok-edge:var(--line-strong);--provider-grok-send:var(--text-main);--provider-grok-ink:var(--bg-card);
+}
+.theme-toggle { display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--site-text-muted);cursor:pointer;transition:color 150ms ease,background-color 150ms ease; }
+.theme-toggle:hover { color:var(--accent-ink);background:var(--accent-dim); }
+:root[data-theme='light'] .theme-toggle:hover { color:var(--a-rose); }
+.theme-toggle:focus-visible { outline:2px solid var(--accent);outline-offset:4px; }
+.header-actions .theme-toggle svg { display:block; }
+/* Use the app's actual reveal utility; no global all-element transitions. */
+::view-transition-old(root),::view-transition-new(root) { animation:none;mix-blend-mode:normal; }
+::view-transition-old(root) { z-index:0; }
+::view-transition-new(root) { z-index:1; }
+.theme-transitioning .site-backdrop,.theme-transitioning .site-header,.theme-transitioning .feature-card { transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease; }
+:root[data-theme='light'] img[src$='/openai.svg'],:root[data-theme='light'] img[src$='/grok.svg'],:root[data-theme='light'] image[href$='/openai.svg'],:root[data-theme='light'] image[href$='/grok.svg'] { filter:brightness(0); }
+:root[data-theme='light'] .site-shell feDropShadow { flood-opacity:var(--site-svg-shadow-opacity); }
+:root[data-theme='light'] .feature-card .feature-ghost-backdrop {
+  --site-ghost-accent:var(--faq-accent,var(--core-accent,var(--comparison-accent,var(--feature-accent,var(--a-violet)))));
+  --feature-ghost-top:color-mix(in srgb,var(--site-ghost-accent) 55%,var(--text-soft));
+  --feature-ghost-middle:color-mix(in srgb,var(--site-ghost-accent) 38%,var(--text-faint));
+  --feature-ghost-bottom:color-mix(in srgb,var(--site-ghost-accent) 20%,var(--bg-workspace));
+  opacity:.32;
+}
+@media(max-width:600px) { .header-actions { gap:10px; }.site-header { gap:12px; } }
+@media(prefers-reduced-motion:reduce) { .theme-toggle,.theme-transitioning .site-backdrop,.theme-transitioning .feature-card { transition-duration:0ms; } }

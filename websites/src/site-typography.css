@@ -1,0 +1,20 @@
+:root {
+  --site-type-display:clamp(3.25rem,6.2vw,5.6rem);
+  --site-type-section:clamp(2.25rem,4.2vw,3.7rem);
+  --site-type-subsection:clamp(1.75rem,2.7vw,2.5rem);
+  --site-type-card:1.125rem;
+  --site-type-body:1rem;
+}
+.site-shell .hero h1 { font-size:var(--site-type-display);font-weight:600;line-height:1.04;letter-spacing:-.04em; }
+.site-shell :is(.section-intro,.section-heading,.core-values-heading,.comparison-heading,.faq-heading,.pricing-heading) h2 { font-size:var(--site-type-section);font-weight:600;line-height:1.1;letter-spacing:-.035em;text-wrap:balance; }
+.site-shell :is(.method-copy,.comparison-home,.faq-answer-content,.pricing-plan) h3 { font-size:var(--site-type-subsection);font-weight:600;line-height:1.15;letter-spacing:-.025em; }
+.site-shell :is(.core-value,.feature-copy) h3 { font-size:var(--site-type-card);font-weight:600;line-height:1.3;letter-spacing:-.015em; }
+.site-shell :is(.section-intro,.section-heading,.core-values-heading,.comparison-heading,.faq-heading,.pricing-heading)>p,
+.site-shell .core-values-heading>div>p { font-size:clamp(1rem,1.1vw,1.125rem);font-weight:400;line-height:1.6;color:var(--text-soft);text-wrap:pretty; }
+.site-shell :is(.core-value,.feature-copy) p { font-size:var(--site-type-body);font-weight:400;line-height:1.55;color:var(--text-soft); }
+.site-shell .method-copy>p { font-size:var(--site-type-body);font-weight:400;line-height:1.65; }
+.site-shell .method-copy>.method-use { font-size:.875rem; }
+.site-shell .methods-cta h3 { font-weight:600; }
+.text-reveal .journey-caption-word { color:inherit; }
+.hero h1>span:not(.journey-caption-word),.method-copy h3>span:not(.journey-caption-word) { color:var(--site-text-secondary); }
+@media(max-width:520px) { :root { --site-type-display:clamp(2.8rem,10.5vw,3.6rem);--site-type-section:clamp(2.1rem,8.5vw,2.8rem);--site-type-card:1.125rem; } }

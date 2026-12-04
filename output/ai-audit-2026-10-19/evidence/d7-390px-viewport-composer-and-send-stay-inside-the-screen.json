@@ -1,0 +1,18 @@
+{
+  "input": {
+    "x": 47,
+    "y": 700.21875,
+    "width": 306,
+    "height": 20
+  },
+  "send": {
+    "x": 323,
+    "y": 728.21875,
+    "width": 30,
+    "height": 30
+  },
+  "metrics": {
+    "width": 390,
+    "scrollWidth": 390
+  }
+}

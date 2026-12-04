@@ -1,0 +1,194 @@
+{
+  "links": [
+    {
+      "component": "AIComposer",
+      "importPath": "beta/src/features/ai/AIComposer.tsx",
+      "language": "react",
+      "name": "AIComposer",
+      "template": "<AIComposer />"
+    },
+    {
+      "component": "AIMessage",
+      "importPath": "beta/src/features/ai/AITranscript.tsx",
+      "language": "react",
+      "name": "AITranscript",
+      "template": "<AITranscript />"
+    },
+    {
+      "component": "AIRunStatus",
+      "importPath": "beta/src/features/ai/AIRunTrace.tsx",
+      "language": "react",
+      "name": "AIRunTrace",
+      "template": "<AIRunTrace />"
+    },
+    {
+      "component": "AuthForm",
+      "importPath": "beta/src/features/auth/AuthPage.tsx",
+      "language": "react",
+      "name": "AuthPage",
+      "template": "<AuthPage />"
+    },
+    {
+      "component": "Breadcrumbs",
+      "importPath": "beta/src/features/navigation/Breadcrumbs.tsx",
+      "language": "react",
+      "name": "Breadcrumbs",
+      "template": "<Breadcrumbs />"
+    },
+    {
+      "component": "Button/Danger",
+      "importPath": "beta/src/components/ui/Button.tsx",
+      "language": "react",
+      "name": "Button",
+      "template": "<Button variant=\"danger\" size=\"{Size}\">{Label}</Button>"
+    },
+    {
+      "component": "Button/Ghost",
+      "importPath": "beta/src/components/ui/Button.tsx",
+      "language": "react",
+      "name": "Button",
+      "template": "<Button variant=\"ghost\" size=\"{Size}\">{Label}</Button>"
+    },
+    {
+      "component": "Button/Primary",
+      "importPath": "beta/src/components/ui/Button.tsx",
+      "language": "react",
+      "name": "Button",
+      "template": "<Button variant=\"primary\" size=\"{Size}\">{Label}</Button>"
+    },
+    {
+      "component": "Button/Secondary",
+      "importPath": "beta/src/components/ui/Button.tsx",
+      "language": "react",
+      "name": "Button",
+      "template": "<Button variant=\"secondary\" size=\"{Size}\">{Label}</Button>"
+    },
+    {
+      "component": "ChunkItPanel",
+      "importPath": "beta/src/features/card/ChunkItPanel.tsx",
+      "language": "react",
+      "name": "ChunkItPanel",
+      "template": "<ChunkItPanel />"
+    },
+    {
+      "component": "ColorPicker",
+      "importPath": "beta/src/features/editor/ColorBlockModal.tsx",
+      "language": "react",
+      "name": "ColorBlockModal",
+      "template": "<ColorBlockModal />"
+    },
+    {
+      "component": "CoverPicker",
+      "importPath": "beta/src/features/card/CoverPicker.tsx",
+      "language": "react",
+      "name": "CoverPicker",
+      "template": "<CoverPicker />"
+    },
+    {
+      "component": "DateTimePicker",
+      "importPath": "beta/src/features/editor/CustomDateTimePicker.tsx",
+      "language": "react",
+      "name": "CustomDateTimePicker",
+      "template": "<CustomDateTimePicker />"
+    },
+    {
+      "component": "EditorBlock",
+      "importPath": "beta/src/features/editor/BlockItem.tsx",
+      "language": "react",
+      "name": "BlockItem",
+      "template": "<BlockItem {...blockProps} />"
+    },
+    {
+      "component": "FloatingActionButton",
+      "importPath": "beta/src/components/ui/Button.tsx",
+      "language": "react",
+      "name": "FloatingActionButton",
+      "template": "<FloatingActionButton label=\"New note\"><Plus /></FloatingActionButton>"
+    },
+    {
+      "component": "GalleryLayout",
+      "importPath": "beta/src/features/editor/gallery/BoardPanel.tsx",
+      "language": "react",
+      "name": "BoardPanel",
+      "template": "<BoardPanel />"
+    },
+    {
+      "component": "HomeRecentItem",
+      "importPath": "beta/src/features/landing/HomePage.tsx",
+      "language": "react",
+      "name": "HomePage",
+      "template": "<HomePage />"
+    },
+    {
+      "component": "IconPicker",
+      "importPath": "beta/src/features/card/IconPicker.tsx",
+      "language": "react",
+      "name": "IconPicker",
+      "template": "<IconPicker />"
+    },
+    {
+      "component": "MediaLightbox",
+      "importPath": "beta/src/features/ui/MediaLightbox.tsx",
+      "language": "react",
+      "name": "MediaLightbox",
+      "template": "<MediaLightbox />"
+    },
+    {
+      "component": "NoteCard",
+      "importPath": "beta/src/features/card/NoteCard.tsx",
+      "language": "react",
+      "name": "NoteCard",
+      "template": "<NoteCard {...noteProps} />"
+    },
+    {
+      "component": "OutlinePanel",
+      "importPath": "beta/src/features/ui/TableOfContentsPanel.tsx",
+      "language": "react",
+      "name": "TableOfContentsPanel",
+      "template": "<TableOfContentsPanel />"
+    },
+    {
+      "component": "ProfileSection",
+      "importPath": "beta/src/features/auth/ProfilePage.tsx",
+      "language": "react",
+      "name": "ProfilePage",
+      "template": "<ProfilePage />"
+    },
+    {
+      "component": "SearchResults",
+      "importPath": "beta/src/features/ui/SearchResults.tsx",
+      "language": "react",
+      "name": "SearchResults",
+      "template": "<SearchResults />"
+    },
+    {
+      "component": "ShortcutPanel",
+      "importPath": "beta/src/features/ui/KeyboardShortcutsPanel.tsx",
+      "language": "react",
+      "name": "KeyboardShortcutsPanel",
+      "template": "<KeyboardShortcutsPanel />"
+    },
+    {
+      "component": "SidePanel",
+      "importPath": "beta/src/features/ui/SidePanel.tsx",
+      "language": "react",
+      "name": "SidePanel",
+      "template": "<SidePanel />"
+    },
+    {
+      "component": "Tabs",
+      "importPath": "beta/src/components/ui/Tabs.tsx",
+      "language": "react",
+      "name": "Tabs",
+      "template": "<Tabs items={items} value={value} onChange={onChange} variant=\"{Variant}\" size=\"{Size}\" aria-label=\"Views\" />"
+    },
+    {
+      "component": "Toolbar",
+      "importPath": "beta/src/features/ui/BottomMenu.tsx",
+      "language": "react",
+      "name": "BottomMenu",
+      "template": "<BottomMenu />"
+    }
+  ],
+  "version": 1
+}

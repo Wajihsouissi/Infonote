@@ -1,7 +1,7 @@
 import { LazySolarIcon } from './LazySolarIcon';
 import { createElement, useEffect, useSyncExternalStore } from 'react';
-import type { LucideIcon, LucideProps } from '../../../components/icons';
-import { makeIcon } from '../../../components/icons/createIcon';
+import type { LucideIcon, LucideProps } from '../../../shared/icons';
+import { makeIcon } from '../../../shared/icons/createIcon';
 import { LEGACY_ALIAS, LEGACY_COLOR } from './legacyIcons';
 import type { SolarEntry } from './solarCatalog';
 
@@ -100,6 +100,8 @@ export function getCatalog(): SolarEntry[] | null {
  * the switch. Returns the id whether or not its body has loaded yet.
  */
 export function toSolarName(stored: string): string {
+    // Callouts persisted this name before it entered the generated icon set.
+    if (stored === 'Lightbulb') return 'lightbulb';
     return LEGACY_ALIAS[stored] ?? stored;
 }
 

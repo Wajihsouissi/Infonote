@@ -123,6 +123,7 @@ function parseBlocksInsideNode(
 
     while (i < blocks.length) {
         const block = blocks[i];
+        if (block.type === 'divider') { i++; continue; }
         const isHeading = ['heading1', 'heading2', 'heading3'].includes(block.type);
         const isToggle = block.type === 'toggle';
         const isPage = block.type === 'page';
@@ -146,6 +147,7 @@ function parseBlocksInsideNode(
             if (block.type === 'heading1') headingLevel = 1;
             else if (block.type === 'heading2') headingLevel = 2;
             else if (block.type === 'heading3') headingLevel = 3;
+            else if (isToggle && [1, 2, 3].includes(block.metadata?.toggleHeaderLevel ?? 0)) headingLevel = block.metadata!.toggleHeaderLevel!;
 
             let children: OutlineItem[] = [];
 
@@ -269,7 +271,8 @@ function nestHeadingHierarchy(items: OutlineItem[]): OutlineItem[] {
             item.children = nestHeadingHierarchy(item.children);
         }
 
-        const isHeading = ['heading1', 'heading2', 'heading3'].includes(item.type);
+        const isHeading = ['heading1', 'heading2', 'heading3'].includes(item.type)
+            || (item.type === 'toggle' && [1, 2, 3].includes(item.metadata?.toggleHeaderLevel ?? 0));
         if (!isHeading) {
             if (stack.length > 0) {
                 stack[stack.length - 1].children.push(item);

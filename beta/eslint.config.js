@@ -31,6 +31,17 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/shared/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['**/features/**', '**/store/**', '**/services/**', '**/app/**'],
+          message: 'Shared presentation must remain independent of application and feature internals.',
+        }],
+      }],
+    },
+  },
+  {
     files: ['e2e/**/*.ts', 'playwright.config.ts', 'vite.config.ts'],
     languageOptions: { globals: globals.node },
   },

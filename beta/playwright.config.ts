@@ -21,7 +21,7 @@ const PORT = 5188;
  * thing on the web), saving to IndexedDB, files, drag and drop, and the pages.
  * Canvas maths and AI plumbing are engine-independent and stay Chrome-only.
  */
-const CROSS_BROWSER = /scenarios\/core\/(accounts|block-editor|editor-keyboard|card-lifecycle|card-extras|persistence|files|gallery|loading)\.spec\.ts/;
+const CROSS_BROWSER = /scenarios\/core\/(accounts|block-editor|editor-keyboard|editor-regressions|editor-scale|editor-reading|reader-threshold|card-lifecycle|card-extras|persistence|local-storage|workspace-startup|files|gallery|loading|scrum-18|scrum-19|scrum-23|scrum-27|scrum-28|scrum-29|scrum-29-clipboard-safety|scrum-37|scrum-125|scrum-243)\.spec\.ts/;
 
 /**
  * Edge runs a smaller set, because Edge *is* Chromium: anything the engine
@@ -63,7 +63,9 @@ export default defineConfig({
     projects: [
         { name: 'smoke', testMatch: /scenarios\/smoke\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
         { name: 'core', testMatch: /scenarios\/core\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
-        { name: 'firefox', testMatch: CROSS_BROWSER, use: { ...devices['Desktop Firefox'] } },
+        // Concurrent headed Firefox windows on Windows can leave a native
+        // pointer action unacknowledged. Keep this project's input serial.
+        { name: 'firefox', workers: 1, testMatch: CROSS_BROWSER, use: { ...devices['Desktop Firefox'] } },
         { name: 'webkit', testMatch: CROSS_BROWSER, use: { ...devices['Desktop Safari'] } },
         { name: 'edge', testMatch: EDGE_SMOKE, retries: 1, use: { ...devices['Desktop Edge'], channel: 'msedge' } },
         // A small laptop: the canvas chrome and side panels at their tightest.
@@ -79,3 +81,4 @@ export default defineConfig({
         stderr: 'pipe',
     },
 });
+

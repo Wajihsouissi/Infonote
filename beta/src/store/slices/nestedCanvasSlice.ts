@@ -7,6 +7,7 @@ import { MIN_FUSED_SIZE, BASE_UNIT } from '../../config/layout';
 import { isCanvasHydratableBlock } from '../hydration/blockText';
 import { layoutDocumentTree } from '../hydration/layout';
 import { planHydration } from '../hydration/plan';
+import { splitOutlinePage } from '../hydration/outlineSections';
 import type { HydrationChunk } from '../hydration/types';
 import { checkNodeCreationLimits } from '../nodeLimits';
 import { normalizeText, blockText, getBlockNodeStyle, HYDRATE_SIZE_PROFILE } from '../blockNodeStyle';
@@ -77,16 +78,7 @@ export const createNestedCanvasSlice: StateCreator<AppState, [], [], NestedCanva
         // accepts the complete map or explains why it cannot be made.
         const orphanBlocksOrdered = orphanBlocks;
 
-        // --- Relatedness-based semantic grouping ---
-        // Group blocks by content relatedness (not just heading/divider markers),
-        // producing a semantic hierarchy tree + cross-topic "related" edges.
-        // See store/hydration/plan.ts.
         type Chunk = HydrationChunk;
-
-        const plan = planHydration(orphanBlocksOrdered);
-        const validChunks: Chunk[] = plan.chunks;
-
-        if (validChunks.length === 0) return;
 
         // --- Build the first document tree ---------------------------------
         // The note's own sections are the first visible row. No synthetic
@@ -118,7 +110,89 @@ export const createNestedCanvasSlice: StateCreator<AppState, [], [], NestedCanva
             return { width: MIN_FUSED_SIZE, height: finalHeight };
         };
 
-        const nonTextStandaloneTypes = new Set(['media', 'image', 'video', 'file', 'gallery', 'code', 'table']);
+        const outline = splitOutlinePage(
+            orphanBlocksOrdered,
+            parentNode.type === 'note' ? parentNode.data.outlineLevel ?? 0 : 0,
+        );
+        if (outline && outline.sections.length > 0) {
+            const entries = [
+                ...(outline.intro.some(isCanvasHydratableBlock)
+                    ? [{ id: uuidv4(), kind: 'intro' as const, blocks: outline.intro }]
+                    : []),
+                ...outline.sections.map((section) => ({
+                    id: uuidv4(),
+                    kind: 'section' as const,
+                    blocks: section.blocks,
+                    heading: section.heading,
+                    level: section.level,
+                })),
+            ];
+            const sectionSize = { width: MIN_FUSED_SIZE, height: BASE_UNIT * 18 };
+            const positions = layoutDocumentTree(
+                entries.map((entry) => ({ id: entry.id, type: 'fused-note' as const })),
+                () => sectionSize,
+                {
+                    gridStep: BASE_UNIT,
+                    maxRootRowWidth: typeof window !== 'undefined' && window.innerWidth < 720
+                        ? BASE_UNIT * 30
+                        : BASE_UNIT * 44,
+                },
+            ).positions;
+            const newNodes: AppNode[] = entries.map((entry) => {
+                const position = positions.get(entry.id) ?? { x: BASE_UNIT, y: BASE_UNIT };
+                if (entry.kind === 'intro') {
+                    return {
+                        id: entry.id, type: 'fused-note', parentId: nodeId, position,
+                        style: sectionSize,
+                        data: { content: entry.blocks, isStandaloneBlock: true, mapRole: 'section' },
+                    };
+                }
+                return {
+                    id: entry.id, type: 'note', parentId: nodeId, position,
+                    style: sectionSize,
+                    data: {
+                        label: normalizeText(blockText(entry.heading.content)).trim() || 'Untitled section',
+                        content: entry.blocks,
+                        viewMode: 'expanded',
+                        icon: 'FileText',
+                        mapRole: 'outline-section',
+                        outlineLevel: entry.level,
+                        outlineHeadingId: entry.heading.id,
+                    },
+                };
+            });
+
+            const violation = checkNodeCreationLimits({
+                nodes: get().nodes,
+                targetParentId: nodeId,
+                isAuthenticated: get().auth.isAuthenticated,
+            });
+            if (violation) {
+                get().setLimitNotice(violation);
+                return;
+            }
+            set((state) => ({
+                nodes: [
+                    ...state.nodes.map((node) => node.id === nodeId && node.type === 'note'
+                        ? { ...node, data: {
+                            ...node.data,
+                            hasNestedCanvasSync: true,
+                            nestedCanvasSync: 'synced',
+                            nestedCanvasSyncMessage: 'The note and its canvas are synced.',
+                        } } as AppNode
+                        : node),
+                    ...newNodes,
+                ],
+            }));
+            return;
+        }
+
+        // Notes without a useful heading hierarchy retain the semantic map.
+        const plan = planHydration(orphanBlocksOrdered);
+        const validChunks: Chunk[] = plan.chunks;
+        if (validChunks.length === 0) return;
+
+        const nonTextStandaloneTypes = new Set(['media', 'image', 'video', 'file', 'gallery', 'code', 'table', 'intelligent-ui']);
         const mapChunks: Chunk[] = validChunks.map((chunk) => {
             const isMainChapter = !chunk.sourceId;
             const firstBlock = chunk.blocks[0];

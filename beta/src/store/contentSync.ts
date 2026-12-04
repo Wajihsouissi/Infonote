@@ -2,6 +2,9 @@ import { v4 as uuidv4 } from 'uuid';
 import { type AppNode, type AppNodeData, getNodeBlocks, getNodeLabel } from '../types';
 import type { Block } from '../features/editor/types';
 import { isCanvasHydratableBlock } from './hydration/blockText';
+import { sameDocument } from '../features/editor/document/documentMerge';
+import { normalizeBlockIds } from '../features/editor/document/blockIdentity';
+import { splitOutlinePage, type OutlineSection } from './hydration/outlineSections';
 
 interface SyncResult {
     parentContent: Block[];
@@ -20,11 +23,23 @@ export interface CanvasContentReconciliation {
     nodesToUpdate: Array<{ id: string; data: AppNodeData }>;
     nodeIdsToRemove: string[];
     missingBlocks: Block[];
+    missingOutlineSections: OutlineSection[];
     shouldUpdate: boolean;
 }
 
-// Helper to build indexes for fast lookups
+const graphIndexes = new WeakMap<AppNode[], ReturnType<typeof createNodeIndexes>>();
+
 function buildNodeIndexes(nodes: AppNode[]) {
+    let index = graphIndexes.get(nodes);
+    if (!index) {
+        index = createNodeIndexes(nodes);
+        graphIndexes.set(nodes, index);
+    }
+    return index;
+}
+
+// Reused for each immutable graph revision, including both sync directions.
+function createNodeIndexes(nodes: AppNode[]) {
     const byId = new Map<string, AppNode>();
     const childrenByParent = new Map<string | undefined, AppNode[]>();
     
@@ -48,11 +63,15 @@ function buildNodeIndexes(nodes: AppNode[]) {
  * preceded it, so moving cards does not turn hidden formatting into data loss.
  */
 function mergeEditorOnlyBlocks(existingContent: Block[], reconstructedContent: Block[]): Block[] {
+    const representedIds = new Set(reconstructedContent.map(block => block.id));
     const blocksAfter = new Map<string | null, Block[]>();
     let anchorId: string | null = null;
 
     for (const block of existingContent) {
-        if (isCanvasHydratableBlock(block)) {
+        // A fused card can contain a blank or divider too. It already exists
+        // in the reconstructed sequence; anchoring another copy here doubled
+        // the saved run on every sync (eventually millions of references).
+        if (isCanvasHydratableBlock(block) || representedIds.has(block.id)) {
             anchorId = block.id;
             continue;
         }
@@ -127,15 +146,17 @@ export const computeCanvasContentReconciliation = (
     parentId: string,
     allNodes: AppNode[],
 ): CanvasContentReconciliation | null => {
-    const parent = allNodes.find((node) => node.id === parentId);
+    const { byId, childrenByParent } = buildNodeIndexes(allNodes);
+    const parent = byId.get(parentId);
     if (!parent || parent.type !== 'note') return null;
 
     const parentContent = getNodeBlocks(parent.data);
     if (!parentContent) return null;
 
-    const directChildren = allNodes.filter((node) => node.parentId === parentId);
+    const directChildren = childrenByParent.get(parentId) ?? [];
     const contentChildren = directChildren.filter((node) => (
-        (node.type === 'block' || node.type === 'fused-note')
+        (node.type === 'block' || node.type === 'fused-note'
+            || (node.type === 'note' && node.data.mapRole === 'outline-section'))
         && Array.isArray(getNodeBlocks(node.data))
         // A saved legacy topic root owns no source blocks. It is ignored until
         // opening that map migrates it to the current document-tree layout.
@@ -147,6 +168,12 @@ export const computeCanvasContentReconciliation = (
     // document and must not silently leave a stale card behind.
     if (!parent.data.hasNestedCanvasSync && contentChildren.length === 0) return null;
 
+    const outline = contentChildren.some((child) => child.type === 'note' && child.data.mapRole === 'outline-section')
+        ? splitOutlinePage(parentContent, parent.data.outlineLevel ?? 0)
+        : null;
+    const outlineByHeadingId = new Map(outline?.sections.map((section) => [section.heading.id, section]) ?? []);
+    const representedHeadingIds = new Set<string>();
+
     const blockById = new Map(parentContent.map((block) => [block.id, block]));
     const representedBlockIds = new Set<string>();
     const nodesToUpdate: CanvasContentReconciliation['nodesToUpdate'] = [];
@@ -154,37 +181,54 @@ export const computeCanvasContentReconciliation = (
 
     for (const child of contentChildren) {
         const childBlocks = getNodeBlocks(child.data) ?? [];
-        const nextBlocks = childBlocks.flatMap((block) => {
+        const currentSection = child.type === 'note' && child.data.mapRole === 'outline-section'
+            ? outlineByHeadingId.get(child.data.outlineHeadingId ?? '')
+            : undefined;
+        if (currentSection) representedHeadingIds.add(currentSection.heading.id);
+        const nextBlocks = currentSection?.blocks ?? childBlocks.flatMap((block) => {
             const replacement = blockById.get(block.id);
             if (!replacement) return [];
-            representedBlockIds.add(replacement.id);
             return [replacement];
         });
+        nextBlocks.forEach((block) => representedBlockIds.add(block.id));
 
         if (nextBlocks.length === 0) {
             nodeIdsToRemove.push(child.id);
             continue;
         }
 
-        if (JSON.stringify(childBlocks) !== JSON.stringify(nextBlocks)) {
+        if (!sameDocument(childBlocks, nextBlocks)) {
+            const heading = child.type === 'note'
+                ? nextBlocks.find((block) => block.id === child.data.outlineHeadingId)
+                : undefined;
             nodesToUpdate.push({
                 id: child.id,
-                data: { ...child.data, content: nextBlocks } as AppNodeData,
+                data: {
+                    ...child.data,
+                    content: nextBlocks,
+                    ...(heading ? { label: heading.content || 'Untitled section' } : {}),
+                } as AppNodeData,
             });
         }
     }
 
+    const missingOutlineSections = outline?.sections.filter((section) =>
+        !representedHeadingIds.has(section.heading.id) && !representedBlockIds.has(section.heading.id)) ?? [];
+    const reservedForSections = new Set(missingOutlineSections.flatMap((section) => section.blocks.map((block) => block.id)));
     const missingBlocks = parentContent.filter((block) => (
         block.type !== 'page'
         && isCanvasHydratableBlock(block)
         && !representedBlockIds.has(block.id)
+        && !reservedForSections.has(block.id)
     ));
 
     return {
         nodesToUpdate,
         nodeIdsToRemove,
         missingBlocks,
-        shouldUpdate: nodesToUpdate.length > 0 || nodeIdsToRemove.length > 0 || missingBlocks.length > 0,
+        missingOutlineSections,
+        shouldUpdate: nodesToUpdate.length > 0 || nodeIdsToRemove.length > 0
+            || missingBlocks.length > 0 || missingOutlineSections.length > 0,
     };
 };
 
@@ -212,16 +256,19 @@ export const computeParentContentUpdate = (parentId: string, allNodes: AppNode[]
 
     // 3. Reconstruct Content
     const reconstructedContent: Block[] = [];
+    const childRanges: Array<{ child: AppNode; start: number; content: Block[] }> = [];
     const nodesToUpdate: { id: string, data: AppNodeData }[] = [];
 
     // Helper to find existing block for a node to preserve properties (ID, etc.)
     const existingContent = Array.isArray(parent.data.content) ? parent.data.content : [];
 
     children.forEach(child => {
-        if (child.type === 'fused-note' || child.type === 'block') {
+        if (child.type === 'fused-note' || child.type === 'block'
+            || (child.type === 'note' && child.data.mapRole === 'outline-section')) {
             const content = child.data.content;
 
             if (Array.isArray(content)) {
+                childRanges.push({ child, start: reconstructedContent.length, content });
                 content.forEach((b) => {
                     reconstructedContent.push(b);
                 });
@@ -267,16 +314,29 @@ export const computeParentContentUpdate = (parentId: string, allNodes: AppNode[]
         }
     });
 
+    // Cards copied from one idea may still share block identities. Repair the
+    // concatenation before id-based ordering can overwrite either occurrence,
+    // and publish the same identities back to their owning cards.
+    const uniqueContent = normalizeBlockIds(reconstructedContent);
+    if (uniqueContent !== reconstructedContent) {
+        for (const { child, start, content } of childRanges) {
+            const repaired = uniqueContent.slice(start, start + content.length);
+            if (repaired.every((block, index) => block === content[index])) continue;
+            const update = nodesToUpdate.find(item => item.id === child.id);
+            if (update) update.data = { ...update.data, content: repaired } as AppNodeData;
+            else nodesToUpdate.push({ id: child.id, data: { ...child.data, content: repaired } as AppNodeData });
+        }
+    }
+
     // 4. Check for Changes
     const documentOrderedContent = preserveDocumentOrder(
         existingContent,
-        reconstructedContent,
+        uniqueContent,
         parent.data.nestedCanvasSync === 'needs-review',
     );
     const mergedContent = mergeEditorOnlyBlocks(existingContent, documentOrderedContent);
-    const currentContentStr = JSON.stringify(parent.data.content || []);
-    const newContentStr = JSON.stringify(mergedContent);
-    const shouldUpdate = currentContentStr !== newContentStr || nodesToUpdate.length > 0;
+    const shouldUpdate = !Array.isArray(parent.data.content)
+        || !sameDocument(existingContent, mergedContent) || nodesToUpdate.length > 0;
 
     return {
         parentContent: mergedContent,

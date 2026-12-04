@@ -1,5 +1,6 @@
 import type { Node } from '@xyflow/react';
 import type { Block } from './features/editor/types';
+import type { RepeatedContentRecovery } from './services/storage/workspace/repeatedContentRecovery';
 
 /*
  * The canvas document model.
@@ -36,6 +37,7 @@ export type AIProvenance = {
 };
 
 export type NoteData = {
+    _contentRecovery?: RepeatedContentRecovery & { previous?: unknown };
     label: string;
     type?: 'text' | 'image' | 'task';
     content?: string | Block[];
@@ -53,6 +55,11 @@ export type NoteData = {
      * when a beta limit prevents a new written block from becoming a card. */
     nestedCanvasSync?: 'synced' | 'needs-review';
     nestedCanvasSyncMessage?: string;
+    /** Generated outline card: its content is a section of the parent document.
+     * Entering its canvas reveals the next heading level, if one exists. */
+    mapRole?: 'outline-section';
+    outlineLevel?: number;
+    outlineHeadingId?: string;
     viewMode?: 'icon' | 'folder' | 'medium' | 'expanded' | 'chromeless' | 'titleview';
     /** Icon name — see features/card/iconMap.ts. */
     icon?: string;
@@ -93,6 +100,7 @@ export type NoteData = {
 export type NoteNode = Node<NoteData, 'note'> & { parentId?: string | null };
 
 export type BlockNodeData = {
+    _contentRecovery?: RepeatedContentRecovery & { previous?: unknown };
     content: Block[];
     aiProvenance?: AIProvenance;
     isStandaloneBlock?: boolean; // Flag to indicate standalone canvas block (not part of parent content)
@@ -104,6 +112,7 @@ export type BlockNodeData = {
 export type BlockNode = Node<BlockNodeData, 'block'> & { parentId?: string | null };
 
 export type FusedNoteNodeData = {
+    _contentRecovery?: RepeatedContentRecovery & { previous?: unknown };
     label?: string;
     content: Block[];
     aiProvenance?: AIProvenance;

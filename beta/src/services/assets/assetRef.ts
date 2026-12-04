@@ -53,7 +53,8 @@ export const collectAssetIds = (
         collectAssetIds(meta.content, into);
         if (Array.isArray(meta.columns)) {
             for (const col of meta.columns) {
-                collectAssetIds((col as { content?: unknown })?.content, into);
+                const column = col as { content?: unknown; blocks?: unknown };
+                collectAssetIds(column?.content ?? column?.blocks, into);
             }
         }
     }

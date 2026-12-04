@@ -1,0 +1,82 @@
+.journey-caption {
+  --caption-edge: clamp(32px, 5vw, 88px);
+  --caption-angle: 90deg;
+  position: absolute;
+  z-index: 20;
+  isolation: isolate;
+  width: min(450px, 35vw);
+  pointer-events: none;
+}
+.journey-caption::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -150px -300px;
+  background: linear-gradient(var(--caption-angle), transparent 4%, rgb(from var(--bg-node-well) r g b / .88) 38%, rgb(from var(--bg-node-well) r g b / .8) 57%, transparent 96%);
+  mask-image: linear-gradient(178deg, transparent, #000 33%, #000 64%, transparent);
+  filter: blur(58px);
+  opacity: var(--caption-presence, 1);
+}
+.journey-caption-copy { position: relative; }
+.journey-caption-title {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 3.7vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  text-shadow: 0 2px 16px var(--bg-base);
+}
+.journey-caption-word {
+  display: inline-block;
+  opacity: calc(var(--word-enter, 1) * (1 - var(--word-exit, 0)));
+  transform: translateY(calc(-14px * (1 - var(--word-enter, 1)) + 20px * var(--word-exit, 0)));
+  filter: blur(calc(5px * (1 - var(--word-enter, 1)) + 5px * var(--word-exit, 0)));
+}
+.journey-caption-detail {
+  max-width: 33ch;
+  margin: 17px 0 0;
+  color: var(--text-main);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: pretty;
+  opacity: var(--detail-presence, 1);
+  transform: translateY(calc(8px * (1 - var(--detail-presence, 1))));
+  text-shadow: 0 2px 12px var(--bg-base);
+}
+.journey-caption[data-placement="left"] { left: var(--caption-edge); top: 36%; width: min(420px, 32vw); }
+.journey-caption[data-placement="bottom-left"] { left: var(--caption-edge); bottom: max(88px, 10svh); }
+.journey-caption[data-placement="bottom-right"] { right: var(--caption-edge); bottom: max(88px, 10svh); --caption-angle: 270deg; }
+.journey-caption[data-placement="top-left"] { left: calc(var(--caption-edge) + 40px); top: max(90px, 11svh); }
+.journey-caption[data-placement="top-right"] { right: calc(var(--caption-edge) + 20px); top: max(90px, 11svh); --caption-angle: 270deg; }
+.journey-caption[data-placement="right"] { right: var(--caption-edge); top: 40%; --caption-angle: 270deg; }
+.journey-caption[data-placement="top"] { left: 50%; top: 24px; width: min(620px, 48vw); transform: translateX(-50%); text-align: center; --caption-angle: 180deg; }
+.journey-caption[data-placement="top"] .journey-caption-title { font-size: clamp(2.25rem, 3.2vw, 3.2rem); }
+.journey-caption[data-placement="top"] .journey-caption-detail { margin-inline: auto; }
+.journey-caption[data-lane="workspace"] { left: var(--caption-edge); right: auto; width: min(390px, 29vw); --caption-angle: 90deg; }
+@media (min-width: 781px) and (max-width: 1100px) {
+  .journey-caption { width: min(340px, 36vw); }
+  .journey-caption-title { font-size: clamp(2.2rem, 3.8vw, 2.9rem); }
+  .journey-caption[data-placement="left"] { top: 16%; }
+}
+@media (max-width: 780px) {
+  .journey-caption.journey-caption-mobile {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 0 28px;
+    transform: none;
+    text-align: left;
+  }
+  .journey-caption-mobile::before { inset: -70px -90px -95px; --caption-angle: 180deg; filter: blur(42px); }
+  .journey-caption.journey-caption-mobile .journey-caption-title { font-size: clamp(2.1rem, 8.2vw, 2.9rem); max-width: 18ch; }
+  .journey-caption.journey-caption-mobile .journey-caption-detail { max-width: 35ch; margin: 13px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-caption-word, .journey-caption-detail { opacity: 1; transform: none; filter: none; }
+  .journey-caption::before { opacity: 1; }
+}

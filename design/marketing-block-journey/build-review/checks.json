@@ -1,0 +1,26 @@
+[
+  {
+    "device": "desktop",
+    "stages": 19,
+    "originalBlockPreserved": true,
+    "horizontalOverflow": false,
+    "reverseScroll": true,
+    "runtimeErrors": []
+  },
+  {
+    "device": "mobile",
+    "stages": 19,
+    "originalBlockPreserved": true,
+    "horizontalOverflow": false,
+    "reverseScroll": true,
+    "runtimeErrors": []
+  },
+  {
+    "device": "reduced",
+    "stages": 19,
+    "originalBlockPreserved": true,
+    "horizontalOverflow": false,
+    "reverseScroll": true,
+    "runtimeErrors": []
+  }
+]

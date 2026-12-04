@@ -1,0 +1,407 @@
+[
+  {
+    "id": "A1",
+    "group": "A. Text inside one note",
+    "title": "Copy a word and paste it elsewhere in the same note",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "copied \"copying\" and it pasted into the next block",
+    "shot": "A1.jpg"
+  },
+  {
+    "id": "A2",
+    "group": "A. Text inside one note",
+    "title": "Cut a word and paste it elsewhere",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "text was removed on cut: \"Plain paragraph for copying.\" -> \"Plain paragraph for .\"",
+    "shot": "A2.jpg"
+  },
+  {
+    "id": "A3",
+    "group": "A. Text inside one note",
+    "title": "Copied bold text keeps its formatting",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "A3.jpg"
+  },
+  {
+    "id": "A4",
+    "group": "A. Text inside one note",
+    "title": "Pasting over selected text replaces it",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "A4.jpg"
+  },
+  {
+    "id": "A5",
+    "group": "A. Text inside one note",
+    "title": "Pasting into a code block stays plain text",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "pasted raw into the code block — no markdown conversion",
+    "shot": "A5.jpg"
+  },
+  {
+    "id": "B1",
+    "group": "B. Whole blocks in one note",
+    "title": "Copy several blocks with the Copy button and paste them back",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "B1.jpg"
+  },
+  {
+    "id": "B2",
+    "group": "B. Whole blocks in one note",
+    "title": "A Cut option exists for selected blocks",
+    "expected": "missing",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "B2.jpg"
+  },
+  {
+    "id": "B3",
+    "group": "B. Whole blocks in one note",
+    "title": "Ctrl+C copies a block selection",
+    "expected": "missing",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "B3.jpg"
+  },
+  {
+    "id": "B4",
+    "group": "B. Whole blocks in one note",
+    "title": "Copied to-dos keep their checkboxes and ticked state",
+    "expected": "broken",
+    "outcome": "missing",
+    "detail": "no Copy control appeared for the to-do selection",
+    "shot": "B4.jpg"
+  },
+  {
+    "id": "B5",
+    "group": "B. Whole blocks in one note",
+    "title": "A copied numbered list keeps 1, 2, 3",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "B5.jpg"
+  },
+  {
+    "id": "B6",
+    "group": "B. Whole blocks in one note",
+    "title": "Copying an image block gives you the image back",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "B6.jpg"
+  },
+  {
+    "id": "B7",
+    "group": "B. Whole blocks in one note",
+    "title": "Copying a callout returns a callout",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "B7.jpg"
+  },
+  {
+    "id": "B8",
+    "group": "B. Whole blocks in one note",
+    "title": "Copying a code block returns it as code",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "B8.jpg"
+  },
+  {
+    "id": "C1",
+    "group": "C. Between two notes",
+    "title": "Copy blocks from note A into note B",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "C1.jpg"
+  },
+  {
+    "id": "C2",
+    "group": "C. Between two notes",
+    "title": "Cut blocks from note A and paste into note B",
+    "expected": "missing",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "C2.jpg"
+  },
+  {
+    "id": "C3",
+    "group": "C. Between two notes",
+    "title": "Copy an image from note A into note B",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no image block in the source note to copy",
+    "shot": "C3.jpg"
+  },
+  {
+    "id": "C4",
+    "group": "C. Between two notes",
+    "title": "Paste text into another note's title",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "the title accepted a pasted value",
+    "shot": "C4.jpg"
+  },
+  {
+    "id": "D1",
+    "group": "D. Cards on the canvas",
+    "title": "Ctrl+C then Ctrl+V duplicates a card",
+    "expected": "missing",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "D1.jpg"
+  },
+  {
+    "id": "D2",
+    "group": "D. Cards on the canvas",
+    "title": "Ctrl+X removes a card ready to paste back",
+    "expected": "missing",
+    "outcome": "missing",
+    "detail": "card count stayed at 12 — cut does not exist for cards",
+    "shot": "D2.jpg"
+  },
+  {
+    "id": "D3",
+    "group": "D. Cards on the canvas",
+    "title": "Ctrl+D duplicates the selected card",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "duplicated — card count 12 -> 13",
+    "shot": "D3.jpg"
+  },
+  {
+    "id": "D4",
+    "group": "D. Cards on the canvas",
+    "title": "Duplicating two joined cards keeps the connection",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "both cards were duplicated but the connection between them was not — connections stayed at 1",
+    "shot": "D4.jpg"
+  },
+  {
+    "id": "D5",
+    "group": "D. Cards on the canvas",
+    "title": "Right-clicking a card offers Copy / Cut / Paste",
+    "expected": "missing",
+    "outcome": "missing",
+    "detail": "right-clicking a card opens no app menu at all — cards have no context menu",
+    "shot": "D5.jpg"
+  },
+  {
+    "id": "D6",
+    "group": "D. Cards on the canvas",
+    "title": "Right-clicking empty canvas offers clipboard actions",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "only \"Paste from clipboard\" is offered, and it handles plain text only — no Copy, no Cut",
+    "shot": "D6.jpg"
+  },
+  {
+    "id": "D7",
+    "group": "D. Cards on the canvas",
+    "title": "A duplicated card keeps its content and view mode",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "the clone kept all 1 blocks and its expanded view mode",
+    "shot": "D7.jpg"
+  },
+  {
+    "id": "D8",
+    "group": "D. Cards on the canvas",
+    "title": "Duplicating an image card works",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "could not select the pasted image card",
+    "shot": "D8.jpg"
+  },
+  {
+    "id": "D9",
+    "group": "D. Cards on the canvas",
+    "title": "Selecting several cards and duplicating copies them all",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "both cards duplicated — 17 -> 19",
+    "shot": "D9.jpg"
+  },
+  {
+    "id": "E1",
+    "group": "E. Between canvas levels",
+    "title": "Copy on the main canvas, paste inside a card’s inner canvas",
+    "expected": "missing",
+    "outcome": "works",
+    "detail": "a copy of the SOURCE card arrived in the inner canvas — 28 -> 29",
+    "shot": "E1.jpg"
+  },
+  {
+    "id": "E2",
+    "group": "E. Between canvas levels",
+    "title": "Copy inside an inner canvas, paste on the main canvas",
+    "expected": "missing",
+    "outcome": "broken",
+    "detail": "a card appeared on the main canvas but it is not the copied one — got \"untitled\", expected \"Project Goal\" (a text card built from the system clipboard)",
+    "shot": "E2.jpg"
+  },
+  {
+    "id": "E3",
+    "group": "E. Between canvas levels",
+    "title": "Copy from one inner canvas into another",
+    "expected": "missing",
+    "outcome": "missing",
+    "detail": "follows directly from E1 and E2 — with no cross-level copy/paste at all, two sibling inner canvases cannot exchange cards either",
+    "shot": "E3.jpg"
+  },
+  {
+    "id": "E4",
+    "group": "E. Between canvas levels",
+    "title": "Ctrl+D inside an inner canvas keeps the copy there",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "test error: Error: page.waitForTimeout: Target page, context or browser has been closed",
+    "shot": "E4.jpg"
+  },
+  {
+    "id": "E5",
+    "group": "E. Between canvas levels",
+    "title": "Pasting outside text while inside an inner canvas lands there",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "test error: Error: page.waitForTimeout: Target page, context or browser has been closed",
+    "shot": "E5.jpg"
+  },
+  {
+    "id": "F1",
+    "group": "F. Note insides <-> canvas",
+    "title": "Copy a block in a note, paste onto empty canvas",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "F1.jpg"
+  },
+  {
+    "id": "F2",
+    "group": "F. Note insides <-> canvas",
+    "title": "Copy a card, paste it inside another note",
+    "expected": "missing",
+    "outcome": "missing",
+    "detail": "copying a card puts nothing on the clipboard, so there is nothing to paste into a note",
+    "shot": "F2.jpg"
+  },
+  {
+    "id": "F3",
+    "group": "F. Note insides <-> canvas",
+    "title": "Copy/paste inside the fullscreen view of a note",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "test error: Error: locator.click: Element is outside of the viewport",
+    "shot": "F3.jpg"
+  },
+  {
+    "id": "F4",
+    "group": "F. Note insides <-> canvas",
+    "title": "Copy/paste in the side-panel view",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "test error: Error: locator.click: Element is outside of the viewport",
+    "shot": "F4.jpg"
+  },
+  {
+    "id": "G1",
+    "group": "G. With other programs",
+    "title": "Paste a web page section with headings and bullets",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "structure preserved — heading2, bullet, bullet, text, text",
+    "shot": "G1.jpg"
+  },
+  {
+    "id": "G2",
+    "group": "G. With other programs",
+    "title": "Paste a screenshot into a note",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "the screenshot became an image block",
+    "shot": "G2.jpg"
+  },
+  {
+    "id": "G3",
+    "group": "G. With other programs",
+    "title": "Paste a screenshot onto the canvas",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "an image card was created — 23 -> 24",
+    "shot": "G3.jpg"
+  },
+  {
+    "id": "G4",
+    "group": "G. With other programs",
+    "title": "Copy from the app into a plain text editor",
+    "expected": "broken",
+    "outcome": "broken",
+    "detail": "no response within 70s",
+    "shot": "G4.jpg"
+  },
+  {
+    "id": "G5",
+    "group": "G. With other programs",
+    "title": "Paste a plain URL into a note",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "the URL did not arrive at all",
+    "shot": "G5.jpg"
+  },
+  {
+    "id": "G6",
+    "group": "G. With other programs",
+    "title": "Paste Markdown from outside",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "converted to real blocks: bullet, numbered, quote, text, link, image",
+    "shot": "G6.jpg"
+  },
+  {
+    "id": "H1",
+    "group": "H. Drag and drop",
+    "title": "Drag a block out of a note onto empty canvas",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "no card was created (stayed at 26)",
+    "shot": "H1.jpg"
+  },
+  {
+    "id": "H2",
+    "group": "H. Drag and drop",
+    "title": "Drag a block from note A into note B",
+    "expected": "works",
+    "outcome": "works",
+    "detail": "the block moved across — target went from 2 to 3 blocks",
+    "shot": "H2.jpg"
+  },
+  {
+    "id": "H3",
+    "group": "H. Drag and drop",
+    "title": "Drag an image block between notes",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "test error: TimeoutError: locator.click: Timeout 8000ms exceeded.",
+    "shot": "H3.jpg"
+  },
+  {
+    "id": "H4",
+    "group": "H. Drag and drop",
+    "title": "Drag a card into another card to nest it",
+    "expected": "works",
+    "outcome": "broken",
+    "detail": "the card did not nest (top level stayed at 26)",
+    "shot": "H4.jpg"
+  }
+]

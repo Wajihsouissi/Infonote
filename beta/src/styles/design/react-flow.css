@@ -21,70 +21,6 @@
   --xy-handle-background-color: var(--handle-bg);
   --xy-edge-label-background-color: var(--bg-raised);
   --xy-edge-label-color: var(--text-main);
-
-  /* MiniMap — same bridge. React Flow resolves these into a CSS `fill`
-     property (not an SVG attribute), so tokens work and the minimap tracks
-     the live palette in both themes with no literals to keep in sync. */
-  --xy-minimap-node-background-color: var(--accent);
-  --xy-minimap-node-stroke-width: 0;
-  --xy-minimap-mask-background-color: color-mix(in srgb, var(--bg-inset) 70%, transparent);
-}
-
-.react-flow__minimap {
-  background: var(--bg-raised) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: var(--r-md) !important;
-}
-
-/* React Flow Controls & MiniMap */
-.react-flow__controls {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-raised) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: var(--radius-lg) !important;
-  padding: var(--radius-xs) !important;
-  box-shadow: none !important;
-  gap: var(--radius-xs) !important;
-  margin: 15px !important;
-}
-
-.react-flow__controls-button {
-  background: var(--bg-card) !important;
-  border: none !important;
-  border-radius: var(--radius-md) !important;
-  width: 34px !important;
-  height: 34px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-main) !important;
-  transition: all var(--transition-fast) !important;
-  margin: 0 !important;
-}
-
-.react-flow__controls-button:hover {
-  background: var(--bg-raised) !important;
-  transform: scale(1.05);
-}
-
-.react-flow__controls-button svg {
-  fill: currentColor !important;
-  width: 16px !important;
-  height: 16px !important;
-}
-
-.react-flow__minimap {
-  border-radius: var(--radius-lg) !important;
-  border: 1px solid var(--line) !important;
-  background: var(--bg-raised) !important;
-  margin: 15px 64px 15px 15px !important;
-  box-shadow: none !important;
-}
-
-/* Hide React Flow Attribution Badge */
-.react-flow__attribution {
-  display: none !important;
 }
 
 /* Global override for dragging nodes (CanvasBoard) */
@@ -113,6 +49,9 @@
 
 /* The wrapper is what actually moves, so the layer belongs here. */
 .react-flow__node.dragging {
+  /* The React Flow wrapper is the sibling stacking context. Raising only the
+     block inside it still lets a selected or hovered destination cover it. */
+  z-index: 10000 !important;
   will-change: transform;
 }
 
@@ -148,13 +87,6 @@
    !important; the dragged node keeps its own higher layer. */
 .react-flow__node:hover:not(.dragging):not(.chnk-it-drag-source) {
   z-index: 20 !important;
-}
-
-/* The node being dragged is hidden (a small drag chip follows the cursor instead). */
-.react-flow__node.chnk-it-drag-source {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
 /* Highlight Flash Animation for Outline/TOC Navigation */
@@ -205,8 +137,10 @@
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: 3000 !important;
-  top: 8px !important;
-  right: 8px !important;
+  /* Centred on the corner, outside the header: inset by 8px it sat on top of
+     the card's header actions (Add cover), stealing their clicks. */
+  top: calc(var(--handle-size) / -2) !important;
+  right: calc(var(--handle-size) / -2) !important;
   left: auto !important;
   bottom: auto !important;
   transform: none !important;

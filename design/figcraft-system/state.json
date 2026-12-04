@@ -1,0 +1,7841 @@
+{
+  "runId": "chnk-beta-figcraft-2026-10-17",
+  "scope": "Current beta application, excluding marketing website",
+  "pages": {
+    "Foundations": 2,
+    "Icons": 264,
+    "Controls": 519,
+    "Navigation & overlays": 1151,
+    "Canvas & notes": 1474,
+    "Editor blocks": 1770,
+    "AI & media": 2125,
+    "Pickers & feature panels": 2407,
+    "Media & account": 3142,
+    "Composition examples": 3528,
+    "Start here & checklist": 3755
+  },
+  "variables": {
+    "font-sans": "VariableID:1",
+    "font-serif": "VariableID:2",
+    "font-mono": "VariableID:3",
+    "radius-xs": "VariableID:4",
+    "radius-sm": "VariableID:6",
+    "radius-md": "VariableID:8",
+    "radius-lg": "VariableID:10",
+    "radius-xl": "VariableID:12",
+    "radius-pill": "VariableID:14",
+    "r-xs": "VariableID:16",
+    "r-control": "VariableID:17",
+    "r-md": "VariableID:19",
+    "r-surface": "VariableID:20",
+    "r-lg": "VariableID:22",
+    "r-panel": "VariableID:24",
+    "corner-smooth": "VariableID:26",
+    "transition-fast": "VariableID:27",
+    "transition-smooth": "VariableID:28",
+    "ease-rise": "VariableID:29",
+    "media-plate": "VariableID:30",
+    "action": "VariableID:32",
+    "highlight": "VariableID:34",
+    "bg-inset": "VariableID:36",
+    "bg-base": "VariableID:39",
+    "bg-rail": "VariableID:42",
+    "bg-card": "VariableID:45",
+    "bg-raised": "VariableID:47",
+    "bg-workspace": "VariableID:49",
+    "bg-frame": "VariableID:51",
+    "bg-node": "VariableID:53",
+    "bg-node-well": "VariableID:55",
+    "node-tint-l": "VariableID:57",
+    "node-tint-c": "VariableID:60",
+    "node-well-tint-l": "VariableID:63",
+    "node-well-tint-c": "VariableID:66",
+    "line": "VariableID:69",
+    "line-strong": "VariableID:72",
+    "line-heavy": "VariableID:75",
+    "hover-wash": "VariableID:78",
+    "inset-wash": "VariableID:81",
+    "active-wash": "VariableID:84",
+    "dot": "VariableID:87",
+    "text-main": "VariableID:89",
+    "text-soft": "VariableID:91",
+    "text-faint": "VariableID:94",
+    "accent": "VariableID:97",
+    "accent-hover": "VariableID:98",
+    "accent-ink": "VariableID:99",
+    "accent-deep": "VariableID:100",
+    "accent-dim": "VariableID:101",
+    "accent-wash": "VariableID:103",
+    "on-accent": "VariableID:105",
+    "on-accent-rgb": "VariableID:106",
+    "accent-rgb": "VariableID:107",
+    "secondary": "VariableID:108",
+    "secondary-ink": "VariableID:109",
+    "secondary-dim": "VariableID:110",
+    "secondary-rgb": "VariableID:112",
+    "ok": "VariableID:113",
+    "warn": "VariableID:116",
+    "danger": "VariableID:119",
+    "ok-rgb": "VariableID:122",
+    "warn-rgb": "VariableID:123",
+    "danger-rgb": "VariableID:124",
+    "t-charcoal": "VariableID:125",
+    "t-pink": "VariableID:127",
+    "t-yellow": "VariableID:128",
+    "t-purple": "VariableID:130",
+    "t-green": "VariableID:132",
+    "t-red": "VariableID:133",
+    "a-rose": "VariableID:134",
+    "a-amber": "VariableID:137",
+    "a-citrine": "VariableID:140",
+    "a-olive": "VariableID:143",
+    "a-jade": "VariableID:146",
+    "a-teal": "VariableID:149",
+    "a-azure": "VariableID:152",
+    "a-indigo": "VariableID:155",
+    "a-violet": "VariableID:158",
+    "a-magenta": "VariableID:161",
+    "file-pdf": "VariableID:164",
+    "file-doc": "VariableID:166",
+    "file-sheet": "VariableID:169",
+    "file-slides": "VariableID:171",
+    "file-image": "VariableID:174",
+    "file-video": "VariableID:177",
+    "file-audio": "VariableID:179",
+    "file-code": "VariableID:182",
+    "file-text": "VariableID:185",
+    "file-archive": "VariableID:188",
+    "elev-1": "VariableID:191",
+    "elev-2": "VariableID:192",
+    "elev-3": "VariableID:193",
+    "shadow-lg": "VariableID:194",
+    "scrim": "VariableID:195",
+    "shadow-sm": "VariableID:198",
+    "focus-ring": "VariableID:199",
+    "color-bg-base": "VariableID:200",
+    "color-bg-surface": "VariableID:201",
+    "color-bg-card": "VariableID:202",
+    "color-primary": "VariableID:203",
+    "color-primary-glow": "VariableID:204",
+    "color-secondary": "VariableID:205",
+    "color-highlight": "VariableID:206",
+    "color-text-main": "VariableID:207",
+    "color-text-muted": "VariableID:208",
+    "color-border": "VariableID:209",
+    "border": "VariableID:210",
+    "border-hover": "VariableID:211",
+    "surface-elevated": "VariableID:212",
+    "glass-bg": "VariableID:213",
+    "glass-bg-hover": "VariableID:214",
+    "glass-border": "VariableID:217",
+    "glass-shadow": "VariableID:218",
+    "backdrop-blur": "VariableID:219",
+    "handle-glass-bg": "VariableID:220",
+    "handle-glass-border": "VariableID:222",
+    "handle-glass-shadow": "VariableID:225",
+    "ui-hover": "VariableID:226",
+    "ui-active": "VariableID:227",
+    "ui-border-low": "VariableID:228",
+    "modal-bg": "VariableID:231",
+    "note-bg": "VariableID:232",
+    "xy-background-color-default": "VariableID:233",
+    "rf-controls-bg": "VariableID:234",
+    "rf-controls-border": "VariableID:235",
+    "rf-controls-text": "VariableID:236",
+    "rf-controls-hover-bg": "VariableID:237",
+    "canvas-bg": "VariableID:238",
+    "canvas-dot": "VariableID:239",
+    "shell-bg": "VariableID:240",
+    "shell-inset": "VariableID:241",
+    "shell-radius": "VariableID:242",
+    "topbar-h": "VariableID:244",
+    "topbar-pad-x": "VariableID:246",
+    "topbar-gap": "VariableID:248",
+    "panel-bg": "VariableID:249",
+    "panel-body-bg": "VariableID:250",
+    "panel-radius": "VariableID:251",
+    "panel-inset": "VariableID:252",
+    "node-bg": "VariableID:253",
+    "node-well-bg": "VariableID:254",
+    "node-radius": "VariableID:255",
+    "node-pad": "VariableID:256",
+    "node-spine-w": "VariableID:257",
+    "node-ring": "VariableID:259",
+    "node-ring-hover": "VariableID:260",
+    "node-ring-selected": "VariableID:261",
+    "node-ring-drag": "VariableID:262",
+    "node-shadow-rest": "VariableID:263",
+    "node-shadow-hover": "VariableID:264",
+    "node-shadow-drag": "VariableID:265",
+    "node-title": "VariableID:266",
+    "node-subtle": "VariableID:267",
+    "node-meta": "VariableID:268",
+    "node-field-hover": "VariableID:269",
+    "node-field-active": "VariableID:270",
+    "handle-size": "VariableID:271",
+    "handle-bg": "VariableID:272",
+    "handle-ring": "VariableID:273",
+    "handle-bg-active": "VariableID:274",
+    "handle-halo": "VariableID:275",
+    "edge": "VariableID:276",
+    "edge-selected": "VariableID:277",
+    "edge-w": "VariableID:278",
+    "edge-w-selected": "VariableID:280",
+    "menu-bg": "VariableID:282",
+    "menu-border": "VariableID:283",
+    "menu-radius": "VariableID:284",
+    "menu-shadow": "VariableID:285",
+    "menu-pad": "VariableID:286",
+    "menu-item-radius": "VariableID:288",
+    "menu-item-hover": "VariableID:289",
+    "menu-item-active": "VariableID:290",
+    "menu-divider": "VariableID:291",
+    "menu-chevron": "VariableID:292",
+    "toolbar-bg": "VariableID:293",
+    "toolbar-border": "VariableID:294",
+    "toolbar-radius": "VariableID:295",
+    "toolbar-shadow": "VariableID:296",
+    "toolbar-btn-hover": "VariableID:297",
+    "toolbar-btn-active": "VariableID:298",
+    "btn-radius": "VariableID:299",
+    "btn-pad": "VariableID:300",
+    "btn-height-sm": "VariableID:301",
+    "btn-height-md": "VariableID:302",
+    "btn-height-lg": "VariableID:303",
+    "btn-icon-sm": "VariableID:305",
+    "btn-icon-md": "VariableID:306",
+    "btn-icon-lg": "VariableID:307",
+    "bottom-menu-icon-radius": "VariableID:308",
+    "btn-primary-bg": "VariableID:309",
+    "btn-primary-bg-hover": "VariableID:310",
+    "btn-primary-fg": "VariableID:311",
+    "btn-secondary-bg": "VariableID:312",
+    "btn-secondary-border": "VariableID:313",
+    "btn-secondary-fg": "VariableID:314",
+    "btn-secondary-hover": "VariableID:315",
+    "btn-ghost-fg": "VariableID:316",
+    "btn-ghost-hover": "VariableID:317",
+    "btn-danger-bg": "VariableID:318",
+    "btn-danger-fg": "VariableID:319",
+    "input-bg": "VariableID:320",
+    "input-border": "VariableID:321",
+    "input-border-focus": "VariableID:322",
+    "input-radius": "VariableID:323",
+    "input-pad": "VariableID:324",
+    "chip-radius": "VariableID:325",
+    "chip-bg": "VariableID:326",
+    "chip-fg": "VariableID:327",
+    "block-node-w": "VariableID:328",
+    "block-node-h": "VariableID:330",
+    "block-node-gutter-x": "VariableID:331",
+    "block-node-gutter-y": "VariableID:332",
+    "block-node-inner-h": "VariableID:333",
+    "block-node-max": "VariableID:334",
+    "block-node-max-user": "VariableID:336",
+    "block-gap": "VariableID:338",
+    "block-pad-x": "VariableID:339",
+    "block-pad-y": "VariableID:340",
+    "block-min-h": "VariableID:341",
+    "block-font": "VariableID:342",
+    "block-h3": "VariableID:344",
+    "block-h2": "VariableID:346",
+    "block-h1": "VariableID:347",
+    "block-leading": "VariableID:349",
+    "block-leading-heading": "VariableID:351",
+    "block-inset": "VariableID:353",
+    "block-marker-gap": "VariableID:354",
+    "block-marker-col": "VariableID:355",
+    "block-radius": "VariableID:356",
+    "block-radius-lg": "VariableID:357",
+    "media-radius": "VariableID:358",
+    "block-rail-w": "VariableID:359",
+    "block-rail": "VariableID:360",
+    "block-marker": "VariableID:361",
+    "block-handle": "VariableID:362",
+    "block-handle-hover": "VariableID:363",
+    "block-well": "VariableID:364",
+    "block-well-line": "VariableID:365",
+    "block-hover": "VariableID:366",
+    "block-selected": "VariableID:367",
+    "block-drop-line": "VariableID:369",
+    "block-media-ring": "VariableID:370",
+    "table-bg": "VariableID:371",
+    "table-header-bg": "VariableID:372",
+    "table-border": "VariableID:373",
+    "table-border-strong": "VariableID:374",
+    "table-row-hover": "VariableID:375",
+    "table-selected": "VariableID:376",
+    "table-cell-focus": "VariableID:377",
+    "table-cell-min-h": "VariableID:378",
+    "link-bg": "VariableID:380",
+    "link-border": "VariableID:381",
+    "link-bg-hover": "VariableID:382",
+    "link-border-hover": "VariableID:383",
+    "a-wash-mix": "VariableID:384",
+    "a-edge-mix": "VariableID:385",
+    "a-rose-wash": "VariableID:386",
+    "a-amber-wash": "VariableID:389",
+    "a-citrine-wash": "VariableID:392",
+    "a-olive-wash": "VariableID:395",
+    "a-jade-wash": "VariableID:398",
+    "a-teal-wash": "VariableID:401",
+    "a-azure-wash": "VariableID:404",
+    "a-indigo-wash": "VariableID:407",
+    "a-violet-wash": "VariableID:410",
+    "a-magenta-wash": "VariableID:413",
+    "a-rose-edge": "VariableID:416",
+    "a-amber-edge": "VariableID:419",
+    "a-citrine-edge": "VariableID:422",
+    "a-olive-edge": "VariableID:425",
+    "a-jade-edge": "VariableID:428",
+    "a-teal-edge": "VariableID:431",
+    "a-azure-edge": "VariableID:434",
+    "a-indigo-edge": "VariableID:437",
+    "a-violet-edge": "VariableID:440",
+    "a-magenta-edge": "VariableID:443",
+    "space-4": "VariableID:446",
+    "space-6": "VariableID:447",
+    "space-8": "VariableID:448",
+    "space-12": "VariableID:449",
+    "space-16": "VariableID:450",
+    "space-24": "VariableID:451",
+    "space-32": "VariableID:452",
+    "space-48": "VariableID:453",
+    "type-11": "VariableID:454",
+    "type-12": "VariableID:456",
+    "type-13": "VariableID:457",
+    "type-14": "VariableID:459",
+    "type-15": "VariableID:460",
+    "type-19": "VariableID:461",
+    "type-24": "VariableID:462",
+    "type-30": "VariableID:463",
+    "type-40": "VariableID:464",
+    "type-64": "VariableID:465",
+    "elevation-1-color-0": "VariableID:467",
+    "elevation-1-color-1": "VariableID:470",
+    "elevation-2-color-0": "VariableID:473",
+    "elevation-2-color-1": "VariableID:476",
+    "elevation-3-color-0": "VariableID:478",
+    "elevation-3-color-1": "VariableID:481"
+  },
+  "collections": {
+    "Primitives": "VariableCollectionId:1",
+    "Theme": "VariableCollectionId:2",
+    "Source expressions": "VariableCollectionId:3"
+  },
+  "styles": {
+    "Type/64": "S:1",
+    "Type/40": "S:2",
+    "Type/30": "S:3",
+    "Type/24": "S:4",
+    "Type/19": "S:5",
+    "Type/15": "S:6",
+    "Type/14": "S:7",
+    "Type/13": "S:8",
+    "Type/12": "S:9",
+    "Type/11": "S:10",
+    "Elevation/1": "S:11",
+    "Elevation/2": "S:12",
+    "Elevation/3": "S:13",
+    "Type/Code 14": "S:14"
+  },
+  "icons": {
+    "Plus": 269,
+    "Search": 274,
+    "X": 279,
+    "FileText": 284,
+    "Folder": 292,
+    "Square": 296,
+    "RectangleHorizontal": 300,
+    "AppWindow": 304,
+    "LayoutGrid": 311,
+    "Sparkles": 318,
+    "ChevronDown": 325,
+    "ChevronRight": 329,
+    "Check": 333,
+    "Circle": 337,
+    "CheckSquare": 341,
+    "MoreHorizontal": 346,
+    "ArrowUp": 352,
+    "Send": 357,
+    "Paperclip": 362,
+    "Undo2": 366,
+    "Redo2": 371,
+    "ZoomIn": 376,
+    "ZoomOut": 383,
+    "Maximize": 389,
+    "Settings": 396,
+    "Moon": 401,
+    "Sun": 405,
+    "AlertCircle": 417,
+    "LoaderCircle": 423,
+    "Trash2": 427,
+    "Link": 435,
+    "Code": 440,
+    "Image": 445,
+    "Play": 451,
+    "Table": 455,
+    "GripVertical": 462,
+    "Quote": 471,
+    "Heading1": 476,
+    "List": 483,
+    "MapPin": 492,
+    "Download": 497,
+    "Globe": 503,
+    "MessageSquare": 509,
+    "Layers": 513
+  },
+  "families": {
+    "Button/Primary": {
+      "id": 613,
+      "variants": [
+        526,
+        531,
+        536,
+        541,
+        546,
+        551,
+        555,
+        560,
+        565,
+        570,
+        575,
+        580,
+        584,
+        589,
+        594,
+        599,
+        604,
+        609
+      ],
+      "source": "beta/src/components/ui/Button.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Button/Secondary": {
+      "id": 704,
+      "variants": [
+        617,
+        622,
+        627,
+        632,
+        637,
+        642,
+        646,
+        651,
+        656,
+        661,
+        666,
+        671,
+        675,
+        680,
+        685,
+        690,
+        695,
+        700
+      ],
+      "source": "beta/src/components/ui/Button.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Button/Ghost": {
+      "id": 795,
+      "variants": [
+        708,
+        713,
+        718,
+        723,
+        728,
+        733,
+        737,
+        742,
+        747,
+        752,
+        757,
+        762,
+        766,
+        771,
+        776,
+        781,
+        786,
+        791
+      ],
+      "source": "beta/src/components/ui/Button.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Button/Danger": {
+      "id": 886,
+      "variants": [
+        799,
+        804,
+        809,
+        814,
+        819,
+        824,
+        828,
+        833,
+        838,
+        843,
+        848,
+        853,
+        857,
+        862,
+        867,
+        872,
+        877,
+        882
+      ],
+      "source": "beta/src/components/ui/Button.tsx",
+      "status": "Source-derived design representation"
+    },
+    "IconButton": {
+      "id": 950,
+      "variants": [
+        890,
+        894,
+        898,
+        902,
+        906,
+        910,
+        914,
+        918,
+        922,
+        926,
+        930,
+        934,
+        938,
+        942,
+        946
+      ],
+      "source": null,
+      "status": "Proposed shared component; source .icon-hover exists"
+    },
+    "FloatingActionButton": {
+      "id": 970,
+      "variants": [
+        954,
+        958,
+        962,
+        966
+      ],
+      "source": "beta/src/components/ui/Button.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Input": {
+      "id": 1064,
+      "variants": [
+        974,
+        979,
+        984,
+        989,
+        994,
+        999,
+        1004,
+        1009,
+        1014,
+        1019,
+        1024,
+        1032,
+        1040,
+        1048,
+        1056
+      ],
+      "source": null,
+      "status": "Proposed shared primitive; existing token contract"
+    },
+    "SelectionControl": {
+      "id": 1101,
+      "variants": [
+        1068,
+        1071,
+        1076,
+        1079,
+        1082,
+        1086,
+        1089,
+        1093,
+        1097
+      ],
+      "source": null,
+      "status": "Proposed consolidation"
+    },
+    "Chip": {
+      "id": 1150,
+      "variants": [
+        1105,
+        1107,
+        1109,
+        1114,
+        1116,
+        1118,
+        1123,
+        1125,
+        1127,
+        1132,
+        1134,
+        1136,
+        1141,
+        1143,
+        1145
+      ],
+      "source": null,
+      "status": "Proposed shared Chip; source tokens exist"
+    },
+    "Tabs": {
+      "id": 1245,
+      "variants": [
+        1158,
+        1165,
+        1172,
+        1179,
+        1186,
+        1193,
+        1200,
+        1208,
+        1216,
+        1224,
+        1231,
+        1238
+      ],
+      "source": "beta/src/components/ui/Tabs.tsx",
+      "status": "Source-derived design representation"
+    },
+    "MenuItem": {
+      "id": 1294,
+      "variants": [
+        1249,
+        1258,
+        1267,
+        1276,
+        1285
+      ],
+      "source": null,
+      "status": "Proposed shared menu primitive"
+    },
+    "Breadcrumbs": {
+      "id": 1322,
+      "variants": [
+        1298,
+        1305,
+        1315
+      ],
+      "source": "beta/src/features/navigation/Breadcrumbs.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Toolbar": {
+      "id": 1388,
+      "variants": [
+        1326,
+        1347,
+        1368
+      ],
+      "source": "beta/src/features/ui/BottomMenu.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Dialog": {
+      "id": 1434,
+      "variants": [
+        1392,
+        1406,
+        1420
+      ],
+      "source": null,
+      "status": "Reusable design contract; modal implementations remain feature-specific"
+    },
+    "Feedback": {
+      "id": 1473,
+      "variants": [
+        1438,
+        1447,
+        1452,
+        1459,
+        1466
+      ],
+      "source": null,
+      "status": "Proposed consolidated feedback; runtime messages must be wired"
+    },
+    "NoteCard": {
+      "id": 1616,
+      "variants": [
+        1481,
+        1488,
+        1495,
+        1502,
+        1514,
+        1526,
+        1538,
+        1552,
+        1566,
+        1580,
+        1583,
+        1586,
+        1589,
+        1598,
+        1607
+      ],
+      "source": "beta/src/features/card/NoteCard.tsx",
+      "status": "Source-derived design representation"
+    },
+    "ConnectionHandle": {
+      "id": 1626,
+      "variants": [
+        1620,
+        1622,
+        1624
+      ],
+      "source": null,
+      "status": "Source token representation"
+    },
+    "CanvasEdge": {
+      "id": 1639,
+      "variants": [
+        1630,
+        1633,
+        1636
+      ],
+      "source": null,
+      "status": "Representative edge; native graph routing is a runtime concern"
+    },
+    "CanvasControl": {
+      "id": 1672,
+      "variants": [
+        1643,
+        1654,
+        1661
+      ],
+      "source": null,
+      "status": "Source-derived control cluster"
+    },
+    "WorkspaceItem": {
+      "id": 1769,
+      "variants": [
+        1676,
+        1687,
+        1698,
+        1709,
+        1717,
+        1725,
+        1733,
+        1745,
+        1757
+      ],
+      "source": null,
+      "status": "Consolidation candidate from HomePage and FullscreenNoteList"
+    },
+    "EditorBlock": {
+      "id": 2103,
+      "variants": [
+        1777,
+        1780,
+        1783,
+        1786,
+        1789,
+        1792,
+        1795,
+        1798,
+        1801,
+        1806,
+        1811,
+        1815,
+        1819,
+        1825,
+        1831,
+        1836,
+        1841,
+        1848,
+        1855,
+        1861,
+        1867,
+        1889,
+        1911,
+        1913,
+        1915,
+        1922,
+        1929,
+        1936,
+        1943,
+        1948,
+        1953,
+        1962,
+        1971,
+        1984,
+        1997,
+        2006,
+        2015,
+        2020,
+        2025,
+        2033,
+        2041,
+        2044,
+        2047,
+        2050,
+        2053,
+        2059,
+        2065,
+        2073,
+        2081,
+        2092
+      ],
+      "source": "beta/src/features/editor/BlockItem.tsx",
+      "status": "Source-derived design representation"
+    },
+    "TodoState": {
+      "id": 2124,
+      "variants": [
+        2107,
+        2111,
+        2116,
+        2120
+      ],
+      "source": null,
+      "status": "Source-derived todo states"
+    },
+    "AIComposer": {
+      "id": 2233,
+      "variants": [
+        2132,
+        2152,
+        2172,
+        2193,
+        2212
+      ],
+      "source": "beta/src/features/ai/AIComposer.tsx",
+      "status": "Source-derived design representation"
+    },
+    "AIMessage": {
+      "id": 2271,
+      "variants": [
+        2237,
+        2243,
+        2252,
+        2262
+      ],
+      "source": "beta/src/features/ai/AITranscript.tsx",
+      "status": "Source-derived design representation"
+    },
+    "Citation": {
+      "id": 2285,
+      "variants": [
+        2275,
+        2280,
+        2282
+      ],
+      "source": null,
+      "status": "Source editor-cite-chip / AICitationPreview pattern"
+    },
+    "AIRunStatus": {
+      "id": 2311,
+      "variants": [
+        2289,
+        2293,
+        2297,
+        2301,
+        2305
+      ],
+      "source": "beta/src/features/ai/AIRunTrace.tsx",
+      "status": "Source-derived design representation"
+    },
+    "MediaTile": {
+      "id": 2406,
+      "variants": [
+        2315,
+        2325,
+        2335,
+        2345,
+        2355,
+        2363,
+        2369,
+        2379,
+        2386,
+        2396
+      ],
+      "source": null,
+      "status": "Source file palettes; proposed reusable metadata tile"
+    },
+    "CoverPicker": {
+      "id": 2497,
+      "variants": [
+        2414,
+        2431,
+        2448,
+        2463,
+        2480
+      ],
+      "source": "beta/src/features/card/CoverPicker.tsx",
+      "status": "Source-derived design representation"
+    },
+    "IconPicker": {
+      "id": 2580,
+      "variants": [
+        2501,
+        2556,
+        2568
+      ],
+      "source": "beta/src/features/card/IconPicker.tsx",
+      "status": "Source-derived design representation"
+    },
+    "ColorPicker": {
+      "id": 2650,
+      "variants": [
+        2584,
+        2606,
+        2628
+      ],
+      "source": "beta/src/features/editor/ColorBlockModal.tsx",
+      "status": "Source-derived design representation"
+    },
+    "DateTimePicker": {
+      "id": 2900,
+      "variants": [
+        2654,
+        2736,
+        2818
+      ],
+      "source": "beta/src/features/editor/CustomDateTimePicker.tsx",
+      "status": "Source-derived design representation"
+    },
+    "SearchResults": {
+      "id": 2963,
+      "variants": [
+        2904,
+        2915,
+        2926,
+        2952
+      ],
+      "source": "beta/src/features/ui/SearchResults.tsx",
+      "status": "Source-derived design representation"
+    },
+    "SidePanel": {
+      "id": 2994,
+      "variants": [
+        2967,
+        2976,
+        2985
+      ],
+      "source": "beta/src/features/ui/SidePanel.tsx",
+      "status": "Source-derived design representation"
+    },
+    "OutlinePanel": {
+      "id": 3019,
+      "variants": [
+        2998,
+        3012
+      ],
+      "source": "beta/src/features/ui/TableOfContentsPanel.tsx",
+      "status": "Source-derived design representation"
+    },
+    "ShortcutPanel": {
+      "id": 3059,
+      "variants": [
+        3023,
+        3041
+      ],
+      "source": "beta/src/features/ui/KeyboardShortcutsPanel.tsx",
+      "status": "Source-derived design representation"
+    },
+    "ChunkItPanel": {
+      "id": 3141,
+      "variants": [
+        3063,
+        3089,
+        3115
+      ],
+      "source": "beta/src/features/card/ChunkItPanel.tsx",
+      "status": "Source-derived design representation"
+    },
+    "MediaLightbox": {
+      "id": 3253,
+      "variants": [
+        3149,
+        3179,
+        3203,
+        3233,
+        3242
+      ],
+      "source": "beta/src/features/ui/MediaLightbox.tsx",
+      "status": "Source-derived design representation"
+    },
+    "GalleryLayout": {
+      "id": 3329,
+      "variants": [
+        3257,
+        3275,
+        3293,
+        3311
+      ],
+      "source": "beta/src/features/editor/gallery/BoardPanel.tsx",
+      "status": "Source-derived design representation"
+    },
+    "AuthForm": {
+      "id": 3390,
+      "variants": [
+        3333,
+        3346,
+        3363,
+        3376
+      ],
+      "source": "beta/src/features/auth/AuthPage.tsx",
+      "status": "Source-derived design representation"
+    },
+    "ProfileSection": {
+      "id": 3422,
+      "variants": [
+        3394,
+        3402,
+        3409,
+        3417
+      ],
+      "source": "beta/src/features/auth/ProfilePage.tsx",
+      "status": "Source-derived design representation"
+    },
+    "HomeRecentItem": {
+      "id": 3459,
+      "variants": [
+        3426,
+        3437,
+        3448
+      ],
+      "source": "beta/src/features/landing/HomePage.tsx",
+      "status": "Source-derived design representation"
+    },
+    "AISelectionPicker": {
+      "id": 3527,
+      "variants": [
+        3463,
+        3490,
+        3520
+      ],
+      "source": null,
+      "status": "Source-backed command / mention selector shells"
+    }
+  },
+  "boards": {
+    "Foundations · Charcoal & Signal": 3,
+    "Lucide · Native vector masters": 265,
+    "Controls · Actions & form primitives": 520,
+    "Navigation · Menus · Feedback": 1152,
+    "Canvas · Cards & nested spaces": 1475,
+    "Editor · Every beta block type": 1771,
+    "AI · Composition, provenance & media": 2126,
+    "Feature detail · Pickers & panels": 2408,
+    "Media · Account · Home": 3143,
+    "Composition · Instances in context": 3529,
+    "Chnk it · Design system guide": 3756
+  },
+  "done": [
+    "foundations",
+    "icons",
+    "controls",
+    "navigation",
+    "canvas",
+    "blocks",
+    "ai",
+    "feature-details",
+    "patterns",
+    "documentation",
+    "integration",
+    "final-review-fixes"
+  ],
+  "bindings": {
+    "3": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "4": {
+      "fill": "text-main"
+    },
+    "5": {
+      "fill": "text-faint"
+    },
+    "6": {
+      "gap": "space-16"
+    },
+    "7": {
+      "fill": "text-main"
+    },
+    "8": {
+      "fill": "text-faint"
+    },
+    "9": {
+      "fill": "text-main"
+    },
+    "10": {
+      "fill": "text-main"
+    },
+    "11": {
+      "fill": "text-main"
+    },
+    "12": {
+      "fill": "text-main"
+    },
+    "13": {
+      "fill": "text-main"
+    },
+    "14": {
+      "fill": "text-main"
+    },
+    "15": {
+      "fill": "text-main"
+    },
+    "16": {
+      "fill": "text-main"
+    },
+    "17": {
+      "fill": "text-main"
+    },
+    "18": {
+      "fill": "text-main"
+    },
+    "19": {
+      "gap": "space-16"
+    },
+    "20": {
+      "fill": "text-main"
+    },
+    "21": {
+      "fill": "text-faint"
+    },
+    "22": {
+      "fill": "bg-workspace",
+      "cornerRadius": "r-surface"
+    },
+    "24": {
+      "fill": "bg-workspace",
+      "cornerRadius": "r-control"
+    },
+    "25": {
+      "fill": "text-main"
+    },
+    "26": {
+      "fill": "text-faint"
+    },
+    "28": {
+      "fill": "bg-frame",
+      "cornerRadius": "r-control"
+    },
+    "29": {
+      "fill": "text-main"
+    },
+    "30": {
+      "fill": "text-faint"
+    },
+    "32": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "33": {
+      "fill": "text-main"
+    },
+    "34": {
+      "fill": "text-faint"
+    },
+    "36": {
+      "fill": "bg-node-well",
+      "cornerRadius": "r-control"
+    },
+    "37": {
+      "fill": "text-main"
+    },
+    "38": {
+      "fill": "text-faint"
+    },
+    "40": {
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "41": {
+      "fill": "text-main"
+    },
+    "42": {
+      "fill": "text-faint"
+    },
+    "44": {
+      "fill": "text-main",
+      "cornerRadius": "r-control"
+    },
+    "45": {
+      "fill": "text-main"
+    },
+    "46": {
+      "fill": "text-faint"
+    },
+    "48": {
+      "fill": "text-soft",
+      "cornerRadius": "r-control"
+    },
+    "49": {
+      "fill": "text-main"
+    },
+    "50": {
+      "fill": "text-faint"
+    },
+    "52": {
+      "fill": "text-faint",
+      "cornerRadius": "r-control"
+    },
+    "53": {
+      "fill": "text-main"
+    },
+    "54": {
+      "fill": "text-faint"
+    },
+    "56": {
+      "fill": "accent",
+      "cornerRadius": "r-control"
+    },
+    "57": {
+      "fill": "text-main"
+    },
+    "58": {
+      "fill": "text-faint"
+    },
+    "60": {
+      "fill": "on-accent",
+      "cornerRadius": "r-control"
+    },
+    "61": {
+      "fill": "text-main"
+    },
+    "62": {
+      "fill": "text-faint"
+    },
+    "64": {
+      "fill": "ok",
+      "cornerRadius": "r-control"
+    },
+    "65": {
+      "fill": "text-main"
+    },
+    "66": {
+      "fill": "text-faint"
+    },
+    "68": {
+      "fill": "warn",
+      "cornerRadius": "r-control"
+    },
+    "69": {
+      "fill": "text-main"
+    },
+    "70": {
+      "fill": "text-faint"
+    },
+    "72": {
+      "fill": "danger",
+      "cornerRadius": "r-control"
+    },
+    "73": {
+      "fill": "text-main"
+    },
+    "74": {
+      "fill": "text-faint"
+    },
+    "76": {
+      "fill": "a-rose",
+      "cornerRadius": "r-control"
+    },
+    "77": {
+      "fill": "text-main"
+    },
+    "78": {
+      "fill": "text-faint"
+    },
+    "80": {
+      "fill": "a-amber",
+      "cornerRadius": "r-control"
+    },
+    "81": {
+      "fill": "text-main"
+    },
+    "82": {
+      "fill": "text-faint"
+    },
+    "84": {
+      "fill": "a-citrine",
+      "cornerRadius": "r-control"
+    },
+    "85": {
+      "fill": "text-main"
+    },
+    "86": {
+      "fill": "text-faint"
+    },
+    "88": {
+      "fill": "a-olive",
+      "cornerRadius": "r-control"
+    },
+    "89": {
+      "fill": "text-main"
+    },
+    "90": {
+      "fill": "text-faint"
+    },
+    "92": {
+      "fill": "a-jade",
+      "cornerRadius": "r-control"
+    },
+    "93": {
+      "fill": "text-main"
+    },
+    "94": {
+      "fill": "text-faint"
+    },
+    "96": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "97": {
+      "fill": "text-main"
+    },
+    "98": {
+      "fill": "text-faint"
+    },
+    "100": {
+      "fill": "a-azure",
+      "cornerRadius": "r-control"
+    },
+    "101": {
+      "fill": "text-main"
+    },
+    "102": {
+      "fill": "text-faint"
+    },
+    "104": {
+      "fill": "a-indigo",
+      "cornerRadius": "r-control"
+    },
+    "105": {
+      "fill": "text-main"
+    },
+    "106": {
+      "fill": "text-faint"
+    },
+    "108": {
+      "fill": "a-violet",
+      "cornerRadius": "r-control"
+    },
+    "109": {
+      "fill": "text-main"
+    },
+    "110": {
+      "fill": "text-faint"
+    },
+    "112": {
+      "fill": "a-magenta",
+      "cornerRadius": "r-control"
+    },
+    "113": {
+      "fill": "text-main"
+    },
+    "114": {
+      "fill": "text-faint"
+    },
+    "115": {
+      "fill": "bg-workspace",
+      "cornerRadius": "r-surface"
+    },
+    "117": {
+      "fill": "bg-workspace",
+      "cornerRadius": "r-control"
+    },
+    "118": {
+      "fill": "text-main"
+    },
+    "119": {
+      "fill": "text-faint"
+    },
+    "121": {
+      "fill": "bg-frame",
+      "cornerRadius": "r-control"
+    },
+    "122": {
+      "fill": "text-main"
+    },
+    "123": {
+      "fill": "text-faint"
+    },
+    "125": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "126": {
+      "fill": "text-main"
+    },
+    "127": {
+      "fill": "text-faint"
+    },
+    "129": {
+      "fill": "bg-node-well",
+      "cornerRadius": "r-control"
+    },
+    "130": {
+      "fill": "text-main"
+    },
+    "131": {
+      "fill": "text-faint"
+    },
+    "133": {
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "134": {
+      "fill": "text-main"
+    },
+    "135": {
+      "fill": "text-faint"
+    },
+    "137": {
+      "fill": "text-main",
+      "cornerRadius": "r-control"
+    },
+    "138": {
+      "fill": "text-main"
+    },
+    "139": {
+      "fill": "text-faint"
+    },
+    "141": {
+      "fill": "text-soft",
+      "cornerRadius": "r-control"
+    },
+    "142": {
+      "fill": "text-main"
+    },
+    "143": {
+      "fill": "text-faint"
+    },
+    "145": {
+      "fill": "text-faint",
+      "cornerRadius": "r-control"
+    },
+    "146": {
+      "fill": "text-main"
+    },
+    "147": {
+      "fill": "text-faint"
+    },
+    "149": {
+      "fill": "accent",
+      "cornerRadius": "r-control"
+    },
+    "150": {
+      "fill": "text-main"
+    },
+    "151": {
+      "fill": "text-faint"
+    },
+    "153": {
+      "fill": "on-accent",
+      "cornerRadius": "r-control"
+    },
+    "154": {
+      "fill": "text-main"
+    },
+    "155": {
+      "fill": "text-faint"
+    },
+    "157": {
+      "fill": "ok",
+      "cornerRadius": "r-control"
+    },
+    "158": {
+      "fill": "text-main"
+    },
+    "159": {
+      "fill": "text-faint"
+    },
+    "161": {
+      "fill": "warn",
+      "cornerRadius": "r-control"
+    },
+    "162": {
+      "fill": "text-main"
+    },
+    "163": {
+      "fill": "text-faint"
+    },
+    "165": {
+      "fill": "danger",
+      "cornerRadius": "r-control"
+    },
+    "166": {
+      "fill": "text-main"
+    },
+    "167": {
+      "fill": "text-faint"
+    },
+    "169": {
+      "fill": "a-rose",
+      "cornerRadius": "r-control"
+    },
+    "170": {
+      "fill": "text-main"
+    },
+    "171": {
+      "fill": "text-faint"
+    },
+    "173": {
+      "fill": "a-amber",
+      "cornerRadius": "r-control"
+    },
+    "174": {
+      "fill": "text-main"
+    },
+    "175": {
+      "fill": "text-faint"
+    },
+    "177": {
+      "fill": "a-citrine",
+      "cornerRadius": "r-control"
+    },
+    "178": {
+      "fill": "text-main"
+    },
+    "179": {
+      "fill": "text-faint"
+    },
+    "181": {
+      "fill": "a-olive",
+      "cornerRadius": "r-control"
+    },
+    "182": {
+      "fill": "text-main"
+    },
+    "183": {
+      "fill": "text-faint"
+    },
+    "185": {
+      "fill": "a-jade",
+      "cornerRadius": "r-control"
+    },
+    "186": {
+      "fill": "text-main"
+    },
+    "187": {
+      "fill": "text-faint"
+    },
+    "189": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "190": {
+      "fill": "text-main"
+    },
+    "191": {
+      "fill": "text-faint"
+    },
+    "193": {
+      "fill": "a-azure",
+      "cornerRadius": "r-control"
+    },
+    "194": {
+      "fill": "text-main"
+    },
+    "195": {
+      "fill": "text-faint"
+    },
+    "197": {
+      "fill": "a-indigo",
+      "cornerRadius": "r-control"
+    },
+    "198": {
+      "fill": "text-main"
+    },
+    "199": {
+      "fill": "text-faint"
+    },
+    "201": {
+      "fill": "a-violet",
+      "cornerRadius": "r-control"
+    },
+    "202": {
+      "fill": "text-main"
+    },
+    "203": {
+      "fill": "text-faint"
+    },
+    "205": {
+      "fill": "a-magenta",
+      "cornerRadius": "r-control"
+    },
+    "206": {
+      "fill": "text-main"
+    },
+    "207": {
+      "fill": "text-faint"
+    },
+    "208": {
+      "gap": "space-16"
+    },
+    "209": {
+      "fill": "text-main"
+    },
+    "210": {
+      "fill": "text-faint"
+    },
+    "212": {
+      "gap": "space-16"
+    },
+    "213": {
+      "fill": "accent"
+    },
+    "214": {
+      "fill": "text-main"
+    },
+    "215": {
+      "gap": "space-16"
+    },
+    "216": {
+      "fill": "accent"
+    },
+    "217": {
+      "fill": "text-main"
+    },
+    "218": {
+      "gap": "space-16"
+    },
+    "219": {
+      "fill": "accent"
+    },
+    "220": {
+      "fill": "text-main"
+    },
+    "221": {
+      "gap": "space-16"
+    },
+    "222": {
+      "fill": "accent"
+    },
+    "223": {
+      "fill": "text-main"
+    },
+    "224": {
+      "gap": "space-16"
+    },
+    "225": {
+      "fill": "accent"
+    },
+    "226": {
+      "fill": "text-main"
+    },
+    "227": {
+      "gap": "space-16"
+    },
+    "228": {
+      "fill": "accent"
+    },
+    "229": {
+      "fill": "text-main"
+    },
+    "230": {
+      "gap": "space-16"
+    },
+    "231": {
+      "fill": "accent"
+    },
+    "232": {
+      "fill": "text-main"
+    },
+    "233": {
+      "gap": "space-16"
+    },
+    "234": {
+      "fill": "accent"
+    },
+    "235": {
+      "fill": "text-main"
+    },
+    "237": {
+      "gap": "space-16"
+    },
+    "238": {
+      "fill": "bg-node",
+      "cornerRadius": "r-xs",
+      "stroke": "line-heavy"
+    },
+    "239": {
+      "fill": "text-soft"
+    },
+    "240": {
+      "gap": "space-16"
+    },
+    "241": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control",
+      "stroke": "line-heavy"
+    },
+    "242": {
+      "fill": "text-soft"
+    },
+    "243": {
+      "gap": "space-16"
+    },
+    "244": {
+      "fill": "bg-node",
+      "cornerRadius": "r-md",
+      "stroke": "line-heavy"
+    },
+    "245": {
+      "fill": "text-soft"
+    },
+    "246": {
+      "gap": "space-16"
+    },
+    "247": {
+      "fill": "bg-node",
+      "cornerRadius": "r-surface",
+      "stroke": "line-heavy"
+    },
+    "248": {
+      "fill": "text-soft"
+    },
+    "249": {
+      "gap": "space-16"
+    },
+    "250": {
+      "fill": "bg-node",
+      "cornerRadius": "r-lg",
+      "stroke": "line-heavy"
+    },
+    "251": {
+      "fill": "text-soft"
+    },
+    "252": {
+      "gap": "space-16"
+    },
+    "253": {
+      "fill": "bg-node",
+      "cornerRadius": "r-panel",
+      "stroke": "line-heavy"
+    },
+    "254": {
+      "fill": "text-soft"
+    },
+    "255": {
+      "gap": "space-16"
+    },
+    "256": {
+      "fill": "text-main"
+    },
+    "257": {
+      "fill": "text-faint"
+    },
+    "258": {
+      "gap": "space-16",
+      "fill": "bg-node"
+    },
+    "259": {
+      "fill": "text-soft"
+    },
+    "260": {
+      "gap": "space-16",
+      "fill": "bg-node"
+    },
+    "261": {
+      "fill": "text-soft"
+    },
+    "262": {
+      "gap": "space-16",
+      "fill": "bg-node"
+    },
+    "263": {
+      "fill": "text-soft"
+    },
+    "265": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "266": {
+      "fill": "text-main"
+    },
+    "267": {
+      "fill": "text-faint"
+    },
+    "273": {
+      "fill": "text-soft"
+    },
+    "278": {
+      "fill": "text-soft"
+    },
+    "283": {
+      "fill": "text-soft"
+    },
+    "291": {
+      "fill": "text-soft"
+    },
+    "295": {
+      "fill": "text-soft"
+    },
+    "299": {
+      "fill": "text-soft"
+    },
+    "303": {
+      "fill": "text-soft"
+    },
+    "310": {
+      "fill": "text-soft"
+    },
+    "317": {
+      "fill": "text-soft"
+    },
+    "324": {
+      "fill": "text-soft"
+    },
+    "328": {
+      "fill": "text-soft"
+    },
+    "332": {
+      "fill": "text-soft"
+    },
+    "336": {
+      "fill": "text-soft"
+    },
+    "340": {
+      "fill": "text-soft"
+    },
+    "345": {
+      "fill": "text-soft"
+    },
+    "351": {
+      "fill": "text-soft"
+    },
+    "356": {
+      "fill": "text-soft"
+    },
+    "361": {
+      "fill": "text-soft"
+    },
+    "365": {
+      "fill": "text-soft"
+    },
+    "370": {
+      "fill": "text-soft"
+    },
+    "375": {
+      "fill": "text-soft"
+    },
+    "382": {
+      "fill": "text-soft"
+    },
+    "388": {
+      "fill": "text-soft"
+    },
+    "395": {
+      "fill": "text-soft"
+    },
+    "400": {
+      "fill": "text-soft"
+    },
+    "404": {
+      "fill": "text-soft"
+    },
+    "416": {
+      "fill": "text-soft"
+    },
+    "422": {
+      "fill": "text-soft"
+    },
+    "426": {
+      "fill": "text-soft"
+    },
+    "434": {
+      "fill": "text-soft"
+    },
+    "439": {
+      "fill": "text-soft"
+    },
+    "444": {
+      "fill": "text-soft"
+    },
+    "450": {
+      "fill": "text-soft"
+    },
+    "454": {
+      "fill": "text-soft"
+    },
+    "461": {
+      "fill": "text-soft"
+    },
+    "470": {
+      "fill": "text-soft"
+    },
+    "475": {
+      "fill": "text-soft"
+    },
+    "482": {
+      "fill": "text-soft"
+    },
+    "491": {
+      "fill": "text-soft"
+    },
+    "496": {
+      "fill": "text-soft"
+    },
+    "502": {
+      "fill": "text-soft"
+    },
+    "508": {
+      "fill": "text-soft"
+    },
+    "512": {
+      "fill": "text-soft"
+    },
+    "518": {
+      "fill": "text-soft"
+    },
+    "520": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "521": {
+      "fill": "text-main"
+    },
+    "522": {
+      "fill": "text-faint"
+    },
+    "523": {
+      "gap": "space-16"
+    },
+    "524": {
+      "fill": "text-main"
+    },
+    "525": {
+      "fill": "text-faint"
+    },
+    "526": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "530": {
+      "fill": "on-accent"
+    },
+    "531": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "535": {
+      "fill": "on-accent"
+    },
+    "536": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "540": {
+      "fill": "on-accent"
+    },
+    "541": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "545": {
+      "fill": "on-accent"
+    },
+    "546": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "550": {
+      "fill": "on-accent"
+    },
+    "551": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "554": {
+      "fill": "on-accent"
+    },
+    "555": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "559": {
+      "fill": "on-accent"
+    },
+    "560": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "564": {
+      "fill": "on-accent"
+    },
+    "565": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "569": {
+      "fill": "on-accent"
+    },
+    "570": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "574": {
+      "fill": "on-accent"
+    },
+    "575": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "579": {
+      "fill": "on-accent"
+    },
+    "580": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "583": {
+      "fill": "on-accent"
+    },
+    "584": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "588": {
+      "fill": "on-accent"
+    },
+    "589": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "593": {
+      "fill": "on-accent"
+    },
+    "594": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "598": {
+      "fill": "on-accent"
+    },
+    "599": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "603": {
+      "fill": "on-accent"
+    },
+    "604": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "608": {
+      "fill": "on-accent"
+    },
+    "609": {
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "612": {
+      "fill": "on-accent"
+    },
+    "614": {
+      "gap": "space-16"
+    },
+    "615": {
+      "fill": "text-main"
+    },
+    "616": {
+      "fill": "text-faint"
+    },
+    "617": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "621": {
+      "fill": "text-main"
+    },
+    "622": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "626": {
+      "fill": "text-main"
+    },
+    "627": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "631": {
+      "fill": "text-main"
+    },
+    "632": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "636": {
+      "fill": "text-main"
+    },
+    "637": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "641": {
+      "fill": "text-main"
+    },
+    "642": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "645": {
+      "fill": "text-main"
+    },
+    "646": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "650": {
+      "fill": "text-main"
+    },
+    "651": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "655": {
+      "fill": "text-main"
+    },
+    "656": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "660": {
+      "fill": "text-main"
+    },
+    "661": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "665": {
+      "fill": "text-main"
+    },
+    "666": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "670": {
+      "fill": "text-main"
+    },
+    "671": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "674": {
+      "fill": "text-main"
+    },
+    "675": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "679": {
+      "fill": "text-main"
+    },
+    "680": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "684": {
+      "fill": "text-main"
+    },
+    "685": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "689": {
+      "fill": "text-main"
+    },
+    "690": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "694": {
+      "fill": "text-main"
+    },
+    "695": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "699": {
+      "fill": "text-main"
+    },
+    "700": {
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius",
+      "stroke": "line-strong"
+    },
+    "703": {
+      "fill": "text-main"
+    },
+    "705": {
+      "gap": "space-16"
+    },
+    "706": {
+      "fill": "text-main"
+    },
+    "707": {
+      "fill": "text-faint"
+    },
+    "708": {
+      "cornerRadius": "btn-radius"
+    },
+    "712": {
+      "fill": "text-soft"
+    },
+    "713": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius"
+    },
+    "717": {
+      "fill": "text-soft"
+    },
+    "718": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius"
+    },
+    "722": {
+      "fill": "text-soft"
+    },
+    "723": {
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "727": {
+      "fill": "text-soft"
+    },
+    "728": {
+      "cornerRadius": "btn-radius"
+    },
+    "732": {
+      "fill": "text-soft"
+    },
+    "733": {
+      "cornerRadius": "btn-radius"
+    },
+    "736": {
+      "fill": "text-soft"
+    },
+    "737": {
+      "cornerRadius": "btn-radius"
+    },
+    "741": {
+      "fill": "text-soft"
+    },
+    "742": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius"
+    },
+    "746": {
+      "fill": "text-soft"
+    },
+    "747": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius"
+    },
+    "751": {
+      "fill": "text-soft"
+    },
+    "752": {
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "756": {
+      "fill": "text-soft"
+    },
+    "757": {
+      "cornerRadius": "btn-radius"
+    },
+    "761": {
+      "fill": "text-soft"
+    },
+    "762": {
+      "cornerRadius": "btn-radius"
+    },
+    "765": {
+      "fill": "text-soft"
+    },
+    "766": {
+      "cornerRadius": "btn-radius"
+    },
+    "770": {
+      "fill": "text-soft"
+    },
+    "771": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius"
+    },
+    "775": {
+      "fill": "text-soft"
+    },
+    "776": {
+      "fill": "hover-wash",
+      "cornerRadius": "btn-radius"
+    },
+    "780": {
+      "fill": "text-soft"
+    },
+    "781": {
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "785": {
+      "fill": "text-soft"
+    },
+    "786": {
+      "cornerRadius": "btn-radius"
+    },
+    "790": {
+      "fill": "text-soft"
+    },
+    "791": {
+      "cornerRadius": "btn-radius"
+    },
+    "794": {
+      "fill": "text-soft"
+    },
+    "796": {
+      "gap": "space-16"
+    },
+    "797": {
+      "fill": "text-main"
+    },
+    "798": {
+      "fill": "text-faint"
+    },
+    "799": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "803": {
+      "fill": "on-accent"
+    },
+    "804": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "808": {
+      "fill": "on-accent"
+    },
+    "809": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "813": {
+      "fill": "on-accent"
+    },
+    "814": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "818": {
+      "fill": "on-accent"
+    },
+    "819": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "823": {
+      "fill": "on-accent"
+    },
+    "824": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "827": {
+      "fill": "on-accent"
+    },
+    "828": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "832": {
+      "fill": "on-accent"
+    },
+    "833": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "837": {
+      "fill": "on-accent"
+    },
+    "838": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "842": {
+      "fill": "on-accent"
+    },
+    "843": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "847": {
+      "fill": "on-accent"
+    },
+    "848": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "852": {
+      "fill": "on-accent"
+    },
+    "853": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "856": {
+      "fill": "on-accent"
+    },
+    "857": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "861": {
+      "fill": "on-accent"
+    },
+    "862": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "866": {
+      "fill": "on-accent"
+    },
+    "867": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "871": {
+      "fill": "on-accent"
+    },
+    "872": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius",
+      "stroke": "accent"
+    },
+    "876": {
+      "fill": "on-accent"
+    },
+    "877": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "881": {
+      "fill": "on-accent"
+    },
+    "882": {
+      "fill": "danger",
+      "cornerRadius": "btn-radius"
+    },
+    "885": {
+      "fill": "on-accent"
+    },
+    "887": {
+      "gap": "space-16"
+    },
+    "888": {
+      "fill": "text-main"
+    },
+    "889": {
+      "fill": "text-faint"
+    },
+    "890": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "894": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "898": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "902": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash",
+      "stroke": "accent"
+    },
+    "906": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "910": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "914": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "918": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "922": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash",
+      "stroke": "accent"
+    },
+    "926": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "930": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "934": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "938": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "942": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash",
+      "stroke": "accent"
+    },
+    "946": {
+      "gap": "space-8",
+      "cornerRadius": "r-control",
+      "fill": "hover-wash"
+    },
+    "951": {
+      "gap": "space-16"
+    },
+    "952": {
+      "fill": "text-main"
+    },
+    "953": {
+      "fill": "text-faint"
+    },
+    "954": {
+      "gap": "space-8",
+      "fill": "accent",
+      "cornerRadius": "bottom-menu-icon-radius"
+    },
+    "958": {
+      "gap": "space-8",
+      "fill": "accent",
+      "cornerRadius": "bottom-menu-icon-radius"
+    },
+    "962": {
+      "gap": "space-8",
+      "fill": "accent",
+      "cornerRadius": "bottom-menu-icon-radius"
+    },
+    "966": {
+      "gap": "space-8",
+      "fill": "accent",
+      "cornerRadius": "bottom-menu-icon-radius"
+    },
+    "971": {
+      "gap": "space-16"
+    },
+    "972": {
+      "fill": "text-main"
+    },
+    "973": {
+      "fill": "text-faint"
+    },
+    "974": {
+      "cornerRadius": "r-control"
+    },
+    "975": {
+      "fill": "text-soft"
+    },
+    "976": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "977": {
+      "fill": "text-faint"
+    },
+    "978": {
+      "fill": "text-faint"
+    },
+    "979": {
+      "cornerRadius": "r-control"
+    },
+    "980": {
+      "fill": "text-soft"
+    },
+    "981": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "982": {
+      "fill": "text-main"
+    },
+    "983": {
+      "fill": "text-faint"
+    },
+    "984": {
+      "cornerRadius": "r-control"
+    },
+    "985": {
+      "fill": "text-soft"
+    },
+    "986": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "accent"
+    },
+    "987": {
+      "fill": "text-main"
+    },
+    "988": {
+      "fill": "text-faint"
+    },
+    "989": {
+      "cornerRadius": "r-control"
+    },
+    "990": {
+      "fill": "text-soft"
+    },
+    "991": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "danger"
+    },
+    "992": {
+      "fill": "text-main"
+    },
+    "993": {
+      "fill": "danger"
+    },
+    "994": {
+      "cornerRadius": "r-control"
+    },
+    "995": {
+      "fill": "text-soft"
+    },
+    "996": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "997": {
+      "fill": "text-main"
+    },
+    "998": {
+      "fill": "text-faint"
+    },
+    "999": {
+      "cornerRadius": "r-control"
+    },
+    "1000": {
+      "fill": "text-soft"
+    },
+    "1001": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "1002": {
+      "fill": "text-faint"
+    },
+    "1003": {
+      "fill": "text-faint"
+    },
+    "1004": {
+      "cornerRadius": "r-control"
+    },
+    "1005": {
+      "fill": "text-soft"
+    },
+    "1006": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "1007": {
+      "fill": "text-main"
+    },
+    "1008": {
+      "fill": "text-faint"
+    },
+    "1009": {
+      "cornerRadius": "r-control"
+    },
+    "1010": {
+      "fill": "text-soft"
+    },
+    "1011": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "accent"
+    },
+    "1012": {
+      "fill": "text-main"
+    },
+    "1013": {
+      "fill": "text-faint"
+    },
+    "1014": {
+      "cornerRadius": "r-control"
+    },
+    "1015": {
+      "fill": "text-soft"
+    },
+    "1016": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "danger"
+    },
+    "1017": {
+      "fill": "text-main"
+    },
+    "1018": {
+      "fill": "danger"
+    },
+    "1019": {
+      "cornerRadius": "r-control"
+    },
+    "1020": {
+      "fill": "text-soft"
+    },
+    "1021": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "1022": {
+      "fill": "text-main"
+    },
+    "1023": {
+      "fill": "text-faint"
+    },
+    "1024": {
+      "cornerRadius": "r-control"
+    },
+    "1025": {
+      "fill": "text-soft"
+    },
+    "1026": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "1030": {
+      "fill": "text-faint"
+    },
+    "1031": {
+      "fill": "text-faint"
+    },
+    "1032": {
+      "cornerRadius": "r-control"
+    },
+    "1033": {
+      "fill": "text-soft"
+    },
+    "1034": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "1038": {
+      "fill": "text-main"
+    },
+    "1039": {
+      "fill": "text-faint"
+    },
+    "1040": {
+      "cornerRadius": "r-control"
+    },
+    "1041": {
+      "fill": "text-soft"
+    },
+    "1042": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "accent"
+    },
+    "1046": {
+      "fill": "text-main"
+    },
+    "1047": {
+      "fill": "text-faint"
+    },
+    "1048": {
+      "cornerRadius": "r-control"
+    },
+    "1049": {
+      "fill": "text-soft"
+    },
+    "1050": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "danger"
+    },
+    "1054": {
+      "fill": "text-main"
+    },
+    "1055": {
+      "fill": "danger"
+    },
+    "1056": {
+      "cornerRadius": "r-control"
+    },
+    "1057": {
+      "fill": "text-soft"
+    },
+    "1058": {
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "1062": {
+      "fill": "text-main"
+    },
+    "1063": {
+      "fill": "text-faint"
+    },
+    "1065": {
+      "gap": "space-16"
+    },
+    "1066": {
+      "fill": "text-main"
+    },
+    "1067": {
+      "fill": "text-faint"
+    },
+    "1068": {
+      "cornerRadius": "r-control"
+    },
+    "1069": {
+      "gap": "space-16",
+      "fill": "bg-node",
+      "stroke": "line-heavy"
+    },
+    "1070": {
+      "fill": "text-main"
+    },
+    "1071": {
+      "cornerRadius": "r-control"
+    },
+    "1072": {
+      "gap": "space-16",
+      "fill": "accent",
+      "stroke": "line-heavy"
+    },
+    "1075": {
+      "fill": "text-main"
+    },
+    "1076": {
+      "cornerRadius": "r-control"
+    },
+    "1077": {
+      "gap": "space-16",
+      "fill": "bg-node",
+      "stroke": "line-heavy"
+    },
+    "1078": {
+      "fill": "text-main"
+    },
+    "1079": {
+      "cornerRadius": "r-control"
+    },
+    "1080": {
+      "gap": "space-16",
+      "fill": "bg-node",
+      "stroke": "line-heavy"
+    },
+    "1081": {
+      "fill": "text-main"
+    },
+    "1082": {
+      "cornerRadius": "r-control"
+    },
+    "1083": {
+      "gap": "space-16",
+      "fill": "accent",
+      "stroke": "line-heavy"
+    },
+    "1084": {
+      "fill": "on-accent"
+    },
+    "1085": {
+      "fill": "text-main"
+    },
+    "1086": {
+      "cornerRadius": "r-control"
+    },
+    "1087": {
+      "gap": "space-16",
+      "fill": "bg-node",
+      "stroke": "line-heavy"
+    },
+    "1088": {
+      "fill": "text-main"
+    },
+    "1089": {
+      "cornerRadius": "r-control"
+    },
+    "1090": {
+      "gap": "space-16",
+      "fill": "line-heavy"
+    },
+    "1091": {
+      "fill": "text-main"
+    },
+    "1092": {
+      "fill": "text-main"
+    },
+    "1093": {
+      "cornerRadius": "r-control"
+    },
+    "1094": {
+      "gap": "space-16",
+      "fill": "accent"
+    },
+    "1095": {
+      "fill": "text-main"
+    },
+    "1096": {
+      "fill": "text-main"
+    },
+    "1097": {
+      "cornerRadius": "r-control"
+    },
+    "1098": {
+      "gap": "space-16",
+      "fill": "line-heavy"
+    },
+    "1099": {
+      "fill": "text-main"
+    },
+    "1100": {
+      "fill": "text-main"
+    },
+    "1102": {
+      "gap": "space-16"
+    },
+    "1103": {
+      "fill": "text-main"
+    },
+    "1104": {
+      "fill": "text-faint"
+    },
+    "1105": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1106": {
+      "fill": "text-soft"
+    },
+    "1107": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1108": {
+      "fill": "text-soft"
+    },
+    "1109": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1110": {
+      "fill": "text-soft"
+    },
+    "1114": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1115": {
+      "fill": "accent-ink"
+    },
+    "1116": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1117": {
+      "fill": "accent-ink"
+    },
+    "1118": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1119": {
+      "fill": "accent-ink"
+    },
+    "1123": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1124": {
+      "fill": "ok"
+    },
+    "1125": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1126": {
+      "fill": "ok"
+    },
+    "1127": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1128": {
+      "fill": "ok"
+    },
+    "1132": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1133": {
+      "fill": "warn"
+    },
+    "1134": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1135": {
+      "fill": "warn"
+    },
+    "1136": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1137": {
+      "fill": "warn"
+    },
+    "1141": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1142": {
+      "fill": "danger"
+    },
+    "1143": {
+      "fill": "accent-dim",
+      "cornerRadius": "chip-radius"
+    },
+    "1144": {
+      "fill": "danger"
+    },
+    "1145": {
+      "fill": "hover-wash",
+      "cornerRadius": "chip-radius"
+    },
+    "1146": {
+      "fill": "danger"
+    },
+    "1152": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "1153": {
+      "fill": "text-main"
+    },
+    "1154": {
+      "fill": "text-faint"
+    },
+    "1155": {
+      "gap": "space-16"
+    },
+    "1156": {
+      "fill": "text-main"
+    },
+    "1157": {
+      "fill": "text-faint"
+    },
+    "1158": {
+      "fill": "inset-wash",
+      "cornerRadius": "r-control"
+    },
+    "1159": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1160": {
+      "fill": "text-main"
+    },
+    "1161": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1162": {
+      "fill": "text-faint"
+    },
+    "1163": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1164": {
+      "fill": "text-faint"
+    },
+    "1165": {
+      "fill": "inset-wash",
+      "cornerRadius": "r-control"
+    },
+    "1166": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1167": {
+      "fill": "text-main"
+    },
+    "1168": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1169": {
+      "fill": "text-faint"
+    },
+    "1170": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1171": {
+      "fill": "text-faint"
+    },
+    "1172": {
+      "fill": "inset-wash",
+      "cornerRadius": "r-control"
+    },
+    "1173": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1174": {
+      "fill": "text-main"
+    },
+    "1175": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1176": {
+      "fill": "text-faint"
+    },
+    "1177": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1178": {
+      "fill": "text-faint"
+    },
+    "1179": {
+      "cornerRadius": "r-control"
+    },
+    "1180": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1181": {
+      "fill": "text-main"
+    },
+    "1182": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1183": {
+      "fill": "text-faint"
+    },
+    "1184": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1185": {
+      "fill": "text-faint"
+    },
+    "1186": {
+      "cornerRadius": "r-control"
+    },
+    "1187": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1188": {
+      "fill": "text-main"
+    },
+    "1189": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1190": {
+      "fill": "text-faint"
+    },
+    "1191": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1192": {
+      "fill": "text-faint"
+    },
+    "1193": {
+      "cornerRadius": "r-control"
+    },
+    "1194": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1195": {
+      "fill": "text-main"
+    },
+    "1196": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1197": {
+      "fill": "text-faint"
+    },
+    "1198": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1199": {
+      "fill": "text-faint"
+    },
+    "1200": {
+      "cornerRadius": "r-control"
+    },
+    "1201": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1202": {
+      "fill": "text-main"
+    },
+    "1203": {
+      "fill": "accent"
+    },
+    "1204": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1205": {
+      "fill": "text-faint"
+    },
+    "1206": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1207": {
+      "fill": "text-faint"
+    },
+    "1208": {
+      "cornerRadius": "r-control"
+    },
+    "1209": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1210": {
+      "fill": "text-main"
+    },
+    "1211": {
+      "fill": "accent"
+    },
+    "1212": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1213": {
+      "fill": "text-faint"
+    },
+    "1214": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1215": {
+      "fill": "text-faint"
+    },
+    "1216": {
+      "cornerRadius": "r-control"
+    },
+    "1217": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1218": {
+      "fill": "text-main"
+    },
+    "1219": {
+      "fill": "accent"
+    },
+    "1220": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1221": {
+      "fill": "text-faint"
+    },
+    "1222": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1223": {
+      "fill": "text-faint"
+    },
+    "1224": {
+      "fill": "inset-wash",
+      "cornerRadius": "r-control",
+      "stroke": "line-strong"
+    },
+    "1225": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1226": {
+      "fill": "text-main"
+    },
+    "1227": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1228": {
+      "fill": "text-faint"
+    },
+    "1229": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1230": {
+      "fill": "text-faint"
+    },
+    "1231": {
+      "fill": "inset-wash",
+      "cornerRadius": "r-control",
+      "stroke": "line-strong"
+    },
+    "1232": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1233": {
+      "fill": "text-main"
+    },
+    "1234": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1235": {
+      "fill": "text-faint"
+    },
+    "1236": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1237": {
+      "fill": "text-faint"
+    },
+    "1238": {
+      "fill": "inset-wash",
+      "cornerRadius": "r-control",
+      "stroke": "line-strong"
+    },
+    "1239": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "r-control"
+    },
+    "1240": {
+      "fill": "text-main"
+    },
+    "1241": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1242": {
+      "fill": "text-faint"
+    },
+    "1243": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1244": {
+      "fill": "text-faint"
+    },
+    "1246": {
+      "gap": "space-16"
+    },
+    "1247": {
+      "fill": "text-main"
+    },
+    "1248": {
+      "fill": "text-faint"
+    },
+    "1249": {
+      "fill": "menu-bg",
+      "cornerRadius": "menu-item-radius"
+    },
+    "1256": {
+      "fill": "text-main"
+    },
+    "1257": {
+      "fill": "text-faint"
+    },
+    "1258": {
+      "fill": "menu-item-hover",
+      "cornerRadius": "menu-item-radius"
+    },
+    "1265": {
+      "fill": "text-main"
+    },
+    "1266": {
+      "fill": "text-faint"
+    },
+    "1267": {
+      "fill": "active-wash",
+      "cornerRadius": "menu-item-radius"
+    },
+    "1274": {
+      "fill": "text-main"
+    },
+    "1275": {
+      "fill": "text-faint"
+    },
+    "1276": {
+      "fill": "menu-bg",
+      "cornerRadius": "menu-item-radius"
+    },
+    "1283": {
+      "fill": "text-main"
+    },
+    "1284": {
+      "fill": "text-faint"
+    },
+    "1285": {
+      "fill": "menu-bg",
+      "cornerRadius": "menu-item-radius"
+    },
+    "1292": {
+      "fill": "danger"
+    },
+    "1293": {
+      "fill": "text-faint"
+    },
+    "1295": {
+      "gap": "space-16"
+    },
+    "1296": {
+      "fill": "text-main"
+    },
+    "1297": {
+      "fill": "text-faint"
+    },
+    "1298": {
+      "cornerRadius": "r-control"
+    },
+    "1301": {
+      "fill": "text-soft"
+    },
+    "1304": {
+      "fill": "text-soft"
+    },
+    "1305": {
+      "cornerRadius": "r-control"
+    },
+    "1308": {
+      "fill": "text-soft"
+    },
+    "1311": {
+      "fill": "text-soft"
+    },
+    "1314": {
+      "fill": "text-main"
+    },
+    "1315": {
+      "cornerRadius": "r-control"
+    },
+    "1318": {
+      "fill": "text-soft"
+    },
+    "1321": {
+      "fill": "text-soft"
+    },
+    "1323": {
+      "gap": "space-16"
+    },
+    "1324": {
+      "fill": "text-main"
+    },
+    "1325": {
+      "fill": "text-faint"
+    },
+    "1326": {
+      "fill": "toolbar-bg",
+      "cornerRadius": "toolbar-radius"
+    },
+    "1327": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1331": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "r-control"
+    },
+    "1335": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1341": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1347": {
+      "fill": "toolbar-bg",
+      "cornerRadius": "toolbar-radius"
+    },
+    "1348": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1353": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1356": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1361": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1368": {
+      "fill": "toolbar-bg",
+      "cornerRadius": "toolbar-radius"
+    },
+    "1369": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1373": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1377": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1381": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "1389": {
+      "gap": "space-16"
+    },
+    "1390": {
+      "fill": "text-main"
+    },
+    "1391": {
+      "fill": "text-faint"
+    },
+    "1392": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "1393": {
+      "fill": "text-main"
+    },
+    "1394": {
+      "fill": "text-soft"
+    },
+    "1396": {
+      "cornerRadius": "btn-radius"
+    },
+    "1400": {
+      "fill": "text-soft"
+    },
+    "1401": {
+      "cornerRadius": "btn-radius",
+      "fill": "accent"
+    },
+    "1405": {
+      "fill": "on-accent"
+    },
+    "1406": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "1407": {
+      "fill": "text-main"
+    },
+    "1408": {
+      "fill": "text-soft"
+    },
+    "1410": {
+      "cornerRadius": "btn-radius"
+    },
+    "1414": {
+      "fill": "text-soft"
+    },
+    "1415": {
+      "cornerRadius": "btn-radius",
+      "fill": "danger"
+    },
+    "1419": {
+      "fill": "on-accent"
+    },
+    "1420": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "1421": {
+      "fill": "text-main"
+    },
+    "1422": {
+      "fill": "text-soft"
+    },
+    "1424": {
+      "cornerRadius": "btn-radius"
+    },
+    "1428": {
+      "fill": "text-soft"
+    },
+    "1429": {
+      "cornerRadius": "btn-radius",
+      "fill": "accent"
+    },
+    "1433": {
+      "fill": "on-accent"
+    },
+    "1435": {
+      "gap": "space-16"
+    },
+    "1436": {
+      "fill": "text-main"
+    },
+    "1437": {
+      "fill": "text-faint"
+    },
+    "1438": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "1445": {
+      "fill": "text-main"
+    },
+    "1446": {
+      "fill": "text-faint"
+    },
+    "1447": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "1450": {
+      "fill": "text-main"
+    },
+    "1451": {
+      "fill": "text-faint"
+    },
+    "1452": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "1457": {
+      "fill": "text-main"
+    },
+    "1458": {
+      "fill": "text-faint"
+    },
+    "1459": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "1464": {
+      "fill": "text-main"
+    },
+    "1465": {
+      "fill": "text-faint"
+    },
+    "1466": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "1471": {
+      "fill": "text-main"
+    },
+    "1472": {
+      "fill": "text-faint"
+    },
+    "1475": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "1476": {
+      "fill": "text-main"
+    },
+    "1477": {
+      "fill": "text-faint"
+    },
+    "1478": {
+      "gap": "space-16"
+    },
+    "1479": {
+      "fill": "text-main"
+    },
+    "1480": {
+      "fill": "text-faint"
+    },
+    "1481": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1488": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1495": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "accent"
+    },
+    "1502": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1510": {
+      "fill": "text-main"
+    },
+    "1511": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "1512": {
+      "fill": "text-soft"
+    },
+    "1513": {
+      "fill": "text-faint"
+    },
+    "1514": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1522": {
+      "fill": "text-main"
+    },
+    "1523": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "1524": {
+      "fill": "text-soft"
+    },
+    "1525": {
+      "fill": "text-faint"
+    },
+    "1526": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "accent"
+    },
+    "1534": {
+      "fill": "text-main"
+    },
+    "1535": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "1536": {
+      "fill": "text-soft"
+    },
+    "1537": {
+      "fill": "text-faint"
+    },
+    "1538": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1546": {
+      "fill": "text-main"
+    },
+    "1547": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "1548": {
+      "fill": "text-soft"
+    },
+    "1549": {
+      "fill": "text-soft"
+    },
+    "1550": {
+      "fill": "text-soft"
+    },
+    "1551": {
+      "fill": "text-faint"
+    },
+    "1552": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1560": {
+      "fill": "text-main"
+    },
+    "1561": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "1562": {
+      "fill": "text-soft"
+    },
+    "1563": {
+      "fill": "text-soft"
+    },
+    "1564": {
+      "fill": "text-soft"
+    },
+    "1565": {
+      "fill": "text-faint"
+    },
+    "1566": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "accent"
+    },
+    "1574": {
+      "fill": "text-main"
+    },
+    "1575": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "1576": {
+      "fill": "text-soft"
+    },
+    "1577": {
+      "fill": "text-soft"
+    },
+    "1578": {
+      "fill": "text-soft"
+    },
+    "1579": {
+      "fill": "text-faint"
+    },
+    "1580": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1583": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1586": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "accent"
+    },
+    "1589": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1597": {
+      "fill": "text-main"
+    },
+    "1598": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "line-heavy"
+    },
+    "1606": {
+      "fill": "text-main"
+    },
+    "1607": {
+      "fill": "node-bg",
+      "cornerRadius": "node-radius",
+      "stroke": "accent"
+    },
+    "1615": {
+      "fill": "text-main"
+    },
+    "1617": {
+      "gap": "space-16"
+    },
+    "1618": {
+      "fill": "text-main"
+    },
+    "1619": {
+      "fill": "text-faint"
+    },
+    "1620": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "1621": {
+      "fill": "handle-bg",
+      "stroke": "accent"
+    },
+    "1622": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "1623": {
+      "fill": "accent",
+      "stroke": "accent"
+    },
+    "1624": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "1625": {
+      "fill": "accent",
+      "stroke": "accent"
+    },
+    "1627": {
+      "gap": "space-16"
+    },
+    "1628": {
+      "fill": "text-main"
+    },
+    "1629": {
+      "fill": "text-faint"
+    },
+    "1630": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "1631": {
+      "stroke": "edge"
+    },
+    "1632": {
+      "fill": "text-faint"
+    },
+    "1633": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "1634": {
+      "stroke": "edge-selected"
+    },
+    "1635": {
+      "fill": "text-faint"
+    },
+    "1636": {
+      "gap": "space-8",
+      "cornerRadius": "r-control"
+    },
+    "1637": {
+      "stroke": "edge"
+    },
+    "1638": {
+      "fill": "text-faint"
+    },
+    "1640": {
+      "gap": "space-16"
+    },
+    "1641": {
+      "fill": "text-main"
+    },
+    "1642": {
+      "fill": "text-faint"
+    },
+    "1643": {
+      "fill": "toolbar-bg",
+      "cornerRadius": "r-control"
+    },
+    "1648": {
+      "fill": "text-soft"
+    },
+    "1654": {
+      "fill": "toolbar-bg",
+      "cornerRadius": "r-control"
+    },
+    "1661": {
+      "fill": "toolbar-bg",
+      "cornerRadius": "r-control"
+    },
+    "1673": {
+      "gap": "space-16"
+    },
+    "1674": {
+      "fill": "text-main"
+    },
+    "1675": {
+      "fill": "text-faint"
+    },
+    "1676": {
+      "fill": "bg-frame",
+      "cornerRadius": "r-control"
+    },
+    "1682": {
+      "fill": "text-main"
+    },
+    "1687": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "1693": {
+      "fill": "text-main"
+    },
+    "1698": {
+      "fill": "active-wash",
+      "cornerRadius": "r-control"
+    },
+    "1704": {
+      "fill": "text-main"
+    },
+    "1709": {
+      "fill": "bg-frame",
+      "cornerRadius": "r-control"
+    },
+    "1712": {
+      "fill": "text-main"
+    },
+    "1717": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "1720": {
+      "fill": "text-main"
+    },
+    "1725": {
+      "fill": "active-wash",
+      "cornerRadius": "r-control"
+    },
+    "1728": {
+      "fill": "text-main"
+    },
+    "1733": {
+      "fill": "bg-frame",
+      "cornerRadius": "r-control"
+    },
+    "1740": {
+      "fill": "text-main"
+    },
+    "1745": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "1752": {
+      "fill": "text-main"
+    },
+    "1757": {
+      "fill": "active-wash",
+      "cornerRadius": "r-control"
+    },
+    "1764": {
+      "fill": "text-main"
+    },
+    "1771": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "1772": {
+      "fill": "text-main"
+    },
+    "1773": {
+      "fill": "text-faint"
+    },
+    "1774": {
+      "gap": "space-16"
+    },
+    "1775": {
+      "fill": "text-main"
+    },
+    "1776": {
+      "fill": "text-faint"
+    },
+    "1777": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1779": {
+      "fill": "text-main"
+    },
+    "1780": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1782": {
+      "fill": "text-main"
+    },
+    "1783": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1785": {
+      "fill": "text-main"
+    },
+    "1786": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1788": {
+      "fill": "text-main"
+    },
+    "1789": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1791": {
+      "fill": "text-main"
+    },
+    "1792": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1794": {
+      "fill": "text-main"
+    },
+    "1795": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1797": {
+      "fill": "text-main"
+    },
+    "1798": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1800": {
+      "fill": "text-main"
+    },
+    "1801": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1805": {
+      "fill": "text-main"
+    },
+    "1806": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1810": {
+      "fill": "text-main"
+    },
+    "1811": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1813": {
+      "fill": "text-faint"
+    },
+    "1814": {
+      "fill": "text-main"
+    },
+    "1815": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1817": {
+      "fill": "text-faint"
+    },
+    "1818": {
+      "fill": "text-main"
+    },
+    "1819": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1824": {
+      "fill": "text-main"
+    },
+    "1825": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1830": {
+      "fill": "text-main"
+    },
+    "1831": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1835": {
+      "fill": "text-main"
+    },
+    "1836": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1840": {
+      "fill": "text-main"
+    },
+    "1841": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1847": {
+      "fill": "text-main"
+    },
+    "1848": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1854": {
+      "fill": "text-main"
+    },
+    "1855": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1860": {
+      "fill": "text-main"
+    },
+    "1861": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1866": {
+      "fill": "text-main"
+    },
+    "1867": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1869": {
+      "gap": "space-16",
+      "fill": "table-header-bg",
+      "stroke": "table-border"
+    },
+    "1870": {
+      "fill": "text-main"
+    },
+    "1871": {
+      "gap": "space-16",
+      "fill": "table-header-bg",
+      "stroke": "table-border"
+    },
+    "1872": {
+      "fill": "text-main"
+    },
+    "1873": {
+      "gap": "space-16",
+      "fill": "table-header-bg",
+      "stroke": "table-border"
+    },
+    "1874": {
+      "fill": "text-main"
+    },
+    "1876": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1877": {
+      "fill": "text-main"
+    },
+    "1878": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1879": {
+      "fill": "text-main"
+    },
+    "1880": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1881": {
+      "fill": "text-main"
+    },
+    "1883": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1884": {
+      "fill": "text-main"
+    },
+    "1885": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1886": {
+      "fill": "text-main"
+    },
+    "1887": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1888": {
+      "fill": "text-main"
+    },
+    "1889": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1891": {
+      "gap": "space-16",
+      "fill": "table-header-bg",
+      "stroke": "table-border"
+    },
+    "1892": {
+      "fill": "text-main"
+    },
+    "1893": {
+      "gap": "space-16",
+      "fill": "table-header-bg",
+      "stroke": "table-border"
+    },
+    "1894": {
+      "fill": "text-main"
+    },
+    "1895": {
+      "gap": "space-16",
+      "fill": "table-header-bg",
+      "stroke": "table-border"
+    },
+    "1896": {
+      "fill": "text-main"
+    },
+    "1898": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1899": {
+      "fill": "text-main"
+    },
+    "1900": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1901": {
+      "fill": "text-main"
+    },
+    "1902": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1903": {
+      "fill": "text-main"
+    },
+    "1905": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1906": {
+      "fill": "text-main"
+    },
+    "1907": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1908": {
+      "fill": "text-main"
+    },
+    "1909": {
+      "gap": "space-16",
+      "fill": "table-bg",
+      "stroke": "table-border"
+    },
+    "1910": {
+      "fill": "text-main"
+    },
+    "1911": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1912": {
+      "fill": "line-strong"
+    },
+    "1913": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1914": {
+      "fill": "line-strong"
+    },
+    "1915": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1916": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1921": {
+      "fill": "text-faint"
+    },
+    "1922": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1923": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1928": {
+      "fill": "text-faint"
+    },
+    "1929": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1930": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1935": {
+      "fill": "text-faint"
+    },
+    "1936": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1937": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1942": {
+      "fill": "text-faint"
+    },
+    "1943": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1944": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1947": {
+      "fill": "text-faint"
+    },
+    "1948": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1949": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1952": {
+      "fill": "text-faint"
+    },
+    "1953": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1961": {
+      "fill": "text-main"
+    },
+    "1962": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1970": {
+      "fill": "text-main"
+    },
+    "1971": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "1973": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1978": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1983": {
+      "fill": "text-faint"
+    },
+    "1984": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "1986": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1991": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "1996": {
+      "fill": "text-faint"
+    },
+    "1997": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2005": {
+      "fill": "text-main"
+    },
+    "2006": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2014": {
+      "fill": "text-main"
+    },
+    "2015": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2016": {
+      "fill": "text-main"
+    },
+    "2017": {
+      "fill": "bg-node"
+    },
+    "2018": {
+      "fill": "text-soft"
+    },
+    "2019": {
+      "fill": "text-soft"
+    },
+    "2020": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2021": {
+      "fill": "text-main"
+    },
+    "2022": {
+      "fill": "bg-node"
+    },
+    "2023": {
+      "fill": "text-soft"
+    },
+    "2024": {
+      "fill": "text-soft"
+    },
+    "2025": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2027": {
+      "fill": "bg-node"
+    },
+    "2028": {
+      "fill": "text-main"
+    },
+    "2029": {
+      "fill": "text-soft"
+    },
+    "2030": {
+      "fill": "bg-node"
+    },
+    "2031": {
+      "fill": "text-main"
+    },
+    "2032": {
+      "fill": "text-soft"
+    },
+    "2033": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2035": {
+      "fill": "bg-node"
+    },
+    "2036": {
+      "fill": "text-main"
+    },
+    "2037": {
+      "fill": "text-soft"
+    },
+    "2038": {
+      "fill": "bg-node"
+    },
+    "2039": {
+      "fill": "text-main"
+    },
+    "2040": {
+      "fill": "text-soft"
+    },
+    "2041": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2042": {
+      "fill": "text-faint"
+    },
+    "2043": {
+      "fill": "text-soft"
+    },
+    "2044": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2045": {
+      "fill": "text-faint"
+    },
+    "2046": {
+      "fill": "text-soft"
+    },
+    "2047": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2048": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "2049": {
+      "fill": "text-faint"
+    },
+    "2050": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2051": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "2052": {
+      "fill": "text-faint"
+    },
+    "2053": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2058": {
+      "fill": "accent-ink"
+    },
+    "2059": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2064": {
+      "fill": "accent-ink"
+    },
+    "2065": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2072": {
+      "fill": "text-main"
+    },
+    "2073": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2080": {
+      "fill": "text-main"
+    },
+    "2081": {
+      "fill": "bg-node-well",
+      "cornerRadius": "block-radius"
+    },
+    "2088": {
+      "fill": "text-main"
+    },
+    "2089": {
+      "gap": "space-16",
+      "fill": "bg-inset",
+      "cornerRadius": "r-control"
+    },
+    "2090": {
+      "fill": "text-soft"
+    },
+    "2091": {
+      "fill": "text-faint"
+    },
+    "2092": {
+      "fill": "block-selected",
+      "cornerRadius": "block-radius"
+    },
+    "2099": {
+      "fill": "text-main"
+    },
+    "2100": {
+      "gap": "space-16",
+      "fill": "bg-inset",
+      "cornerRadius": "r-control"
+    },
+    "2101": {
+      "fill": "text-soft"
+    },
+    "2102": {
+      "fill": "text-faint"
+    },
+    "2104": {
+      "gap": "space-16"
+    },
+    "2105": {
+      "fill": "text-main"
+    },
+    "2106": {
+      "fill": "text-faint"
+    },
+    "2107": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2110": {
+      "fill": "text-main"
+    },
+    "2111": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2115": {
+      "fill": "text-main"
+    },
+    "2116": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2119": {
+      "fill": "text-main"
+    },
+    "2120": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2123": {
+      "fill": "text-main"
+    },
+    "2126": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "2127": {
+      "fill": "text-main"
+    },
+    "2128": {
+      "fill": "text-faint"
+    },
+    "2129": {
+      "gap": "space-16"
+    },
+    "2130": {
+      "fill": "text-main"
+    },
+    "2131": {
+      "fill": "text-faint"
+    },
+    "2132": {
+      "fill": "bg-node",
+      "stroke": "line-strong"
+    },
+    "2138": {
+      "fill": "text-faint"
+    },
+    "2139": {
+      "gap": "space-16"
+    },
+    "2140": {
+      "fill": "text-faint"
+    },
+    "2144": {
+      "fill": "text-soft"
+    },
+    "2145": {
+      "fill": "text-soft"
+    },
+    "2146": {
+      "fill": "text-faint"
+    },
+    "2152": {
+      "fill": "bg-node",
+      "stroke": "line-strong"
+    },
+    "2158": {
+      "fill": "text-faint"
+    },
+    "2159": {
+      "gap": "space-16"
+    },
+    "2160": {
+      "fill": "text-main"
+    },
+    "2164": {
+      "fill": "text-soft"
+    },
+    "2165": {
+      "fill": "text-soft"
+    },
+    "2166": {
+      "fill": "text-faint"
+    },
+    "2172": {
+      "fill": "bg-node",
+      "stroke": "line-strong"
+    },
+    "2178": {
+      "fill": "text-faint"
+    },
+    "2179": {
+      "gap": "space-16"
+    },
+    "2180": {
+      "fill": "text-main"
+    },
+    "2181": {
+      "fill": "accent-ink"
+    },
+    "2185": {
+      "fill": "text-soft"
+    },
+    "2186": {
+      "fill": "text-soft"
+    },
+    "2187": {
+      "fill": "text-faint"
+    },
+    "2193": {
+      "fill": "bg-node",
+      "stroke": "line-strong"
+    },
+    "2199": {
+      "fill": "text-faint"
+    },
+    "2200": {
+      "gap": "space-16"
+    },
+    "2201": {
+      "fill": "text-main"
+    },
+    "2205": {
+      "fill": "text-soft"
+    },
+    "2206": {
+      "fill": "text-soft"
+    },
+    "2207": {
+      "fill": "text-faint"
+    },
+    "2212": {
+      "fill": "bg-node",
+      "stroke": "danger"
+    },
+    "2218": {
+      "fill": "text-faint"
+    },
+    "2219": {
+      "gap": "space-16"
+    },
+    "2220": {
+      "fill": "text-main"
+    },
+    "2221": {
+      "fill": "danger"
+    },
+    "2225": {
+      "fill": "text-soft"
+    },
+    "2226": {
+      "fill": "text-soft"
+    },
+    "2227": {
+      "fill": "text-faint"
+    },
+    "2234": {
+      "gap": "space-16"
+    },
+    "2235": {
+      "fill": "text-main"
+    },
+    "2236": {
+      "fill": "text-faint"
+    },
+    "2237": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2241": {
+      "fill": "text-faint"
+    },
+    "2242": {
+      "fill": "text-main"
+    },
+    "2243": {
+      "fill": "bg-node-well",
+      "cornerRadius": "r-control"
+    },
+    "2250": {
+      "fill": "text-faint"
+    },
+    "2251": {
+      "fill": "text-main"
+    },
+    "2252": {
+      "fill": "bg-node-well",
+      "cornerRadius": "r-control"
+    },
+    "2259": {
+      "fill": "text-faint"
+    },
+    "2260": {
+      "fill": "text-main"
+    },
+    "2261": {
+      "fill": "accent-ink"
+    },
+    "2262": {
+      "fill": "bg-node-well",
+      "cornerRadius": "r-control"
+    },
+    "2269": {
+      "fill": "text-faint"
+    },
+    "2270": {
+      "fill": "text-main"
+    },
+    "2272": {
+      "gap": "space-16"
+    },
+    "2273": {
+      "fill": "text-main"
+    },
+    "2274": {
+      "fill": "text-faint"
+    },
+    "2275": {
+      "fill": "accent-dim",
+      "cornerRadius": "r-control"
+    },
+    "2279": {
+      "fill": "accent-ink"
+    },
+    "2280": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2281": {
+      "fill": "text-soft"
+    },
+    "2282": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2283": {
+      "fill": "text-soft"
+    },
+    "2284": {
+      "fill": "text-faint"
+    },
+    "2286": {
+      "gap": "space-16"
+    },
+    "2287": {
+      "fill": "text-main"
+    },
+    "2288": {
+      "fill": "text-faint"
+    },
+    "2289": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2292": {
+      "fill": "text-main"
+    },
+    "2293": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2296": {
+      "fill": "text-main"
+    },
+    "2297": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2300": {
+      "fill": "text-main"
+    },
+    "2301": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2304": {
+      "fill": "text-main"
+    },
+    "2305": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2310": {
+      "fill": "text-main"
+    },
+    "2312": {
+      "gap": "space-16"
+    },
+    "2313": {
+      "fill": "text-main"
+    },
+    "2314": {
+      "fill": "text-faint"
+    },
+    "2315": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2323": {
+      "fill": "text-main"
+    },
+    "2324": {
+      "fill": "text-faint"
+    },
+    "2325": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2333": {
+      "fill": "text-main"
+    },
+    "2334": {
+      "fill": "text-faint"
+    },
+    "2335": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2343": {
+      "fill": "text-main"
+    },
+    "2344": {
+      "fill": "text-faint"
+    },
+    "2345": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2353": {
+      "fill": "text-main"
+    },
+    "2354": {
+      "fill": "text-faint"
+    },
+    "2355": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2361": {
+      "fill": "text-main"
+    },
+    "2362": {
+      "fill": "text-faint"
+    },
+    "2363": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2367": {
+      "fill": "text-main"
+    },
+    "2368": {
+      "fill": "text-faint"
+    },
+    "2369": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2377": {
+      "fill": "text-main"
+    },
+    "2378": {
+      "fill": "text-faint"
+    },
+    "2379": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2384": {
+      "fill": "text-main"
+    },
+    "2385": {
+      "fill": "text-faint"
+    },
+    "2386": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2394": {
+      "fill": "text-main"
+    },
+    "2395": {
+      "fill": "text-faint"
+    },
+    "2396": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2404": {
+      "fill": "text-main"
+    },
+    "2405": {
+      "fill": "text-faint"
+    },
+    "2408": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "2409": {
+      "fill": "text-main"
+    },
+    "2410": {
+      "fill": "text-faint"
+    },
+    "2411": {
+      "gap": "space-16"
+    },
+    "2412": {
+      "fill": "text-main"
+    },
+    "2413": {
+      "fill": "text-faint"
+    },
+    "2414": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "2416": {
+      "fill": "text-main"
+    },
+    "2421": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2422": {
+      "fill": "text-main"
+    },
+    "2423": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2424": {
+      "fill": "text-main"
+    },
+    "2425": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "2430": {
+      "fill": "text-faint"
+    },
+    "2431": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "2433": {
+      "fill": "text-main"
+    },
+    "2438": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2439": {
+      "fill": "text-main"
+    },
+    "2440": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2441": {
+      "fill": "text-main"
+    },
+    "2442": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius",
+      "stroke": "accent"
+    },
+    "2447": {
+      "fill": "text-faint"
+    },
+    "2448": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "2450": {
+      "fill": "text-main"
+    },
+    "2455": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2456": {
+      "fill": "text-main"
+    },
+    "2457": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "2458": {
+      "fill": "on-accent"
+    },
+    "2460": {
+      "fill": "text-soft"
+    },
+    "2461": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2462": {
+      "fill": "text-faint"
+    },
+    "2463": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "2465": {
+      "fill": "text-main"
+    },
+    "2470": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2471": {
+      "fill": "text-main"
+    },
+    "2472": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2473": {
+      "fill": "text-main"
+    },
+    "2474": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "2479": {
+      "fill": "danger"
+    },
+    "2480": {
+      "fill": "menu-bg",
+      "cornerRadius": "r-panel"
+    },
+    "2482": {
+      "fill": "text-main"
+    },
+    "2487": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2488": {
+      "fill": "text-main"
+    },
+    "2489": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "2490": {
+      "fill": "text-main"
+    },
+    "2491": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "2496": {
+      "fill": "text-faint"
+    },
+    "2498": {
+      "gap": "space-16"
+    },
+    "2499": {
+      "fill": "text-main"
+    },
+    "2500": {
+      "fill": "text-faint"
+    },
+    "2501": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2503": {
+      "fill": "text-main"
+    },
+    "2508": {
+      "fill": "text-soft"
+    },
+    "2509": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2510": {
+      "fill": "text-faint"
+    },
+    "2556": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2558": {
+      "fill": "text-main"
+    },
+    "2563": {
+      "fill": "text-soft"
+    },
+    "2564": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2565": {
+      "fill": "text-faint"
+    },
+    "2567": {
+      "fill": "text-faint"
+    },
+    "2568": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2570": {
+      "fill": "text-main"
+    },
+    "2575": {
+      "fill": "text-soft"
+    },
+    "2576": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2577": {
+      "fill": "text-faint"
+    },
+    "2579": {
+      "fill": "text-faint"
+    },
+    "2581": {
+      "gap": "space-16"
+    },
+    "2582": {
+      "fill": "text-main"
+    },
+    "2583": {
+      "fill": "text-faint"
+    },
+    "2584": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2586": {
+      "fill": "text-main"
+    },
+    "2590": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "2592": {
+      "fill": "a-rose"
+    },
+    "2593": {
+      "fill": "a-amber"
+    },
+    "2594": {
+      "fill": "a-citrine"
+    },
+    "2595": {
+      "fill": "a-olive"
+    },
+    "2596": {
+      "fill": "a-jade"
+    },
+    "2597": {
+      "fill": "a-teal"
+    },
+    "2598": {
+      "fill": "a-azure"
+    },
+    "2599": {
+      "fill": "a-indigo"
+    },
+    "2600": {
+      "fill": "a-violet"
+    },
+    "2601": {
+      "fill": "a-magenta"
+    },
+    "2603": {
+      "fill": "text-soft"
+    },
+    "2604": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2605": {
+      "fill": "text-faint"
+    },
+    "2606": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2608": {
+      "fill": "text-main"
+    },
+    "2612": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "2614": {
+      "fill": "a-rose"
+    },
+    "2615": {
+      "fill": "a-amber"
+    },
+    "2616": {
+      "fill": "a-citrine"
+    },
+    "2617": {
+      "fill": "a-olive"
+    },
+    "2618": {
+      "fill": "a-jade"
+    },
+    "2619": {
+      "fill": "a-teal"
+    },
+    "2620": {
+      "fill": "a-azure"
+    },
+    "2621": {
+      "fill": "a-indigo"
+    },
+    "2622": {
+      "fill": "a-violet"
+    },
+    "2623": {
+      "fill": "a-magenta"
+    },
+    "2625": {
+      "fill": "text-soft"
+    },
+    "2626": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2627": {
+      "fill": "text-faint"
+    },
+    "2628": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2630": {
+      "fill": "text-main"
+    },
+    "2634": {
+      "fill": "a-teal",
+      "cornerRadius": "r-control"
+    },
+    "2636": {
+      "fill": "a-rose"
+    },
+    "2637": {
+      "fill": "a-amber"
+    },
+    "2638": {
+      "fill": "a-citrine"
+    },
+    "2639": {
+      "fill": "a-olive"
+    },
+    "2640": {
+      "fill": "a-jade"
+    },
+    "2641": {
+      "fill": "a-teal"
+    },
+    "2642": {
+      "fill": "a-azure"
+    },
+    "2643": {
+      "fill": "a-indigo"
+    },
+    "2644": {
+      "fill": "a-violet"
+    },
+    "2645": {
+      "fill": "a-magenta"
+    },
+    "2647": {
+      "fill": "text-soft"
+    },
+    "2648": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2649": {
+      "fill": "text-faint"
+    },
+    "2651": {
+      "gap": "space-16"
+    },
+    "2652": {
+      "fill": "text-main"
+    },
+    "2653": {
+      "fill": "text-faint"
+    },
+    "2654": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2656": {
+      "fill": "text-main"
+    },
+    "2661": {
+      "fill": "text-faint"
+    },
+    "2662": {
+      "fill": "text-faint"
+    },
+    "2663": {
+      "fill": "text-faint"
+    },
+    "2664": {
+      "fill": "text-faint"
+    },
+    "2665": {
+      "fill": "text-faint"
+    },
+    "2666": {
+      "fill": "text-faint"
+    },
+    "2667": {
+      "fill": "text-faint"
+    },
+    "2669": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2670": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2671": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2672": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2673": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2674": {
+      "fill": "text-soft"
+    },
+    "2675": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2676": {
+      "fill": "text-soft"
+    },
+    "2677": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2678": {
+      "fill": "text-soft"
+    },
+    "2679": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2680": {
+      "fill": "text-soft"
+    },
+    "2681": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2682": {
+      "fill": "text-soft"
+    },
+    "2683": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2684": {
+      "fill": "text-soft"
+    },
+    "2685": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2686": {
+      "fill": "text-soft"
+    },
+    "2687": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2688": {
+      "fill": "text-soft"
+    },
+    "2689": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2690": {
+      "fill": "text-soft"
+    },
+    "2691": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2692": {
+      "fill": "text-soft"
+    },
+    "2693": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2694": {
+      "fill": "text-soft"
+    },
+    "2695": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2696": {
+      "fill": "text-soft"
+    },
+    "2697": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2698": {
+      "fill": "text-soft"
+    },
+    "2699": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2700": {
+      "fill": "text-soft"
+    },
+    "2701": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2702": {
+      "fill": "text-soft"
+    },
+    "2703": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2704": {
+      "fill": "text-soft"
+    },
+    "2705": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "r-control"
+    },
+    "2706": {
+      "fill": "on-accent"
+    },
+    "2707": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2708": {
+      "fill": "text-soft"
+    },
+    "2709": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2710": {
+      "fill": "text-soft"
+    },
+    "2711": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2712": {
+      "fill": "text-soft"
+    },
+    "2713": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2714": {
+      "fill": "text-soft"
+    },
+    "2715": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2716": {
+      "fill": "text-soft"
+    },
+    "2717": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2718": {
+      "fill": "text-soft"
+    },
+    "2719": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2720": {
+      "fill": "text-soft"
+    },
+    "2721": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2722": {
+      "fill": "text-soft"
+    },
+    "2723": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2724": {
+      "fill": "text-soft"
+    },
+    "2725": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2726": {
+      "fill": "text-soft"
+    },
+    "2727": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2728": {
+      "fill": "text-soft"
+    },
+    "2729": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2730": {
+      "fill": "text-soft"
+    },
+    "2731": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2732": {
+      "fill": "text-soft"
+    },
+    "2733": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2734": {
+      "fill": "text-soft"
+    },
+    "2735": {
+      "fill": "text-soft"
+    },
+    "2736": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2738": {
+      "fill": "text-main"
+    },
+    "2743": {
+      "fill": "text-faint"
+    },
+    "2744": {
+      "fill": "text-faint"
+    },
+    "2745": {
+      "fill": "text-faint"
+    },
+    "2746": {
+      "fill": "text-faint"
+    },
+    "2747": {
+      "fill": "text-faint"
+    },
+    "2748": {
+      "fill": "text-faint"
+    },
+    "2749": {
+      "fill": "text-faint"
+    },
+    "2751": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2752": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2753": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2754": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2755": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2756": {
+      "fill": "text-soft"
+    },
+    "2757": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2758": {
+      "fill": "text-soft"
+    },
+    "2759": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2760": {
+      "fill": "text-soft"
+    },
+    "2761": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2762": {
+      "fill": "text-soft"
+    },
+    "2763": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2764": {
+      "fill": "text-soft"
+    },
+    "2765": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2766": {
+      "fill": "text-soft"
+    },
+    "2767": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2768": {
+      "fill": "text-soft"
+    },
+    "2769": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2770": {
+      "fill": "text-soft"
+    },
+    "2771": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2772": {
+      "fill": "text-soft"
+    },
+    "2773": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2774": {
+      "fill": "text-soft"
+    },
+    "2775": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2776": {
+      "fill": "text-soft"
+    },
+    "2777": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2778": {
+      "fill": "text-soft"
+    },
+    "2779": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2780": {
+      "fill": "text-soft"
+    },
+    "2781": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2782": {
+      "fill": "text-soft"
+    },
+    "2783": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2784": {
+      "fill": "text-soft"
+    },
+    "2785": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2786": {
+      "fill": "text-soft"
+    },
+    "2787": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "r-control"
+    },
+    "2788": {
+      "fill": "on-accent"
+    },
+    "2789": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2790": {
+      "fill": "text-soft"
+    },
+    "2791": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2792": {
+      "fill": "text-soft"
+    },
+    "2793": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2794": {
+      "fill": "text-soft"
+    },
+    "2795": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2796": {
+      "fill": "text-soft"
+    },
+    "2797": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2798": {
+      "fill": "text-soft"
+    },
+    "2799": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2800": {
+      "fill": "text-soft"
+    },
+    "2801": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2802": {
+      "fill": "text-soft"
+    },
+    "2803": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2804": {
+      "fill": "text-soft"
+    },
+    "2805": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2806": {
+      "fill": "text-soft"
+    },
+    "2807": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2808": {
+      "fill": "text-soft"
+    },
+    "2809": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2810": {
+      "fill": "text-soft"
+    },
+    "2811": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2812": {
+      "fill": "text-soft"
+    },
+    "2813": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2814": {
+      "fill": "text-soft"
+    },
+    "2815": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2816": {
+      "fill": "text-soft"
+    },
+    "2817": {
+      "fill": "text-soft"
+    },
+    "2818": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2820": {
+      "fill": "text-main"
+    },
+    "2825": {
+      "fill": "text-faint"
+    },
+    "2826": {
+      "fill": "text-faint"
+    },
+    "2827": {
+      "fill": "text-faint"
+    },
+    "2828": {
+      "fill": "text-faint"
+    },
+    "2829": {
+      "fill": "text-faint"
+    },
+    "2830": {
+      "fill": "text-faint"
+    },
+    "2831": {
+      "fill": "text-faint"
+    },
+    "2833": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2834": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2835": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2836": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2837": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2838": {
+      "fill": "text-soft"
+    },
+    "2839": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2840": {
+      "fill": "text-soft"
+    },
+    "2841": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2842": {
+      "fill": "text-soft"
+    },
+    "2843": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2844": {
+      "fill": "text-soft"
+    },
+    "2845": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2846": {
+      "fill": "text-soft"
+    },
+    "2847": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2848": {
+      "fill": "text-soft"
+    },
+    "2849": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2850": {
+      "fill": "text-soft"
+    },
+    "2851": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2852": {
+      "fill": "text-soft"
+    },
+    "2853": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2854": {
+      "fill": "text-soft"
+    },
+    "2855": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2856": {
+      "fill": "text-soft"
+    },
+    "2857": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2858": {
+      "fill": "text-soft"
+    },
+    "2859": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2860": {
+      "fill": "text-soft"
+    },
+    "2861": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2862": {
+      "fill": "text-soft"
+    },
+    "2863": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2864": {
+      "fill": "text-soft"
+    },
+    "2865": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2866": {
+      "fill": "text-soft"
+    },
+    "2867": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2868": {
+      "fill": "text-soft"
+    },
+    "2869": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2870": {
+      "fill": "text-soft"
+    },
+    "2871": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2872": {
+      "fill": "text-soft"
+    },
+    "2873": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2874": {
+      "fill": "text-soft"
+    },
+    "2875": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2876": {
+      "fill": "text-soft"
+    },
+    "2877": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2878": {
+      "fill": "text-soft"
+    },
+    "2879": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2880": {
+      "fill": "text-soft"
+    },
+    "2881": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2882": {
+      "fill": "text-soft"
+    },
+    "2883": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2884": {
+      "fill": "text-soft"
+    },
+    "2885": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2886": {
+      "fill": "text-soft"
+    },
+    "2887": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2888": {
+      "fill": "text-soft"
+    },
+    "2889": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2890": {
+      "fill": "text-soft"
+    },
+    "2891": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2892": {
+      "fill": "text-soft"
+    },
+    "2893": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2894": {
+      "fill": "text-soft"
+    },
+    "2895": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2896": {
+      "fill": "text-soft"
+    },
+    "2897": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "2898": {
+      "fill": "text-soft"
+    },
+    "2899": {
+      "fill": "text-soft"
+    },
+    "2901": {
+      "gap": "space-16"
+    },
+    "2902": {
+      "fill": "text-main"
+    },
+    "2903": {
+      "fill": "text-faint"
+    },
+    "2904": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2906": {
+      "fill": "text-main"
+    },
+    "2911": {
+      "fill": "text-soft"
+    },
+    "2912": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2913": {
+      "fill": "text-faint"
+    },
+    "2914": {
+      "fill": "text-faint"
+    },
+    "2915": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2917": {
+      "fill": "text-main"
+    },
+    "2922": {
+      "fill": "text-soft"
+    },
+    "2923": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2924": {
+      "fill": "text-faint"
+    },
+    "2925": {
+      "fill": "text-faint"
+    },
+    "2926": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2928": {
+      "fill": "text-main"
+    },
+    "2933": {
+      "fill": "text-soft"
+    },
+    "2934": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2935": {
+      "fill": "text-faint"
+    },
+    "2936": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "2943": {
+      "fill": "text-main"
+    },
+    "2944": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "2951": {
+      "fill": "text-main"
+    },
+    "2952": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "2954": {
+      "fill": "text-main"
+    },
+    "2959": {
+      "fill": "text-soft"
+    },
+    "2960": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "2961": {
+      "fill": "text-faint"
+    },
+    "2962": {
+      "fill": "text-faint"
+    },
+    "2964": {
+      "gap": "space-16"
+    },
+    "2965": {
+      "fill": "text-main"
+    },
+    "2966": {
+      "fill": "text-faint"
+    },
+    "2967": {
+      "fill": "panel-bg",
+      "cornerRadius": "panel-radius"
+    },
+    "2969": {
+      "fill": "text-main"
+    },
+    "2973": {
+      "fill": "panel-body-bg",
+      "cornerRadius": "panel-radius"
+    },
+    "2974": {
+      "fill": "text-main"
+    },
+    "2975": {
+      "fill": "text-soft"
+    },
+    "2976": {
+      "fill": "panel-bg",
+      "cornerRadius": "panel-radius"
+    },
+    "2978": {
+      "fill": "text-main"
+    },
+    "2982": {
+      "fill": "panel-body-bg",
+      "cornerRadius": "panel-radius"
+    },
+    "2983": {
+      "fill": "text-main"
+    },
+    "2984": {
+      "fill": "text-soft"
+    },
+    "2985": {
+      "fill": "panel-bg",
+      "cornerRadius": "panel-radius"
+    },
+    "2987": {
+      "fill": "text-main"
+    },
+    "2991": {
+      "fill": "panel-body-bg",
+      "cornerRadius": "panel-radius"
+    },
+    "2992": {
+      "fill": "text-main"
+    },
+    "2993": {
+      "fill": "text-soft"
+    },
+    "2995": {
+      "gap": "space-16"
+    },
+    "2996": {
+      "fill": "text-main"
+    },
+    "2997": {
+      "fill": "text-faint"
+    },
+    "2998": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3000": {
+      "fill": "text-main"
+    },
+    "3004": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "3005": {
+      "fill": "text-soft"
+    },
+    "3006": {
+      "gap": "space-16",
+      "fill": "active-wash",
+      "cornerRadius": "r-control"
+    },
+    "3007": {
+      "fill": "accent-ink"
+    },
+    "3008": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "3009": {
+      "fill": "text-soft"
+    },
+    "3010": {
+      "gap": "space-16",
+      "cornerRadius": "r-control"
+    },
+    "3011": {
+      "fill": "text-soft"
+    },
+    "3012": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3014": {
+      "fill": "text-main"
+    },
+    "3018": {
+      "fill": "text-faint"
+    },
+    "3020": {
+      "gap": "space-16"
+    },
+    "3021": {
+      "fill": "text-main"
+    },
+    "3022": {
+      "fill": "text-faint"
+    },
+    "3023": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3025": {
+      "fill": "text-main"
+    },
+    "3030": {
+      "fill": "text-soft"
+    },
+    "3031": {
+      "fill": "text-faint"
+    },
+    "3033": {
+      "fill": "text-soft"
+    },
+    "3034": {
+      "fill": "text-faint"
+    },
+    "3036": {
+      "fill": "text-soft"
+    },
+    "3037": {
+      "fill": "text-faint"
+    },
+    "3039": {
+      "fill": "text-soft"
+    },
+    "3040": {
+      "fill": "text-faint"
+    },
+    "3041": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3043": {
+      "fill": "text-main"
+    },
+    "3048": {
+      "fill": "text-soft"
+    },
+    "3049": {
+      "fill": "text-faint"
+    },
+    "3051": {
+      "fill": "text-soft"
+    },
+    "3052": {
+      "fill": "text-faint"
+    },
+    "3054": {
+      "fill": "text-soft"
+    },
+    "3055": {
+      "fill": "text-faint"
+    },
+    "3057": {
+      "fill": "text-soft"
+    },
+    "3058": {
+      "fill": "text-faint"
+    },
+    "3060": {
+      "gap": "space-16"
+    },
+    "3061": {
+      "fill": "text-main"
+    },
+    "3062": {
+      "fill": "text-faint"
+    },
+    "3063": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3065": {
+      "fill": "text-main"
+    },
+    "3069": {
+      "fill": "text-main"
+    },
+    "3070": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "3078": {
+      "fill": "text-soft"
+    },
+    "3079": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "3087": {
+      "fill": "text-soft"
+    },
+    "3088": {
+      "fill": "text-faint"
+    },
+    "3089": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3091": {
+      "fill": "text-main"
+    },
+    "3095": {
+      "fill": "text-main"
+    },
+    "3096": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "3104": {
+      "fill": "text-soft"
+    },
+    "3105": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "3113": {
+      "fill": "text-soft"
+    },
+    "3114": {
+      "fill": "text-faint"
+    },
+    "3115": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3117": {
+      "fill": "text-main"
+    },
+    "3121": {
+      "fill": "text-main"
+    },
+    "3122": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "3130": {
+      "fill": "text-soft"
+    },
+    "3131": {
+      "fill": "node-well-bg",
+      "cornerRadius": "r-control"
+    },
+    "3139": {
+      "fill": "text-soft"
+    },
+    "3140": {
+      "fill": "text-faint"
+    },
+    "3143": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "3144": {
+      "fill": "text-main"
+    },
+    "3145": {
+      "fill": "text-faint"
+    },
+    "3146": {
+      "gap": "space-16"
+    },
+    "3147": {
+      "fill": "text-main"
+    },
+    "3148": {
+      "fill": "text-faint"
+    },
+    "3149": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3151": {
+      "fill": "text-main"
+    },
+    "3155": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3179": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3181": {
+      "fill": "text-main"
+    },
+    "3185": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3203": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3205": {
+      "fill": "text-main"
+    },
+    "3209": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3233": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3235": {
+      "fill": "text-main"
+    },
+    "3241": {
+      "fill": "text-soft"
+    },
+    "3242": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3244": {
+      "fill": "text-main"
+    },
+    "3252": {
+      "fill": "text-soft"
+    },
+    "3254": {
+      "gap": "space-16"
+    },
+    "3255": {
+      "fill": "text-main"
+    },
+    "3256": {
+      "fill": "text-faint"
+    },
+    "3257": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3258": {
+      "fill": "text-soft"
+    },
+    "3260": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3265": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3270": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3275": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3276": {
+      "fill": "text-soft"
+    },
+    "3278": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3283": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3288": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3293": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3294": {
+      "fill": "text-soft"
+    },
+    "3296": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3301": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3306": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3311": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3312": {
+      "fill": "text-soft"
+    },
+    "3314": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3319": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3324": {
+      "gap": "space-16",
+      "fill": "media-plate",
+      "cornerRadius": "media-radius"
+    },
+    "3330": {
+      "gap": "space-16"
+    },
+    "3331": {
+      "fill": "text-main"
+    },
+    "3332": {
+      "fill": "text-faint"
+    },
+    "3333": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3334": {
+      "fill": "text-main"
+    },
+    "3336": {
+      "fill": "text-soft"
+    },
+    "3337": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3338": {
+      "fill": "text-faint"
+    },
+    "3340": {
+      "fill": "text-soft"
+    },
+    "3341": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3342": {
+      "fill": "text-faint"
+    },
+    "3343": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3344": {
+      "fill": "on-accent"
+    },
+    "3345": {
+      "fill": "text-faint"
+    },
+    "3346": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3347": {
+      "fill": "text-main"
+    },
+    "3349": {
+      "fill": "text-soft"
+    },
+    "3350": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3351": {
+      "fill": "text-faint"
+    },
+    "3353": {
+      "fill": "text-soft"
+    },
+    "3354": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3355": {
+      "fill": "text-faint"
+    },
+    "3357": {
+      "fill": "text-soft"
+    },
+    "3358": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3359": {
+      "fill": "text-faint"
+    },
+    "3360": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3361": {
+      "fill": "on-accent"
+    },
+    "3362": {
+      "fill": "text-faint"
+    },
+    "3363": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3364": {
+      "fill": "text-main"
+    },
+    "3366": {
+      "fill": "text-soft"
+    },
+    "3367": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3368": {
+      "fill": "text-faint"
+    },
+    "3370": {
+      "fill": "text-soft"
+    },
+    "3371": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3372": {
+      "fill": "text-faint"
+    },
+    "3373": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3374": {
+      "fill": "on-accent"
+    },
+    "3375": {
+      "fill": "text-faint"
+    },
+    "3376": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3377": {
+      "fill": "text-main"
+    },
+    "3379": {
+      "fill": "text-soft"
+    },
+    "3380": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3381": {
+      "fill": "text-faint"
+    },
+    "3383": {
+      "fill": "text-soft"
+    },
+    "3384": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3385": {
+      "fill": "text-faint"
+    },
+    "3386": {
+      "fill": "danger"
+    },
+    "3387": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3388": {
+      "fill": "on-accent"
+    },
+    "3389": {
+      "fill": "text-faint"
+    },
+    "3391": {
+      "gap": "space-16"
+    },
+    "3392": {
+      "fill": "text-main"
+    },
+    "3393": {
+      "fill": "text-faint"
+    },
+    "3394": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3395": {
+      "fill": "text-main"
+    },
+    "3397": {
+      "fill": "text-soft"
+    },
+    "3398": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3399": {
+      "fill": "text-faint"
+    },
+    "3400": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3401": {
+      "fill": "on-accent"
+    },
+    "3402": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3403": {
+      "fill": "text-main"
+    },
+    "3404": {
+      "fill": "text-soft"
+    },
+    "3405": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3406": {
+      "fill": "on-accent"
+    },
+    "3407": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "3408": {
+      "fill": "text-main"
+    },
+    "3409": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3410": {
+      "fill": "text-main"
+    },
+    "3412": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "3413": {
+      "fill": "text-main"
+    },
+    "3414": {
+      "gap": "space-16",
+      "fill": "bg-raised",
+      "cornerRadius": "btn-radius"
+    },
+    "3415": {
+      "fill": "text-main"
+    },
+    "3416": {
+      "fill": "text-faint"
+    },
+    "3417": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3418": {
+      "fill": "text-main"
+    },
+    "3419": {
+      "fill": "text-soft"
+    },
+    "3420": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3421": {
+      "fill": "on-accent"
+    },
+    "3423": {
+      "gap": "space-16"
+    },
+    "3424": {
+      "fill": "text-main"
+    },
+    "3425": {
+      "fill": "text-faint"
+    },
+    "3426": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3434": {
+      "fill": "text-main"
+    },
+    "3435": {
+      "fill": "text-soft"
+    },
+    "3436": {
+      "fill": "text-faint"
+    },
+    "3437": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3445": {
+      "fill": "text-main"
+    },
+    "3446": {
+      "fill": "text-soft"
+    },
+    "3447": {
+      "fill": "text-faint"
+    },
+    "3448": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control",
+      "stroke": "accent"
+    },
+    "3456": {
+      "fill": "text-main"
+    },
+    "3457": {
+      "fill": "text-soft"
+    },
+    "3458": {
+      "fill": "text-faint"
+    },
+    "3460": {
+      "gap": "space-16"
+    },
+    "3461": {
+      "fill": "text-main"
+    },
+    "3462": {
+      "fill": "text-faint"
+    },
+    "3463": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3465": {
+      "fill": "text-main"
+    },
+    "3469": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3475": {
+      "fill": "text-main"
+    },
+    "3476": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3482": {
+      "fill": "text-main"
+    },
+    "3483": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3489": {
+      "fill": "text-main"
+    },
+    "3490": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3492": {
+      "fill": "text-main"
+    },
+    "3496": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3503": {
+      "fill": "text-main"
+    },
+    "3504": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3511": {
+      "fill": "text-main"
+    },
+    "3512": {
+      "fill": "hover-wash",
+      "cornerRadius": "r-control"
+    },
+    "3519": {
+      "fill": "text-main"
+    },
+    "3520": {
+      "fill": "bg-node",
+      "cornerRadius": "r-control"
+    },
+    "3522": {
+      "fill": "text-main"
+    },
+    "3526": {
+      "fill": "text-faint"
+    },
+    "3529": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "3530": {
+      "fill": "text-main"
+    },
+    "3531": {
+      "fill": "text-faint"
+    },
+    "3532": {
+      "fill": "shell-bg",
+      "cornerRadius": "shell-radius"
+    },
+    "3534": {
+      "fill": "accent"
+    },
+    "3556": {
+      "fill": "canvas-bg",
+      "cornerRadius": "shell-radius"
+    },
+    "3604": {
+      "gap": "space-16"
+    },
+    "3626": {
+      "fill": "shell-bg",
+      "cornerRadius": "shell-radius"
+    },
+    "3628": {
+      "fill": "accent"
+    },
+    "3650": {
+      "fill": "canvas-bg",
+      "cornerRadius": "shell-radius"
+    },
+    "3698": {
+      "gap": "space-16"
+    },
+    "3720": {
+      "gap": "space-16"
+    },
+    "3721": {
+      "fill": "text-main"
+    },
+    "3722": {
+      "fill": "text-faint"
+    },
+    "3723": {
+      "fill": "bg-node",
+      "cornerRadius": "r-panel"
+    },
+    "3724": {
+      "fill": "text-main"
+    },
+    "3726": {
+      "fill": "text-soft"
+    },
+    "3727": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3728": {
+      "fill": "text-faint"
+    },
+    "3730": {
+      "fill": "text-soft"
+    },
+    "3731": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3732": {
+      "fill": "text-faint"
+    },
+    "3738": {
+      "gap": "space-16"
+    },
+    "3739": {
+      "fill": "text-main"
+    },
+    "3740": {
+      "fill": "text-faint"
+    },
+    "3741": {
+      "fill": "bg-workspace",
+      "cornerRadius": "r-panel"
+    },
+    "3742": {
+      "fill": "accent"
+    },
+    "3743": {
+      "fill": "text-main"
+    },
+    "3745": {
+      "fill": "text-soft"
+    },
+    "3746": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3747": {
+      "fill": "text-faint"
+    },
+    "3749": {
+      "fill": "text-soft"
+    },
+    "3750": {
+      "gap": "space-16",
+      "fill": "input-bg",
+      "cornerRadius": "input-radius",
+      "stroke": "input-border"
+    },
+    "3751": {
+      "fill": "text-faint"
+    },
+    "3752": {
+      "gap": "space-16",
+      "fill": "accent",
+      "cornerRadius": "btn-radius"
+    },
+    "3753": {
+      "fill": "on-accent"
+    },
+    "3754": {
+      "fill": "text-faint"
+    },
+    "3756": {
+      "gap": "space-32",
+      "padding": "space-48",
+      "fill": "bg-frame",
+      "cornerRadius": "r-lg"
+    },
+    "3757": {
+      "fill": "text-main"
+    },
+    "3758": {
+      "fill": "text-faint"
+    },
+    "3759": {
+      "fill": "text-main"
+    },
+    "3760": {
+      "fill": "text-soft"
+    },
+    "3761": {
+      "gap": "space-16"
+    },
+    "3762": {
+      "fill": "text-main"
+    },
+    "3763": {
+      "fill": "text-faint"
+    },
+    "3764": {
+      "fill": "text-soft"
+    },
+    "3765": {
+      "gap": "space-16"
+    },
+    "3766": {
+      "fill": "text-main"
+    },
+    "3767": {
+      "fill": "text-faint"
+    },
+    "3768": {
+      "fill": "text-soft"
+    },
+    "3769": {
+      "gap": "space-16"
+    },
+    "3770": {
+      "fill": "text-main"
+    },
+    "3771": {
+      "fill": "text-faint"
+    },
+    "3772": {
+      "fill": "text-soft"
+    },
+    "3773": {
+      "fill": "text-soft"
+    },
+    "3774": {
+      "fill": "text-soft"
+    },
+    "3775": {
+      "fill": "text-soft"
+    },
+    "3776": {
+      "fill": "text-soft"
+    },
+    "3777": {
+      "fill": "text-soft"
+    },
+    "3778": {
+      "fill": "text-soft"
+    },
+    "3779": {
+      "fill": "text-soft"
+    },
+    "3780": {
+      "fill": "text-soft"
+    },
+    "3781": {
+      "fill": "text-soft"
+    },
+    "3782": {
+      "gap": "space-16"
+    },
+    "3783": {
+      "fill": "text-main"
+    },
+    "3784": {
+      "fill": "text-faint"
+    },
+    "3786": {
+      "fill": "accent"
+    },
+    "3788": {
+      "fill": "text-main"
+    },
+    "3789": {
+      "fill": "text-faint"
+    },
+    "3791": {
+      "fill": "accent"
+    },
+    "3793": {
+      "fill": "text-main"
+    },
+    "3794": {
+      "fill": "text-faint"
+    },
+    "3796": {
+      "fill": "accent"
+    },
+    "3798": {
+      "fill": "text-main"
+    },
+    "3799": {
+      "fill": "text-faint"
+    },
+    "3801": {
+      "fill": "accent"
+    },
+    "3803": {
+      "fill": "text-main"
+    },
+    "3804": {
+      "fill": "text-faint"
+    },
+    "3806": {
+      "fill": "accent"
+    },
+    "3808": {
+      "fill": "text-main"
+    },
+    "3809": {
+      "fill": "text-faint"
+    },
+    "3811": {
+      "fill": "accent"
+    },
+    "3813": {
+      "fill": "text-main"
+    },
+    "3814": {
+      "fill": "text-faint"
+    },
+    "3816": {
+      "fill": "accent"
+    },
+    "3818": {
+      "fill": "text-main"
+    },
+    "3819": {
+      "fill": "text-faint"
+    },
+    "3821": {
+      "fill": "accent"
+    },
+    "3823": {
+      "fill": "text-main"
+    },
+    "3824": {
+      "fill": "text-faint"
+    },
+    "3826": {
+      "fill": "accent"
+    },
+    "3828": {
+      "fill": "text-main"
+    },
+    "3829": {
+      "fill": "text-faint"
+    },
+    "3831": {
+      "fill": "accent"
+    },
+    "3833": {
+      "fill": "text-main"
+    },
+    "3834": {
+      "fill": "text-faint"
+    },
+    "3836": {
+      "fill": "accent"
+    },
+    "3838": {
+      "fill": "text-main"
+    },
+    "3839": {
+      "fill": "text-faint"
+    },
+    "3841": {
+      "fill": "accent"
+    },
+    "3843": {
+      "fill": "text-main"
+    },
+    "3844": {
+      "fill": "text-faint"
+    },
+    "3846": {
+      "fill": "accent"
+    },
+    "3848": {
+      "fill": "text-main"
+    },
+    "3849": {
+      "fill": "text-faint"
+    },
+    "3850": {
+      "gap": "space-16"
+    },
+    "3851": {
+      "fill": "text-main"
+    },
+    "3852": {
+      "fill": "text-faint"
+    },
+    "3853": {
+      "fill": "text-soft"
+    },
+    "3854": {
+      "fill": "text-soft"
+    },
+    "3855": {
+      "fill": "text-soft"
+    },
+    "3856": {
+      "fill": "text-soft"
+    },
+    "3857": {
+      "fill": "text-soft"
+    },
+    "3858": {
+      "fill": "text-soft"
+    },
+    "3859": {
+      "fill": "text-soft"
+    },
+    "3860": {
+      "fill": "text-soft"
+    },
+    "3861": {
+      "fill": "text-soft"
+    },
+    "3862": {
+      "fill": "text-soft"
+    },
+    "3863": {
+      "fill": "text-soft"
+    },
+    "3864": {
+      "fill": "text-soft"
+    },
+    "3865": {
+      "fill": "text-soft"
+    },
+    "3866": {
+      "fill": "text-soft"
+    },
+    "3867": {
+      "fill": "text-soft"
+    },
+    "3868": {
+      "fill": "text-soft"
+    },
+    "3869": {
+      "fill": "text-soft"
+    },
+    "3870": {
+      "fill": "text-soft"
+    },
+    "3871": {
+      "fill": "text-soft"
+    },
+    "3872": {
+      "fill": "text-soft"
+    },
+    "3873": {
+      "fill": "text-soft"
+    },
+    "3874": {
+      "fill": "text-soft"
+    },
+    "3875": {
+      "fill": "text-soft"
+    },
+    "3876": {
+      "fill": "text-soft"
+    },
+    "3877": {
+      "fill": "text-soft"
+    },
+    "3878": {
+      "fill": "text-soft"
+    },
+    "3879": {
+      "fill": "text-soft"
+    }
+  },
+  "fonts": {
+    "requested": "Outfit",
+    "available": false,
+    "fallback": "Renderer uses its font fallback until Outfit is installed"
+  },
+  "gaps": [
+    [
+      "P0",
+      "Outfit availability",
+      "Outfit is named in every applicable text style but is not installed in FigCraft’s current font inventory. Previews use the renderer fallback; install Outfit before final typography sign-off."
+    ],
+    [
+      "P0",
+      "Extract form primitives",
+      "Input, Checkbox, Radio, Switch, Chip, MenuItem, Dialog and Feedback are native design contracts; create shared React APIs and migrate feature-local markup."
+    ],
+    [
+      "P0",
+      "Keyboard and focus",
+      "Verify menu roving focus, modal focus traps/restoration, Escape, disabled/loading announcements and icon-only accessible names in the real application."
+    ],
+    [
+      "P0",
+      "Paper text contrast",
+      "Audit text-faint (#888374 on Paper) and coral as small text. Preserve source values here; add a text-safe semantic role if contrast fails."
+    ],
+    [
+      "P1",
+      "Card size reconciliation",
+      "layout.ts uses 96px icon sizing; BottomMenu creates icon/folder at 120px. Choose one explicit contract before changing the app."
+    ],
+    [
+      "P1",
+      "Replace local literals",
+      "The CSS inventory records local geometry and color literals per file. Source palette files intentionally contain literals; prioritize repeated feature-level values."
+    ],
+    [
+      "P1",
+      "Consolidate type roles",
+      "The editor ladder is tokenized; feature-local 0.64/0.66/0.69/0.7rem labels still need semantic roles and minimum readability decisions."
+    ],
+    [
+      "P1",
+      "Remaining specialized details",
+      "Picker, viewer, search, outline, chunking, auth, profile and home shells are now in the library. Continuous color picking, emoji content, media cropping, PDF page contents and link/embed settings still need detailed content/interaction contracts."
+    ],
+    [
+      "P1",
+      "Dynamic media and intelligent UI",
+      "Generated HTML, charts, maps, 3D engines and embeds use a native design shell here. Their runtime internals and data states need separate contracts."
+    ],
+    [
+      "P1",
+      "Responsive and touch",
+      "Define compact panel behavior, minimum touch targets, toolbar overflow, long breadcrumb collapse and long localized text. Review at narrow widths."
+    ],
+    [
+      "P1",
+      "Motion and prototypes",
+      "Hover, pressed, loading and streaming are static variants. Wire transitions, tab cursor behavior, reduce-motion and interactive prototype flows separately."
+    ],
+    [
+      "P2",
+      "Governance and adoption",
+      "Assign component owners, changelog/version policy, visual regression checks, a11y checks and an adoption checklist per feature."
+    ],
+    [
+      "P2",
+      "Govern the local library",
+      "The local reusable library is published in this file. Decide ownership and version updates before connecting other production files."
+    ]
+  ]
+}

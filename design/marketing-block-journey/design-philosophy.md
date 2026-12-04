@@ -1,0 +1,9 @@
+# Quiet Formation
+
+Space gives a thought permission to begin. A wide charcoal field holds a small, legible mark; generous emptiness makes that mark worth following. Forms gather through alignment and proximity, with meticulously crafted spacing that lets relationships become visible before words explain them. Each element should feel placed by hand, with the patient precision of a carefully composed page.
+
+Material is calm and exact: a `#101010` ground, `#202020` surfaces, soft light text, and a controlled coral `#ff5040` signal. Coral tracks identity and action rather than bathing every surface in color. This language comes from the app’s established [Charcoal & Signal design system](C:/Users/Wajih%20souissi/.gemini/antigravity-ide/scratch/infonote/src/styles/design-system.css:6); the small differences between background, border, and surface deserve painstaking attention. Illustration adds a human trace without introducing a separate visual world.
+
+Scale creates anticipation; stillness creates understanding. A modest shape can grow into a containing surface, then disclose an interior whose order was already latent in its parts. Movement follows a perceptible cause, resolves cleanly, and leaves time to look. The finish should reflect deep craft in every transition: consistent anchors, readable edges, and exact continuity of content make transformation feel inevitable.
+
+Outfit lettering provides a direct, warm voice. Words appear as short invitations and useful labels, leaving form and composition to carry most of the meaning. Hierarchy is clear enough to read at a glance; small controls stay subordinate to the central object. The final refinement removes competition, calibrates contrast, and perfects breathing room until the whole composition feels effortless. Current naming follows [the app’s “chnk it” wordmark](C:/Users/Wajih%20souissi/.gemini/antigravity-ide/scratch/infonote/src/features/landing/LandingPage.tsx:258).

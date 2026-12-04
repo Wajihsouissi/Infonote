@@ -1,0 +1,80 @@
+.pricing-section { border-top:1px solid var(--line);scroll-margin-top:30px; }
+.pricing-heading { display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:42px; }
+.pricing-heading h2 { margin:0;color:var(--text-main); }
+.pricing-heading>p { max-width:330px;margin:0 0 5px; }
+.pricing-grid { display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:stretch; }
+.pricing-section .feature-ghost-sheen { animation:none; }
+.pricing-card-content { position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:34px 36px; }
+
+/* Free plan */
+.pricing-plan.feature-card { min-height:590px;background:radial-gradient(ellipse at 0 0,rgb(from var(--site-tone-rose) r g b / .07),transparent 60%),radial-gradient(ellipse at 20% 100%,var(--accent-dim),transparent 55%),linear-gradient(155deg,rgb(from var(--text-main) r g b / .04),transparent 42%),var(--bg-frame); }
+.pricing-plan-top { display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%; }
+.pricing-brand { display:flex;align-items:center;gap:11px;color:var(--text-main);font-size:1.12rem;font-weight:600; }
+.pricing-brand>span { display:grid;place-items:center;width:34px;height:34px;border-radius:11px;corner-shape:squircle;background:var(--accent);color:var(--on-accent); }
+.pricing-badge { display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgb(from var(--text-main) r g b / .03);color:var(--site-text-secondary);font-size:.76rem;font-weight:500;white-space:nowrap; }
+.pricing-badge>span { width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-dim); }
+.pricing-price { display:flex;align-items:flex-end;gap:18px;margin:44px 0 0; }
+.pricing-amount-value { color:var(--text-main);font-size:clamp(4.6rem,8vw,6.6rem);font-weight:600;line-height:.8;letter-spacing:-.06em; }
+.pricing-price-terms { display:flex;flex-direction:column;gap:5px;padding-bottom:4px; }
+.pricing-price-terms strong { color:var(--accent-ink);font-size:1.4rem;font-weight:600;line-height:1;letter-spacing:-.02em; }
+.pricing-price-terms small { color:var(--site-text-muted);font-size:.82rem;line-height:1.4; }
+.pricing-plan h3 { margin:34px 0 24px;color:var(--text-main); }
+.pricing-included { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;width:100%;margin:0 0 36px;padding:0;list-style:none; }
+.pricing-included li { display:flex;align-items:center;gap:12px;color:var(--site-text-secondary);font-size:.88rem;line-height:1.4; }
+.pricing-feature-icon { display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid color-mix(in srgb,var(--pricing-tone) 26%,transparent);border-radius:10px;corner-shape:squircle;background:color-mix(in srgb,var(--pricing-tone) 13%,transparent);color:var(--pricing-tone); }
+.pricing-plan-action { display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:auto; }
+.pricing-plan-action>span { color:var(--site-text-muted);font-size:.82rem; }
+.pricing-plan .feature-ghost-backdrop { top:auto;right:-80px;bottom:-60px;width:400px;height:400px;opacity:.2;transform:rotate(-12deg);mask-image:linear-gradient(140deg,transparent 4%,#000 44%,#000 70%,transparent); }
+
+/* Donation box */
+.pricing-donate.feature-card { background:radial-gradient(ellipse at 100% 0,rgb(from var(--site-tone-rose) r g b / .06),transparent 60%),linear-gradient(155deg,rgb(from var(--text-main) r g b / .04),transparent 42%),var(--bg-frame); }
+.pricing-donate-top { display:flex;align-items:center;gap:12px; }
+.pricing-donate-icon { display:grid;place-items:center;width:46px;height:46px;border-radius:15px;corner-shape:squircle;background:rgb(from var(--site-tone-rose) r g b / .1);color:var(--site-tone-rose); }
+.pricing-optional { color:var(--site-text-muted);font-size:.78rem;font-weight:500; }
+.pricing-donate h3 { margin:26px 0 12px;color:var(--text-main);font-size:clamp(1.6rem,2.3vw,2.05rem);font-weight:600;line-height:1.15;letter-spacing:-.025em; }
+.pricing-donate-intro { max-width:360px;margin:0 0 26px;color:var(--text-soft);font-size:.92rem;line-height:1.6;text-wrap:pretty; }
+.pricing-amounts { width:100%;min-width:0;margin:0;padding:0;border:0; }
+.pricing-amounts legend,.pricing-custom-label { display:block;margin-bottom:9px;padding:0;color:var(--site-text-muted);font-size:.76rem;font-weight:500; }
+.pricing-amount-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
+.pricing-amount { position:relative;display:grid;cursor:pointer; }
+.pricing-amount input { position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer; }
+.pricing-amount span,.pricing-custom-field { border:1px solid rgb(from var(--text-main) r g b / .1);border-radius:14px;corner-shape:squircle;background:rgb(from var(--text-main) r g b / .03);transition:border-color 160ms ease,background-color 160ms ease,color 160ms ease,box-shadow 160ms ease; }
+.pricing-amount span { display:grid;place-items:center;min-height:56px;color:var(--site-text-secondary);font-size:1.1rem;font-weight:500;letter-spacing:-.01em;pointer-events:none; }
+.pricing-amount:hover span { border-color:rgb(from var(--text-main) r g b / .2);color:var(--text-main); }
+.pricing-amount input:checked+span { border-color:rgb(from var(--site-tone-rose) r g b / .55);background:rgb(from var(--site-tone-rose) r g b / .12);color:var(--text-main); }
+.pricing-amount input:focus-visible+span { outline:2px solid var(--site-tone-rose);outline-offset:3px; }
+.pricing-custom { display:block;width:100%;margin-top:18px; }
+.pricing-custom-field { display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px; }
+.pricing-custom-field>span { color:var(--site-text-muted);font-size:1.05rem;font-weight:500; }
+.pricing-custom-field input { flex:1;min-width:0;height:50px;padding:0;border:0;outline:0;background:none;color:var(--text-main);font:inherit;font-size:1rem; }
+.pricing-custom-field input::placeholder { color:var(--site-text-muted);opacity:1; }
+.pricing-custom-field:hover { border-color:rgb(from var(--text-main) r g b / .2); }
+.pricing-custom[data-active=true] .pricing-custom-field { border-color:rgb(from var(--site-tone-rose) r g b / .55);background:rgb(from var(--site-tone-rose) r g b / .08); }
+.pricing-custom[data-active=true] .pricing-custom-field>span { color:var(--text-main); }
+.pricing-custom-field:focus-within { border-color:rgb(from var(--site-tone-rose) r g b / .55);box-shadow:0 0 0 3px rgb(from var(--site-tone-rose) r g b / .14); }
+.pricing-custom[data-invalid=true] .pricing-custom-field { border-color:rgb(from var(--danger) r g b / .6);box-shadow:none; }
+.pricing-custom-hint { min-height:1.4em;margin:7px 0 18px;color:var(--danger);font-size:.76rem;line-height:1.4; }
+.pricing-donate-button { margin-top:auto; }
+.pricing-donate-note { width:100%;margin:12px 0 0;color:var(--site-text-muted);font-size:.76rem;line-height:1.45;text-align:center; }
+.pricing-donate .feature-ghost-backdrop { top:-58px;right:-46px;width:250px;height:250px;opacity:.15;transform:rotate(12deg);mask-image:linear-gradient(210deg,#000 20%,#000 45%,transparent 85%); }
+
+@media(max-width:1000px) {
+  .pricing-heading>p { max-width:300px;font-size:.92rem; }
+  .pricing-grid { grid-template-columns:1fr;gap:14px; }
+  .pricing-plan.feature-card { min-height:0; }
+  .pricing-card-content { padding:30px; }
+  .pricing-donate-button { margin-top:4px; }
+}
+@media(max-width:740px) {
+  .pricing-heading { display:block;margin-bottom:28px; }.pricing-heading>p { max-width:420px;margin:20px 0 0; }
+}
+@media(max-width:560px) {
+  .pricing-card-content { padding:26px 24px; }
+  .pricing-plan-top { flex-wrap:wrap; }
+  .pricing-price { margin-top:36px;gap:14px; }.pricing-amount-value { font-size:4.4rem; }
+  .pricing-included { grid-template-columns:1fr;gap:13px; }
+  .pricing-plan-action { flex-direction:column;align-items:flex-start; }
+  .pricing-plan .feature-ghost-backdrop { right:-90px;bottom:-90px;width:320px;height:320px; }
+}
+@media(max-width:360px) { .pricing-amount-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { .pricing-amount span,.pricing-custom-field { transition-duration:0ms; } }

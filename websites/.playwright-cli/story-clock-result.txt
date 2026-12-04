@@ -1,0 +1,16 @@
+### Result
+[{"wall":173363,"animations":[{"name":"storyZettelExtract","time":266.4139999527322,"start":173095.65200004727,"timeline":173362.066,"state":"running"}],"css":"running","visible":true,"rect":{"x":779.0294799804688,"y":534.697998046875,"width":248.85548400878906,"height":90.10623168945312,"top":534.697998046875,"right":1027.8849639892578,"bottom":624.8042297363281,"left":779.0294799804688}},{"wall":173918.70000004768,"animations":[{"name":"storyZettelExtract","time":816.3479999527397,"start":173095.65200004727,"timeline":173912,"state":"running"}],"css":"running","visible":true,"rect":{"x":779.0294799804688,"y":534.2355346679688,"width":248.85548400878906,"height":90.10619354248047,"top":534.2355346679688,"right":1027.8849639892578,"bottom":624.3417282104492,"left":779.0294799804688}},{"wall":174485.20000004768,"animations":[{"name":"storyZettelExtract","time":1374.547999952739,"start":173095.65200004727,"timeline":174470.2,"state":"running"}],"css":"running","visible":true,"rect":{"x":779.0294799804688,"y":534.2355346679688,"width":248.85548400878906,"height":90.10619354248047,"top":534.2355346679688,"right":1027.8849639892578,"bottom":624.3417282104492,"left":779.0294799804688}},{"wall":175018.5,"animations":[{"name":"storyZettelExtract","time":1916.1479999527273,"start":173095.65200004727,"timeline":175011.8,"state":"running"}],"css":"running","visible":true,"rect":{"x":779.0294799804688,"y":534.2355346679688,"width":248.85548400878906,"height":90.10619354248047,"top":534.2355346679688,"right":1027.8849639892578,"bottom":624.3417282104492,"left":779.0294799804688}},{"wall":175604.29999995232,"animations":[{"name":"storyZettelExtract","time":2508.3139999527475,"start":173095.65200004727,"timeline":175603.966,"state":"running"}],"css":"running","visible":true,"rect":{"x":868.3421020507812,"y":500.89215087890625,"width":248.85548400878906,"height":90.10619354248047,"top":500.89215087890625,"right":1117.1975860595703,"bottom":590.9983444213867,"left":868.3421020507812}}]
+### Ran Playwright code
+```js
+await (async page => {
+ await page.bringToFront();
+ await page.locator('.method-visual').nth(2).evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+ const samples=[];
+ for(let i=0;i<5;i++){
+   await page.waitForTimeout(500);
+   samples.push(await page.locator('.zettel-extracted-note').evaluate(el => ({wall:performance.now(),animations:el.getAnimations().map(a=>({name:a.animationName,time:a.currentTime,start:a.startTime,timeline:a.timeline.currentTime,state:a.playState})),css:getComputedStyle(el).animationPlayState,visible:el.closest('.method-visual').hasAttribute('data-in-view'),rect:el.getBoundingClientRect().toJSON()})));
+ }
+ return samples;
+}
+)(page);
+```

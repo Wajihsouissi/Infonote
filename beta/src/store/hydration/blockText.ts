@@ -21,7 +21,7 @@ export const HEADING_LEVEL: Record<string, number> = {
 };
 
 /** Visual / structural blocks that always become their own standalone node. */
-const STANDALONE_TYPES = new Set(['media', 'image', 'video', 'file', 'gallery', 'code', 'table']);
+const STANDALONE_TYPES = new Set(['media', 'image', 'video', 'file', 'gallery', 'code', 'table', 'intelligent-ui']);
 
 /** List-family blocks that chain together into a single node (preserving order
  *  and native numbering — no destructive flattening). */
@@ -43,6 +43,7 @@ export type Category = 'heading' | 'standalone' | 'list' | 'divider' | 'text';
  */
 export function isCanvasHydratableBlock(block: Block): boolean {
     if (block.type === 'divider') return false;
+    if (block.type === 'intelligent-ui') return true;
 
     const hasText = (value: unknown): boolean =>
         typeof value === 'string' && value.trim().replace(/[\n\u200B\u00A0\u200C\uFEFF]/g, '').length > 0;

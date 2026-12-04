@@ -3,6 +3,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { intelligentUILibraries } from './scripts/intelligent-ui-libraries'
 
 // The beta runs beside the full app: the full app keeps 5173, the beta owns
 // 5174. strictPort makes a clash an error instead of a silent port hop, so
@@ -62,8 +63,8 @@ type AiAccess =
  * does, and this file stays a router.
  *
  * The only thing dev decides for itself is who may call: with
- * VITE_AI_ALLOW_ANONYMOUS the request is let through without a session, because
- * sign-in does not exist in the beta yet. That decision is made HERE and passed
+ * VITE_AI_ALLOW_ANONYMOUS the request is let through without a session for
+ * local provider testing. That decision is made HERE and passed
  * to the handler — api/_lib/aiGuard.js never learns the flag exists, so the
  * rule protecting the deployed endpoint has exactly one form.
  */
@@ -125,7 +126,15 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, env)
 
   return {
-    plugins: [react(), aiDevRoutes(env), solarIconFiles()],
+    // The beta inherits root .env files on the server. Expose ONLY this public
+    // switch explicitly too, so client and API agree even when beta/.env has
+    // no copy of the root development flag. Provider credentials stay server-side.
+    define: {
+      'import.meta.env.VITE_AI_ALLOW_ANONYMOUS': JSON.stringify(
+        /^(1|true|yes)$/i.test(env.VITE_AI_ALLOW_ANONYMOUS ?? '') ? 'true' : 'false',
+      ),
+    },
+    plugins: [react(), aiDevRoutes(env), solarIconFiles(), intelligentUILibraries()],
     esbuild: {
       // Debug logging never ships. console.error/warn stay: the error boundary
       // and storage failure paths use them deliberately.
@@ -147,7 +156,16 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
-    server: { host: 'localhost', port: PORT, strictPort: true },
+    server: {
+      host: 'localhost', port: PORT, strictPort: true,
+      // Compile the canvas entry before the browser discovers its deep import
+      // chain. Cold Chromium was still waiting for modules after 30 seconds,
+      // even though local workspace hydration had already completed.
+      warmup: { clientFiles: ['./src/app/App.tsx', './src/features/canvas/board/CanvasBoard.tsx'] },
+      // Test reports and audit output are not application modules. Their HTML
+      // writes must not reload every open development canvas.
+      watch: { ignored: ['**/output/**', '**/playwright-report/**', '**/test-results/**', '**/qa/**'] },
+    },
     preview: { host: 'localhost', port: PORT, strictPort: true },
   }
 })

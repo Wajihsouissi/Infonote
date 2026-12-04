@@ -69,9 +69,7 @@ export function useBlockSelection({ editorRef, blocks, blocksRef, blockRefs }: S
                 }
             });
 
-            if (newSelected.size > 0) {
-                setSelectedBlockIds(newSelected);
-            }
+            setSelectedBlockIds(newSelected);
         }, 32), // ~30fps instead of 60fps for less CPU usage
         [setSelectedBlockIds, blockRefs]
     );
@@ -228,6 +226,8 @@ export function useBlockSelection({ editorRef, blocks, blocksRef, blockRefs }: S
                     const max = Math.max(startIdx, endIdx);
                     const rangeIds = blocksRef.current.slice(min, max + 1).map(b => b.id);
                     setSelectedBlockIds(new Set(rangeIds));
+                    window.getSelection()?.removeAllRanges();
+                    editorRef.current?.focus({preventScroll:true});
                     return;
                 }
             }
@@ -259,7 +259,7 @@ export function useBlockSelection({ editorRef, blocks, blocksRef, blockRefs }: S
             });
             e.stopPropagation();
         }
-    }, [blocksRef]);
+    }, [blocksRef, editorRef]);
 
     return {
         selectedBlockIds,

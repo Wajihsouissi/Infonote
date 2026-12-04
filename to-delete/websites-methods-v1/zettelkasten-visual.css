@@ -1,0 +1,51 @@
+.zk-scene { --ms-duration:14s; }
+.zk-scene text { font-family:var(--font-sans); }
+.zk-address { fill:var(--site-tone-violet);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums; }
+.zk-known-title { fill:var(--text-main);font-size:20px;font-weight:500;letter-spacing:-.015em; }
+.zk-core-title { fill:var(--text-main);font-size:27px;font-weight:600;letter-spacing:-.025em; }
+.zk-result-title { fill:var(--text-main);font-size:22px;font-weight:600;letter-spacing:-.02em; }
+.zk-related-title { fill:var(--site-text-secondary);font-size:19px;font-weight:500; }
+.zk-link-context { fill:var(--site-text-secondary);font-size:13px; }
+.zk-links-label { fill:var(--site-text-muted);font-size:11px; }
+.zk-divider { stroke:var(--text-main);stroke-opacity:.07;stroke-width:.7; }
+.zk-backing { opacity:.23; }
+.zk-related-note { opacity:.32; }
+.zk-peripheral-links { stroke:var(--site-text-muted);stroke-width:1;stroke-opacity:.22; }
+.zk-connection { fill:var(--site-tone-violet); }
+.zk-connection path { stroke:var(--site-tone-violet);stroke-width:1.5;stroke-dasharray:1;stroke-linecap:round; }
+.zk-core { transform-box:fill-box;transform-origin:50% 50%;animation-name:zkCoreArrive; }
+.zk-core-outline { stroke-opacity:.3;animation-name:zkCoreFocus; }
+.zk-known-one { animation-name:zkKnownOne; }
+.zk-known-two { animation-name:zkKnownTwo; }
+.zk-write-one { animation-name:zkWriteOne;animation-timing-function:steps(17,end); }
+.zk-write-two { animation-name:zkWriteTwo;animation-timing-function:steps(18,end); }
+.zk-link-one { animation-name:zkLinkOne; }
+.zk-link-two { animation-name:zkLinkTwo; }
+.zk-cross-link { opacity:.3;animation-name:zkCrossLink; }
+.zk-reference-one { animation-name:zkReferenceOne; }
+.zk-reference-two { animation-name:zkReferenceTwo; }
+.zk-link-result { animation-name:zkLinkResult; }
+.zk-link-result-parent { opacity:.4;animation-name:zkLinkResultParent; }
+.zk-new-note-seed { opacity:0;animation-name:zkNewNoteSeed; }
+.zk-result { animation-name:zkResult; }
+.zk-result-copy { animation-name:zkResultCopy; }
+.zk-result-references { animation-name:zkResultReferences; }
+@keyframes zkCoreArrive { 0%{transform:translateY(16px) rotate(-3deg) scale(.96);}12%,95%{transform:translateY(0) rotate(0) scale(1);}99%,100%{transform:translateY(16px) rotate(-3deg) scale(.96);} }
+@keyframes zkCoreFocus { 0%,24%{stroke-opacity:0;}45%,92%{stroke-opacity:.3;}99%,100%{stroke-opacity:0;} }
+@keyframes zkKnownOne { 0%,16%{opacity:.65;}31%,94%{opacity:1;}100%{opacity:.65;} }
+@keyframes zkKnownTwo { 0%,30%{opacity:.65;}46%,94%{opacity:1;}100%{opacity:.65;} }
+@keyframes zkWriteOne { 0%,5%{transform:scaleX(0);}17%,96%{transform:scaleX(1);}99%,100%{transform:scaleX(0);} }
+@keyframes zkWriteTwo { 0%,13%{transform:scaleX(0);}25%,96%{transform:scaleX(1);}99%,100%{transform:scaleX(0);} }
+@keyframes zkLinkOne { 0%,20%{opacity:0;stroke-dashoffset:1;}32%,94%{opacity:1;stroke-dashoffset:0;}99%,100%{opacity:0;stroke-dashoffset:1;} }
+@keyframes zkLinkTwo { 0%,34%{opacity:0;stroke-dashoffset:1;}46%,94%{opacity:1;stroke-dashoffset:0;}99%,100%{opacity:0;stroke-dashoffset:1;} }
+@keyframes zkCrossLink { 0%,44%{opacity:0;stroke-dashoffset:1;}57%,94%{opacity:.3;stroke-dashoffset:0;}99%,100%{opacity:0;stroke-dashoffset:1;} }
+@keyframes zkReferenceOne { 0%,29%{opacity:0;}35%,95%{opacity:1;}99%,100%{opacity:0;} }
+@keyframes zkReferenceTwo { 0%,43%{opacity:0;}49%,95%{opacity:1;}99%,100%{opacity:0;} }
+@keyframes zkNewNoteSeed { 0%,54%{opacity:0;transform:translate(0,0);}58%{opacity:1;transform:translate(0,0);}69%{opacity:1;transform:translate(var(--seed-dx),var(--seed-dy));}73%,100%{opacity:0;transform:translate(var(--seed-dx),var(--seed-dy));} }
+@keyframes zkLinkResult { 0%,59%{opacity:0;stroke-dashoffset:1;}74%,94%{opacity:1;stroke-dashoffset:0;}99%,100%{opacity:0;stroke-dashoffset:1;} }
+@keyframes zkLinkResultParent { 0%,73%{opacity:0;stroke-dashoffset:1;}83%,94%{opacity:.4;stroke-dashoffset:0;}99%,100%{opacity:0;stroke-dashoffset:1;} }
+@keyframes zkResult { 0%,60%{opacity:0;transform:translate(-14px,-14px) scale(.98);}73%,95%{opacity:1;transform:translate(0,0) scale(1);}99%,100%{opacity:0;transform:translate(0,0) scale(1);} }
+@keyframes zkResultCopy { 0%,70%{opacity:0;}79%,95%{opacity:1;}99%,100%{opacity:0;} }
+@keyframes zkResultReferences { 0%,78%{opacity:0;}85%,95%{opacity:1;}99%,100%{opacity:0;} }
+@media(max-width:680px) { .zk-core-title{font-size:25px;}.zk-known-title{font-size:18px;}.zk-result-title{font-size:20px;}.zk-related-title{font-size:17px;} }
+@media(prefers-reduced-motion:reduce) { .zk-scene .ms-motion{animation:none!important;}.zk-core{transform:none;}.zk-connection{stroke-dashoffset:0;}.zk-write-one,.zk-write-two{transform:scaleX(1);} }

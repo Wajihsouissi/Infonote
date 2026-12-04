@@ -1,0 +1,67 @@
+{
+  "id": "4b568f45-4e38-40de-af56-5e7d45332d45",
+  "role": "assistant",
+  "text": "Interactive trip cost calculator to split accommodation, transport, food, and other expenses across friends.",
+  "steps": [
+    {
+      "id": "c6ffa632-afe1-4d17-b901-fdcf4dac3e30",
+      "kind": "result",
+      "text": "Building an interactive answer",
+      "status": "done",
+      "phase": "route",
+      "startedAt": 1792366704216,
+      "endedAt": 1792366704216,
+      "detail": {
+        "kind": "note",
+        "text": "Building an interactive trip cost splitter tool for the friends."
+      }
+    },
+    {
+      "id": "918e9064-4cda-497b-814a-42e9c4333f86",
+      "kind": "result",
+      "text": "Interactive interface ready",
+      "status": "done",
+      "startedAt": 1792366704217,
+      "phase": "compose",
+      "endedAt": 1792366743495
+    }
+  ],
+  "intent": "ask",
+  "status": "done",
+  "createdNodeIds": [],
+  "at": "2026-10-18T23:38:24.216Z",
+  "provenance": {
+    "turnId": "4b568f45-4e38-40de-af56-5e7d45332d45",
+    "createdAt": "2026-10-18T23:38:24.216Z",
+    "model": null,
+    "effort": "efficient",
+    "prompt": "Build an interactive trip cost splitter for 4 friends. Defaults: accommodation 480 euros, transport 120 euros, food 200 euros. Let me change all costs and number of people, and show the total and cost per person. Use local calculations, no external data.",
+    "sources": []
+  },
+  "intelligentUI": {
+    "title": "Trip Cost Splitter",
+    "summary": "Interactive trip cost calculator to split accommodation, transport, food, and other expenses across friends.",
+    "html": "<div class=\"splitter-container\"><div class=\"grid-inputs\"><div class=\"field\"><label for=\"num-people\">People</label><input type=\"number\" id=\"num-people\" min=\"1\" max=\"100\" step=\"1\" value=\"4\"></div><div class=\"field\"><label for=\"cost-accom\">Accom (€)</label><input type=\"number\" id=\"cost-accom\" min=\"0\" step=\"any\" value=\"480\"></div><div class=\"field\"><label for=\"cost-trans\">Transport (€)</label><input type=\"number\" id=\"cost-trans\" min=\"0\" step=\"any\" value=\"120\"></div><div class=\"field\"><label for=\"cost-food\">Food (€)</label><input type=\"number\" id=\"cost-food\" min=\"0\" step=\"any\" value=\"200\"></div><div class=\"field\"><label for=\"cost-other\">Other (€)</label><input type=\"number\" id=\"cost-other\" min=\"0\" step=\"any\" value=\"0\"></div></div><div class=\"summary-cards\"><div class=\"card\"><span class=\"card-title\">Total Cost</span><span class=\"card-val\" id=\"total-val\">€800.00</span></div><div class=\"card highlight\"><span class=\"card-title\">Cost Per Person</span><span class=\"card-val\" id=\"per-person-val\">€200.00</span></div></div><div class=\"bar-wrapper\"><div class=\"progress-bar\" role=\"meter\" aria-label=\"Cost distribution\"><div class=\"bar-segment bar-accom\" id=\"seg-accom\" style=\"width: 60%;\" title=\"Accommodation\"></div><div class=\"bar-segment bar-trans\" id=\"seg-trans\" style=\"width: 15%;\" title=\"Transport\"></div><div class=\"bar-segment bar-food\" id=\"seg-food\" style=\"width: 25%;\" title=\"Food\"></div><div class=\"bar-segment bar-other\" id=\"seg-other\" style=\"width: 0%;\" title=\"Other\"></div></div><div class=\"legend\"><span class=\"legend-item\"><span class=\"dot bar-accom\"></span> Accom</span><span class=\"legend-item\"><span class=\"dot bar-trans\"></span> Transport</span><span class=\"legend-item\"><span class=\"dot bar-food\"></span> Food</span><span class=\"legend-item\"><span class=\"dot bar-other\"></span> Other</span></div></div></div>",
+    "before": [
+      {
+        "type": "heading2",
+        "content": "Trip Cost Splitter",
+        "id": "c6c4f460-0b02-4e36-be80-1645f7259d53"
+      }
+    ],
+    "after": [],
+    "version": 1,
+    "id": "c03b54b9-14ce-4d6b-b1ce-264650166924",
+    "prompt": "Build an interactive trip cost splitter for 4 friends. Defaults: accommodation 480 euros, transport 120 euros, food 200 euros. Let me change all costs and number of people, and show the total and cost per person. Use local calculations, no external data.",
+    "createdAt": "2026-10-18T23:39:03.495Z",
+    "model": "gemini-3.7-flash",
+    "initialHeight": 380,
+    "css": ".splitter-container{display:flex;flex-direction:column;gap:1rem;font-size:0.9rem;color:var(--ui-text)}.grid-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.75rem}.field{display:flex;flex-direction:column;gap:0.25rem}.field label{font-size:0.75rem;font-weight:600;color:var(--ui-muted);text-transform:uppercase;letter-spacing:0.04em}.field input{background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:6px;padding:0.45rem 0.6rem;font-size:0.95rem}.field input:focus{outline:2px solid var(--ui-accent);outline-offset:-1px}.summary-cards{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}.card{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:8px;padding:0.85rem;display:flex;flex-direction:column;gap:0.25rem}.card.highlight{border-color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 8%,var(--ui-surface))}.card-title{font-size:0.75rem;color:var(--ui-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em}.card-val{font-size:1.4rem;font-weight:700;color:var(--ui-text)}.card.highlight .card-val{color:var(--ui-accent)}.bar-wrapper{display:flex;flex-direction:column;gap:0.4rem;margin-top:0.25rem}.progress-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--ui-border)}.bar-segment{height:100%;transition:width 0.2s ease}.bar-accom{background:#3b82f6}.bar-trans{background:#10b981}.bar-food{background:#f59e0b}.bar-other{background:#8b5cf6}.legend{display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.75rem;color:var(--ui-muted)}.legend-item{display:flex;align-items:center;gap:0.35rem}.dot{width:8px;height:8px;border-radius:50%}",
+    "jsFunctions": "function calculateTrip() {\n  var peopleInput = document.getElementById('num-people');\n  var accomInput = document.getElementById('cost-accom');\n  var transInput = document.getElementById('cost-trans');\n  var foodInput = document.getElementById('cost-food');\n  var otherInput = document.getElementById('cost-other');\n\n  var people = Math.max(1, parseInt(peopleInput.value, 10) || 1);\n  var accom = Math.max(0, parseFloat(accomInput.value) || 0);\n  var trans = Math.max(0, parseFloat(transInput.value) || 0);\n  var food = Math.max(0, parseFloat(foodInput.value) || 0);\n  var other = Math.max(0, parseFloat(otherInput.value) || 0);\n\n  var total = accom + trans + food + other;\n  var perPerson = people > 0 ? total / people : 0;\n\n  document.getElementById('total-val').textContent = '€' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });\n  document.getElementById('per-person-val').textContent = '€' + perPerson.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });\n\n  var pAccom = total > 0 ? (accom / total) * 100 : 0;\n  var pTrans = total > 0 ? (trans / total) * 100 : 0;\n  var pFood = total > 0 ? (food / total) * 100 : 0;\n  var pOther = total > 0 ? (other / total) * 100 : 0;\n\n  document.getElementById('seg-accom').style.width = pAccom + '%';\n  document.getElementById('seg-trans').style.width = pTrans + '%';\n  document.getElementById('seg-food').style.width = pFood + '%';\n  document.getElementById('seg-other').style.width = pOther + '%';\n}\n\nfunction setup() {\n  var inputs = ['num-people', 'cost-accom', 'cost-trans', 'cost-food', 'cost-other'];\n  inputs.forEach(function(id) {\n    var el = document.getElementById(id);\n    if (el) {\n      el.addEventListener('input', calculateTrip);\n    }\n  });\n  calculateTrip();\n}",
+    "jsExpressions": [
+      "setup();"
+    ],
+    "libraries": []
+  },
+  "model": "gemini-3.7-flash"
+}

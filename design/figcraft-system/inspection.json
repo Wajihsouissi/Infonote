@@ -1,0 +1,803 @@
+{
+  "colorProfile": "srgb",
+  "currentPage": 3755,
+  "dirty": false,
+  "history": {
+    "redo": 0,
+    "undo": [
+      "Publish library",
+      "Set properties",
+      "Apply style",
+      "Create style",
+      "Set instance properties",
+      "Set instance properties",
+      "Set properties",
+      "Bind layer to property",
+      "Set properties",
+      "Bind layer to property",
+      "Set properties",
+      "Bind layer to property",
+      "Set properties",
+      "Bind layer to property",
+      "Set properties",
+      "Bind layer to property",
+      "Set properties",
+      "Bind layer to property",
+      "Set properties",
+      "Bind layer to property"
+    ]
+  },
+  "images": 0,
+  "name": "Chnk it · Beta Design System",
+  "pages": [
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 3474,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 9,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 3474,
+          "id": 3756,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Chnk it · Design system guide",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 3755,
+      "name": "Start here & checklist",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 2499,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 6,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 2499,
+          "id": 3,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Foundations · Charcoal & Signal",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 2,
+      "name": "Foundations",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 914,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 3,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 914,
+          "id": 265,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Lucide · Native vector masters",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 264,
+      "name": "Icons",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 3284,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 11,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 3284,
+          "id": 520,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Controls · Actions & form primitives",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 519,
+      "name": "Controls",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 2132,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 8,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 2132,
+          "id": 1152,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Navigation · Menus · Feedback",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 1151,
+      "name": "Navigation & overlays",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 2204,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 7,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 2204,
+          "id": 1475,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Canvas · Cards & nested spaces",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 1474,
+      "name": "Canvas & notes",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 3616,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 4,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 3616,
+          "id": 1771,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Editor · Every beta block type",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 1770,
+      "name": "Editor blocks",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 2444,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 7,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 2444,
+          "id": 2126,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "AI · Composition, provenance & media",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 2125,
+      "name": "AI & media",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 5151,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 11,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 5151,
+          "id": 2408,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Feature detail · Pickers & panels",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 2407,
+      "name": "Pickers & feature panels",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 4208,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 8,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 4208,
+          "id": 3143,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Media · Account · Home",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 3142,
+      "name": "Media & account",
+      "type": "PAGE"
+    },
+    {
+      "background": "#0B0B0B",
+      "children": [
+        {
+          "absoluteBounds": {
+            "height": 2971,
+            "width": 1600,
+            "x": 0,
+            "y": 0
+          },
+          "boundVariables": {
+            "cornerRadius": "VariableID:22",
+            "fill": "VariableID:51",
+            "gap": "VariableID:452",
+            "padding": "VariableID:453"
+          },
+          "childCount": 6,
+          "clip": false,
+          "cornerRadius": 24,
+          "fills": [
+            {
+              "color": "#191919",
+              "type": "solid"
+            }
+          ],
+          "height": 2971,
+          "id": 3529,
+          "layout": {
+            "columnTracks": [],
+            "contentAlign": "auto",
+            "crossAlign": "min",
+            "crossGap": 10,
+            "gap": 32,
+            "gridColumns": 2,
+            "gridRows": 2,
+            "mainAlign": "min",
+            "mode": "vertical",
+            "padding": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "reverseZ": false,
+            "rowTracks": [],
+            "strokesIncluded": true,
+            "wrap": false
+          },
+          "name": "Composition · Instances in context",
+          "sizing": {
+            "horizontal": "fixed",
+            "vertical": "hug"
+          },
+          "type": "FRAME",
+          "width": 1600,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": 3528,
+      "name": "Composition examples",
+      "type": "PAGE"
+    }
+  ],
+  "path": "C:\\Users\\Wajih souissi\\.gemini\\antigravity-ide\\scratch\\infonote\\design\\figcraft-system\\Chnk-it-Beta-Design-System.figcraft",
+  "selection": [],
+  "styles": [
+    {
+      "id": "S:1",
+      "name": "Type/64",
+      "type": "text"
+    },
+    {
+      "id": "S:2",
+      "name": "Type/40",
+      "type": "text"
+    },
+    {
+      "id": "S:3",
+      "name": "Type/30",
+      "type": "text"
+    },
+    {
+      "id": "S:4",
+      "name": "Type/24",
+      "type": "text"
+    },
+    {
+      "id": "S:5",
+      "name": "Type/19",
+      "type": "text"
+    },
+    {
+      "id": "S:6",
+      "name": "Type/15",
+      "type": "text"
+    },
+    {
+      "id": "S:7",
+      "name": "Type/14",
+      "type": "text"
+    },
+    {
+      "id": "S:8",
+      "name": "Type/13",
+      "type": "text"
+    },
+    {
+      "id": "S:9",
+      "name": "Type/12",
+      "type": "text"
+    },
+    {
+      "id": "S:10",
+      "name": "Type/11",
+      "type": "text"
+    },
+    {
+      "id": "S:11",
+      "name": "Elevation/1",
+      "type": "effect"
+    },
+    {
+      "id": "S:12",
+      "name": "Elevation/2",
+      "type": "effect"
+    },
+    {
+      "id": "S:13",
+      "name": "Elevation/3",
+      "type": "effect"
+    },
+    {
+      "id": "S:14",
+      "name": "Type/Code 14",
+      "type": "text"
+    }
+  ],
+  "textEdit": null,
+  "variables": 483
+}

@@ -1,0 +1,22 @@
+.canvas-return-pose { --workspace-pose: var(--workspace-progress, 0); position: absolute; inset: 0; z-index: 6; pointer-events: none; transform: translateX(calc(var(--workspace-shift, 0px) * var(--workspace-pose))) perspective(2200px) rotateY(calc(-11deg * var(--workspace-pose))) rotateX(calc(6deg * var(--workspace-pose))) skewY(calc(1deg * var(--workspace-pose))) scale(calc(1 - .1 * var(--workspace-pose))); transform-origin: center; }
+.canvas-return { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+.return-ground { position: absolute; inset: 0; }
+.return-ground { background: transparent; }
+.return-expanded, .return-launch { position: absolute !important; box-sizing: border-box; min-width:0 !important; min-height:0 !important; overflow: hidden; transition:none !important; }
+.return-expanded, .return-launch { z-index: 2; }
+.return-expanded-inner, .return-expanded-inner > [class*="expandedView"], .return-launch-expanded > [class*="expandedView"] { height: 100%; width: 100%; }
+.return-expanded [class*="noteArea"], .return-launch [class*="noteArea"] { background: var(--node-well-bg); }
+.return-launch-expanded { position: absolute; inset: 0; }
+.handoff-map-hub { position:absolute; inset:0; opacity:var(--handoff-hub-opacity,1); }
+.handoff-map-hub > .everyday-map-hub { inset:50% auto auto 50%; width:272px; height:112px; transform:translate(-50%,-50%) scale(1.588235); }
+.canvas-return [class*="dragHandle"], .canvas-return [class*="removeColumnBtn"], .canvas-return [class*="columnsToolbar"] { display: none !important; }
+@media (max-width: 780px) {
+  .canvas-return-pose { --workspace-pose: 0; }
+  .canvas-return { width: 100%; height: 100%; }
+  .journey-step:nth-child(n+14) .mobile-story { height:620px; contain-intrinsic-size:auto 620px; }
+  .mobile-story .canvas-return .return-expanded-inner { width: 432px !important; height: 432px !important; transform: scale(var(--return-note-scale,.37)) !important; transform-origin: top left; }
+  .mobile-story .canvas-return .return-expanded-inner > [class*="expandedView"] { animation: none !important; }
+  .return-launch-expanded { width: 432px !important; height: 432px !important; transform-origin: top left; }
+  .return-launch-expanded { transform: scale(.33) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .canvas-return-pose { --workspace-pose: 0; } }

@@ -167,6 +167,9 @@ export interface AIUserMessage {
 }
 
 export interface AIAssistantMessage {
+    intelligentUI?: import('../intelligent-ui/types').IntelligentUIArtifact;
+    /** Transient, inert rendering progress; never a runnable saved artifact. */
+    intelligentUIPreview?: import('../intelligent-ui/types').UIStreamPreview;
     id: string;
     role: 'assistant';
     /** Prose answer. Empty for pure canvas turns, which speak through `steps`. */

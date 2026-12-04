@@ -31,6 +31,8 @@ node_portable/
 *.sw?
 .vercel
 .env*
+!.env.example
+!**/.env.example
 
 # Playwright
 test-results/
@@ -44,3 +46,14 @@ vite.config.ts.timestamp-*
 
 # Local scratch files and report intermediates
 /tmp/
+/output/audits/
+/beta/output/
+
+# Local QA evidence archives (one is >100MB, over GitHub's limit); kept on disk only
+beta/qa/*.zip
+# Raw QA artifacts (traces, snapshots, archives: ~2.7GB, over GitHub's push limit).
+# Reports (*.md) and the sprint close-out folder are versioned; raw evidence stays local.
+beta/qa/**
+!beta/qa/**/
+!beta/qa/**/*.md
+!beta/qa/beta-01-sprint-close/**

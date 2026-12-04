@@ -2,29 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "Full app",
+      "name": "website",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 5173,
-      "autoPort": true
+      "runtimeArgs": ["--prefix", "websites", "run", "dev"],
+      "port": 5175
     },
     {
-      "name": "Beta",
+      "name": "beta",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev:beta"],
+      "runtimeArgs": ["--prefix", "beta", "run", "dev"],
       "port": 5174
-    },
-    {
-      "name": "Vite Preview",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "preview", "--", "--port", "4173"],
-      "port": 4173
-    },
-    {
-      "name": "Vite Dev Alt Port",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5273"],
-      "port": 5273
     }
   ]
 }

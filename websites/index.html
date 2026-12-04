@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      // Resolve before CSS/React paint so a saved Paper preference never flashes Ink.
+      (() => {
+        let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        try { const saved = localStorage.getItem('chnkit-site-theme'); if (saved === 'light' || saved === 'dark') theme = saved; } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f8f7f5' : '#090909';
+      })();
+    </script>
+    <meta name="description" content="Chnk it gives every idea a place to grow, from the first note to the whole picture." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Chnk it — Think in pieces. See the whole picture.</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

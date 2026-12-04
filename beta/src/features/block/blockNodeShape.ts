@@ -1,7 +1,7 @@
 import type { Block } from '../editor/types';
-import { HIGHLIGHT_PATTERN } from '../editor/inlineFormat';
-import { isMediaType } from '../editor/mediaTypes';
-import { isGalleryType } from '../editor/galleryTypes';
+import { HIGHLIGHT_PATTERN } from '../editor/text/inlineFormat';
+import { isMediaType } from '../editor/blocks/media/mediaTypes';
+import { isGalleryType } from '../editor/gallery/galleryTypes';
 import { getFileView, isFileBlock, type FileView } from '../file';
 
 /* Resize bounds for a standard block. These mirror --block-node-w and
@@ -123,6 +123,7 @@ export function describeBlockNode(blocks: Block[]) {
         swatch: isSingleColor ? (single?.content || DEFAULT_SWATCH) : undefined,
         isSingleNumbered: type === 'numbered',
         isSingleTable,
+        isSingleIntelligentUI: type === 'intelligent-ui',
         isTableSized,
         isColumns: type === 'columns',
         isToggleRoot,
@@ -133,7 +134,7 @@ export function describeBlockNode(blocks: Block[]) {
         // Only the rich link cards resize — the empty input and text link do
         // not. A closed file card is a fixed object like the folder card it
         // mirrors; an open one is a page you can pull to any size.
-        isResizable: (isSingleMedia && !isFileClosed) || isLinkCard || isSingleGallery,
+        isResizable: (isSingleMedia && !isFileClosed) || isLinkCard || isSingleGallery || type === 'intelligent-ui',
     };
 }
 

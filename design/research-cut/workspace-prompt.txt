@@ -1,0 +1,13 @@
+Initial generation prompt:
+Use case: photorealistic-natural
+Asset type: clean editorial photograph for the reference card titled "A calmer workspace" inside a charcoal and coral research website.
+Primary request: an original calm natural oak desk scene, viewed from high overhead at a gentle three-quarter angle.
+Subject: a cream notebook with entirely blank pages and no lettering, a minimal matte black desk lamp, one small muted green plant in an understated pot, and an understated low-profile keyboard. No other objects.
+Composition/framing: landscape 3:2 photograph, flexible crop with comfortable breathing room around the key objects; desk surface fills the whole image. Realistic object proportions and a quiet, casually arranged desk.
+Lighting/mood: warm afternoon sunlight from off frame and long soft natural shadows; peaceful editorial photography, tactile and realistic.
+Color palette: warm desaturated beige, natural oak, cream, muted olive, small matte black accents.
+Materials/textures: subtle real wood grain, matte paper, understated natural surfaces.
+Constraints: only the photograph; no people, hands, logos, legible letters, watermarks, screens, UI, captions, borders, rounded corners, frame, or layout chrome. Do not depict any website or card interface. No baked gradients or graphic overlays.
+
+Final framing edit prompt:
+Use case: photorealistic-natural. Edit this workspace photograph with a single composition change: pull the camera farther back to show more oak tabletop so the complete black lamp (including entire shade and base), the complete keyboard, the entire small plant and pot, and the entire blank cream notebook are comfortably inside the image with at least a little clear tabletop around each object. Preserve the exact warm desaturated beige and olive editorial palette, photographic realism, natural oak texture, high overhead three-quarter angle, afternoon sunlight, soft shadows, quiet mood and all four existing objects. Keep landscape 3:2. No additional objects, no people, no text or lettering, no logos, no screens, no card chrome, no borders, no captions.

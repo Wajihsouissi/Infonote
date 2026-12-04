@@ -1,0 +1,5 @@
+.scroll-description { position:relative; isolation:isolate; pointer-events:none; }
+.scroll-description::before { content:''; position:absolute; z-index:-1; inset:-90px -140px; background:linear-gradient(105deg,transparent 4%,rgb(from var(--bg-node-well) r g b / .88) 38%,rgb(from var(--bg-node-well) r g b / .76) 62%,transparent 96%); mask-image:linear-gradient(178deg,transparent,#000 33%,#000 65%,transparent); filter:blur(48px); opacity:var(--caption-presence,1); }
+.scroll-description .journey-caption-title { text-wrap:balance; }
+.scroll-description .journey-caption-detail { max-width:39ch; }
+@media(prefers-reduced-motion:reduce) { .scroll-description::before { opacity:1; } }

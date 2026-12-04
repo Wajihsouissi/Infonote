@@ -1,0 +1,43 @@
+name: Beta Intelligent UI (headed)
+
+on:
+  pull_request:
+    paths: ['beta/**', '.github/workflows/beta-intelligent-ui.yml']
+  push:
+    branches: [main]
+    paths: ['beta/**', '.github/workflows/beta-intelligent-ui.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  intelligent-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: beta
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: beta/package-lock.json
+      - name: Install beta dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run headed feature tests
+        run: xvfb-run --auto-servernum node node_modules/@playwright/test/cli.js test --config playwright.intelligent-ui.config.ts --headed
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: intelligent-ui-playwright
+          path: |
+            beta/playwright-report/intelligent-ui/
+            beta/test-results/intelligent-ui/
+          retention-days: 14

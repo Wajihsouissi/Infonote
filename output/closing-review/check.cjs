@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:5175/',{waitUntil:'networkidle'});
+ await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';document.documentElement.style.scrollSnapType='none';document.documentElement.setAttribute('data-theme','dark');document.querySelector('#your-next-idea').scrollIntoView();});
+ await page.waitForTimeout(2200);
+ await page.locator('#your-next-idea').screenshot({path:'output/closing-review/desktop-dark.png'});
+ await page.locator('.closing-footer').screenshot({path:'output/closing-review/footer-dark.png'});
+ await page.evaluate(()=>document.documentElement.setAttribute('data-theme','light'));
+ await page.locator('#your-next-idea').screenshot({path:'output/closing-review/desktop-light.png'});
+ await page.setViewportSize({width:390,height:844});
+ await page.evaluate(()=>{document.documentElement.setAttribute('data-theme','dark');document.querySelector('#your-next-idea').scrollIntoView();});
+ await page.waitForTimeout(700);
+ await page.locator('#your-next-idea').screenshot({path:'output/closing-review/mobile-dark.png'});
+ await page.locator('.closing-footer').screenshot({path:'output/closing-review/footer-mobile.png'});
+ const overflow=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth}));
+ console.log(JSON.stringify({errors,overflow,cta:await page.locator('.closing-action button').innerText(),footerLinks:await page.locator('.closing-footer nav a').count()}));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

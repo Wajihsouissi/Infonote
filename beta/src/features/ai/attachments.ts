@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-import { formatBytes, resolveMediaTypeFromFile } from '../editor/mediaTypes';
+import { formatBytes, resolveMediaTypeFromFile } from '../editor/blocks/media/mediaTypes';
 
 /**
  * Files attached to an AI turn.

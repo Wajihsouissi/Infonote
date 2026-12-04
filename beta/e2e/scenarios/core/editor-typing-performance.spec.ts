@@ -13,8 +13,8 @@ import { seedCanvasState, waitForCanvasState } from '../../support/canvasState';
 
 const BLOCKS = 150;
 const KEYSTROKES = 25;
-/** Average time the page spends handling one keystroke. */
-const BUDGET_MS = 45;
+/** Loose development/parallel-CI rendering-opportunity budget, not INP. */
+const P95_BUDGET_MS = 120;
 
 test('P1 typing in a 150-block note stays responsive', async ({ page }, testInfo) => {
     await openCanvas(page);
@@ -44,20 +44,16 @@ test('P1 typing in a 150-block note stays responsive', async ({ page }, testInfo
     await firstBlock.click();
     await page.waitForTimeout(500);
 
-    // Event Timing reports how long the page took to handle each interaction,
-    // which is what the reader actually feels.
+    // Every input gets a sample, including work after the DOM event handler.
+    // A thresholded Event Timing observer plus handler-only averages missed
+    // rendering stalls and silently passed when it collected zero events.
     await page.evaluate(() => {
         const timings: number[] = [];
         (window as unknown as { __typingTimings: number[] }).__typingTimings = timings;
-        new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
-                const event = entry as PerformanceEntry & { processingStart?: number; processingEnd?: number };
-                if (!['keydown', 'input', 'keypress'].includes(entry.name)) continue;
-                if (event.processingStart != null && event.processingEnd != null) {
-                    timings.push(event.processingEnd - event.processingStart);
-                }
-            }
-        }).observe({ type: 'event', durationThreshold: 16, buffered: true } as PerformanceObserverInit);
+        document.addEventListener('input', () => {
+            const started = performance.now();
+            requestAnimationFrame(() => requestAnimationFrame(() => timings.push(performance.now() - started)));
+        }, true);
     });
 
     const started = Date.now();
@@ -66,11 +62,14 @@ test('P1 typing in a 150-block note stays responsive', async ({ page }, testInfo
     const elapsed = Date.now() - started;
 
     const timings = await page.evaluate(() => (window as unknown as { __typingTimings: number[] }).__typingTimings);
+    expect(timings, 'one rendering sample must be recorded for every typed character').toHaveLength(KEYSTROKES);
+    const sorted = [...timings].sort((a, b) => a - b);
+    const p95 = sorted[Math.ceil(sorted.length * 0.95) - 1];
     const worst = timings.length ? Math.max(...timings) : 0;
     const average = timings.length ? timings.reduce((a, b) => a + b, 0) / timings.length : 0;
 
     await testInfo.attach('typing-cost', {
-        body: JSON.stringify({ blocks: BLOCKS, keystrokes: KEYSTROKES, elapsedMs: elapsed, slowEvents: timings.length, averageMs: average, worstMs: worst }, null, 2),
+        body: JSON.stringify({ blocks: BLOCKS, keystrokes: KEYSTROKES, elapsedMs: elapsed, samples: timings.length, averageMs: average, p95Ms: p95, worstMs: worst, metric: 'input to second animation frame (not INP)' }, null, 2),
         contentType: 'application/json',
     });
 
@@ -81,5 +80,5 @@ test('P1 typing in a 150-block note stays responsive', async ({ page }, testInfo
         'the typed text to be saved',
     );
     expect(state.nodes.find((n) => n.id === 'long-note')).toBeDefined();
-    expect(average, `keystrokes averaged ${average.toFixed(1)}ms of work`).toBeLessThan(BUDGET_MS);
+    expect(p95, `95th percentile input-to-frame time was ${p95.toFixed(1)}ms`).toBeLessThan(P95_BUDGET_MS);
 });

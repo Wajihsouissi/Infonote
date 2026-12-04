@@ -1,0 +1,3 @@
+# Review scope
+
+The checkout already contained a large uncommitted refactor before this ticket. These comparisons use nine saved per-file baselines, four snapshots immediately before the focus-handoff repair, and the runner configuration before Firefox serialization. They are review comparisons, not a clean Git commit or an independently applicable patch against HEAD. New helpers/tests and all current dependencies are in source-snapshot/. The tested source/test inputs and the sole scheduling change are identified by the candidate-delivery and candidate-serial manifests. No .env, dependency directory or personal browser storage is included.

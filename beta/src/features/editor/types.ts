@@ -25,7 +25,8 @@ export type BlockType =
     | 'color'
     | 'link'
     /** A prompt box that replaces itself with what the AI writes. */
-    | 'ai';
+    | 'ai'
+    | 'intelligent-ui';
 
 export type BlockAlignment = 'left' | 'center' | 'right';
 
@@ -48,6 +49,7 @@ export type ColumnData = {
  * `unknown` so new code has to narrow them.
  */
 export type BlockMetadata = {
+    intelligentUI?: import('../intelligent-ui/types').IntelligentUIData;
     // Media (image / video / file)
     width?: number;
     height?: number;
@@ -119,6 +121,8 @@ export type BlockMetadata = {
     language?: string;
     // Table
     rows?: string[][];
+    /** Canonical editor rows: delimiter-looking strings are cell data. */
+    tableRowsVersion?: 1;
     columnWidths?: number[];
     rowHeights?: number[];
     alignments?: BlockAlignment[];

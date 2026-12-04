@@ -4,8 +4,8 @@
  * IndexedDB blob storage for uploaded files.
  *
  * Deliberately its own database: assets are the only thing here likely to run
- * into the origin's storage quota. Keeping file blobs isolated means a full
- * asset store cannot interfere with the app's saved graph backends.
+ * into the origin's storage quota. Separate databases decouple schemas and
+ * transactions, but their storage still shares the browser's origin quota.
  *
  * Records are content-addressed by SHA-256, so dropping the same file onto two
  * cards stores one copy and hands back one id.

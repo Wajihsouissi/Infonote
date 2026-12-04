@@ -1,0 +1,36 @@
+{
+  "first": {
+    "id": "2b912630-76c7-4189-baca-9933eb88996b",
+    "role": "assistant",
+    "text": "## Project Orion Summary\n\nKey handover details based strictly on the provided file:\n\n- **Launch Date:** 12 November\n- **Mira:** Owns onboarding\n- **Leon:** Fixes CSV export (Deadline: 6 November)\n- **Remaining Budget:** EUR 565 *(EUR 840 total − EUR 275 paid)*",
+    "steps": [
+      {
+        "id": "4f314b9f-5d15-46cd-966d-2f677b59aba4",
+        "kind": "result",
+        "text": "Answering directly",
+        "status": "done",
+        "phase": "route",
+        "startedAt": 1792366652747,
+        "endedAt": 1792366652747,
+        "detail": {
+          "kind": "note",
+          "text": "Extracting specific details from the attached handover text."
+        }
+      }
+    ],
+    "intent": "ask",
+    "status": "done",
+    "createdNodeIds": [],
+    "at": "2026-10-18T23:37:32.746Z",
+    "provenance": {
+      "turnId": "2b912630-76c7-4189-baca-9933eb88996b",
+      "createdAt": "2026-10-18T23:37:32.748Z",
+      "model": null,
+      "effort": "efficient",
+      "prompt": "Use only the attached handover. Give the launch date, each owner and task, the CSV deadline, and remaining budget. Keep it under 90 words.",
+      "sources": []
+    },
+    "model": "gemini-3.7-flash",
+    "durationMs": 11418
+  }
+}

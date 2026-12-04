@@ -44,6 +44,20 @@ body.mod-key-held .editor-inline-link {
    destination the reader is being pushed toward.
    ============================================================ */
 
+.editor-page-chip {
+  cursor: pointer;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border-radius: var(--r-xs);
+}
+
+.editor-page-chip:focus-visible,
+.editor-cite-chip:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
 .editor-cite-chip {
   display: inline;
   cursor: pointer;

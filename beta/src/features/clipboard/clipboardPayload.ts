@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { Block, BlockMetadata } from '../editor/types';
-import { normalizeTableRows } from '../editor/pasteUtils';
+import { readTableRows } from '../editor/document/tableRows';
+import type { Edge } from '@xyflow/react';
 
 /**
  * The clipboard format.
@@ -30,7 +31,7 @@ export interface BlocksPayload {
 
 export interface ClipboardNode {
     type: string;
-    /** Position relative to the top-left of the copied selection. */
+    /** Roots are relative to the selection top-left; children keep parent-local coordinates. */
     dx: number;
     dy: number;
     width?: number;
@@ -38,6 +39,10 @@ export interface ClipboardNode {
     data: Record<string, unknown>;
     /** Index into the payload's own node list, used to rebuild edges. */
     ref: number;
+    /** Original identity only for remapping page references; never reused. */
+    sourceId?: string;
+    /** Omitted in legacy payloads; null means a selected branch root. */
+    parentRef?: number | null;
 }
 
 export interface ClipboardEdge {
@@ -48,6 +53,8 @@ export interface ClipboardEdge {
     targetHandle?: string | null;
     type?: string;
     data?: Record<string, unknown>;
+    parentRef?: number | null;
+    presentation?: Pick<Edge, 'label' | 'style' | 'labelStyle' | 'labelShowBg' | 'labelBgStyle' | 'labelBgPadding' | 'labelBgBorderRadius' | 'markerStart' | 'markerEnd' | 'animated'>;
 }
 
 export interface NodesPayload {
@@ -185,7 +192,7 @@ export function blocksToPlainText(blocks: Block[]): string {
                 break;
             }
             case 'table': {
-                const rows = normalizeTableRows(Array.isArray(block.metadata?.rows) ? (block.metadata.rows as string[][]) : []);
+                const rows = readTableRows(block.metadata?.rows, block.metadata?.tableRowsVersion === 1);
                 for (const row of rows) lines.push(`${indent}${row.join('\t')}`);
                 break;
             }
@@ -274,7 +281,7 @@ export function blocksToHtml(blocks: Block[]): string {
                 break;
             case 'table': {
                 closeList();
-                const rows = normalizeTableRows(Array.isArray(block.metadata?.rows) ? (block.metadata.rows as string[][]) : []);
+                const rows = readTableRows(block.metadata?.rows, block.metadata?.tableRowsVersion === 1);
                 parts.push(
                     `<table>${rows
                         .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell ?? '')}</td>`).join('')}</tr>`)
@@ -295,7 +302,14 @@ export function blocksToHtml(blocks: Block[]): string {
 
 /** base64 that survives non-Latin text, which plain btoa does not. */
 function encodeJson(value: unknown): string {
-    return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(value))));
+    const bytes = new TextEncoder().encode(JSON.stringify(value));
+    const chunks: string[] = [];
+    // A whole-document spread exceeds engine argument limits long before the
+    // clipboard's size limit. Keep calls bounded, including UTF-8 media data.
+    for (let offset = 0; offset < bytes.length; offset += 8192) {
+        chunks.push(String.fromCharCode(...bytes.subarray(offset, offset + 8192)));
+    }
+    return btoa(chunks.join(''));
 }
 
 function decodeJson<T>(encoded: string): T | null {
@@ -325,12 +339,40 @@ export function decodePayload(html: string | undefined | null): ClipboardPayload
     if (!match) return null;
     const payload = decodeJson<ClipboardPayload>(match[1]);
     if (!payload || payload.v !== 1) return null;
-    if (payload.kind === 'blocks' && Array.isArray(payload.blocks)) return payload;
+    if (payload.kind === 'blocks' && validClipboardBlocks(payload.blocks)) return payload;
     if (payload.kind === 'nodes' && Array.isArray(payload.nodes)) return payload;
     return null;
 }
 
+/** HTML can forge our carrier attribute. Validate before recursively cloning
+ * known child lists. Limit nesting, not text size or the sibling count. */
+export function validClipboardBlocks(blocks: unknown): blocks is Block[] {
+    const pending = [{ blocks, depth: 0 }];
+    while (pending.length) {
+        const entry = pending.pop()!;
+        if (!Array.isArray(entry.blocks) || entry.depth > 128) return false;
+        for (const value of entry.blocks) {
+            if (!value || typeof value !== 'object' || Array.isArray(value)
+                || typeof value.id !== 'string' || typeof value.type !== 'string' || typeof value.content !== 'string') return false;
+            const metadata = value.metadata;
+            if (metadata == null) continue;
+            if (typeof metadata !== 'object' || Array.isArray(metadata)) return false;
+            for (const key of METADATA_BLOCK_LISTS) {
+                if (Array.isArray(metadata[key])) pending.push({ blocks: metadata[key], depth: entry.depth + 1 });
+            }
+            if (metadata.columns !== undefined) {
+                if (!Array.isArray(metadata.columns)) return false;
+                for (const column of metadata.columns) {
+                    if (!column || typeof column !== 'object') return false;
+                    pending.push({ blocks: column.content, depth: entry.depth + 1 });
+                }
+            }
+        }
+    }
+    return true;
+}
+
 /** Convenience: the blocks a payload carries, cloned and ready to insert. */
 export function payloadBlocks(payload: ClipboardPayload): Block[] | null {
-    return payload.kind === 'blocks' ? cloneBlocks(payload.blocks) : null;
+    return payload.kind === 'blocks' && validClipboardBlocks(payload.blocks) ? cloneBlocks(payload.blocks) : null;
 }

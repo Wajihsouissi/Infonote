@@ -9,7 +9,7 @@ import { addScopeSource, removeScopeSource } from '../../features/ai/aiScope';
    canvas. Every caller below is already async, so the import costs nothing
    extra — and a canvas that is never asked a question never opens a second
    IndexedDB connection or downloads the code that would. */
-const chatStore = () => import('../../services/storage/AIChatStore');
+const chatStore = () => import('../../services/storage/chat/AIChatStore');
 
 const AI_MODEL_STORAGE_KEY = 'chnk-it-ai-model';
 const AI_EFFORT_STORAGE_KEY = 'chnk-it-ai-effort';
@@ -255,7 +255,8 @@ export const createAISlice: StateCreator<AppState, [], [], AISlice> = (set, get)
             await saveChat({
                 id,
                 title: deriveChatTitle(aiMessages),
-                messages: aiMessages,
+                messages: aiMessages.map(message => message.role === 'assistant' && message.intelligentUIPreview
+                    ? { ...message, intelligentUIPreview: undefined } : message),
                 createdAt: existing?.createdAt ?? now,
                 updatedAt: now,
                 boardId: currentParentId,

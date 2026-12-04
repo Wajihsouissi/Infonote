@@ -14,7 +14,7 @@ import { createAuthSlice } from './slices/authSlice';
 import { createAISlice } from './slices/aiSlice';
 import type { AppState } from './types';
 import { bindTemporal, type HistoryState } from './temporalControl';
-import { historyEquality, createCoalescingHandleSet } from './historyConfig';
+import { historyEquality, createCoalescingHandleSet, selectionAfterHistory } from './historyConfig';
 
 // Collapse a burst of rapid mutations (a drag, a synchronous cascade of sets)
 // into one undo step. Kept below the editor's 300ms write debounce so typing
@@ -53,6 +53,20 @@ export const useStore = create<AppState>()(
         )
     )
 );
+
+// History restores graph objects, while selection belongs to the live UI.
+// Reconcile both after every entry point (keyboard, toolbar and notices).
+const reconcileHistorySelection = (before: AppState) => {
+    const state = useStore.getState();
+    const previousIds = new Set(before.nodes.map(n => n.id));
+    const structureChanged = before.nodes.length !== state.nodes.length || state.nodes.some(n => !previousIds.has(n.id));
+    state.setSelectedCanvasNodeIds(selectionAfterHistory(state.nodes, before.selectedCanvasNodeIds, state.currentParentId, structureChanged));
+};
+const { undo: undoGraph, redo: redoGraph } = useStore.temporal.getState();
+useStore.temporal.setState({
+    undo: (steps) => { const before = useStore.getState(); undoGraph(steps); reconcileHistorySelection(before); },
+    redo: (steps) => { const before = useStore.getState(); redoGraph(steps); reconcileHistorySelection(before); },
+});
 
 // Let slices pause/clear history for programmatic writes without a circular
 // import back into this module.

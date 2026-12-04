@@ -4,7 +4,7 @@ import { cards, nodeByLabel, nodeText, seedCanvasState, waitForCanvasState } fro
 
 async function readAnonymousLocalNodeIds(page: import('@playwright/test').Page): Promise<string[]> {
     return page.evaluate(async () => {
-        const path = '/src/services/storage/LocalWorkspaceStore.ts';
+        const path = '/src/services/storage/workspace/LocalWorkspaceStore.ts';
         const record = await (await import(path)).loadLocalWorkspace('anonymous');
         return record?.nodes.map((node: { id: string }) => node.id) ?? [];
     });
@@ -18,6 +18,47 @@ async function readAnonymousLocalNodeIds(page: import('@playwright/test').Page):
  */
 
 test.describe('core: persistence (A)', () => {
+    test('the first edit after reload writes one changed node and preserves the others', async ({ page }) => {
+        await openCanvas(page);
+        await seedCanvasState(page, Array.from({ length: 3 }, (_, i) => ({
+            id: `incremental-${i}`, type: 'note', position: { x: i * 500, y: 100 },
+            style: { width: 432, height: 432 }, data: {
+                label: `Incremental ${i}`, viewMode: 'expanded',
+                content: [{ id: `incremental-body-${i}`, type: 'text', content: `Unchanged body ${i}` }],
+            },
+        })));
+        const dirty = () => page.evaluate(() => {
+            const store = (window as unknown as { __appStore: { getState(): { storage: { isLocalDirty: boolean } } } }).__appStore;
+            return store.getState().storage.isLocalDirty;
+        });
+        await expect.poll(dirty).toBe(false);
+        await reload(page);
+        await waitForCanvasState(page, s => s.nodes.some(n => n.id === 'incremental-0'), 'the restored graph');
+        await page.evaluate(() => {
+            const target = window as unknown as { __nodeWrites: string[]; __appStore: { getState(): { updateNodeData(id: string, data: Record<string, unknown>): void } } };
+            target.__nodeWrites = [];
+            const put = IDBObjectStore.prototype.put;
+            IDBObjectStore.prototype.put = function (...args: Parameters<IDBObjectStore['put']>) {
+                if (this.transaction.db.name === 'infonote-local-workspaces' && this.name === 'workspace-nodes') {
+                    target.__nodeWrites.push((args[0] as { id: string }).id);
+                }
+                return put.apply(this, args);
+            };
+            target.__appStore.getState().updateNodeData('incremental-0', { label: 'Changed after reload' });
+        });
+        await expect.poll(() => page.evaluate(() => (window as unknown as { __nodeWrites: string[] }).__nodeWrites.length)).toBeGreaterThan(0);
+        await expect.poll(dirty).toBe(false);
+        expect(await page.evaluate(() => (window as unknown as { __nodeWrites: string[] }).__nodeWrites)).toEqual(['incremental-0']);
+        await reload(page);
+        const saved = await waitForCanvasState(page, s => s.nodes.some(n => n.data?.label === 'Changed after reload'), 'the edited label on disk');
+        expect(saved.nodes).toHaveLength(3);
+        for (let i = 0; i < 3; i++) {
+            const data = saved.nodes.find(n => n.id === `incremental-${i}`)!.data;
+            expect(data?.content).toEqual([{ id: `incremental-body-${i}`, type: 'text', content: `Unchanged body ${i}` }]);
+            expect(data?.label).toBe(i === 0 ? 'Changed after reload' : `Incremental ${i}`);
+        }
+    });
+
     test('A0 opening a clean canvas does not mark the workspace unsaved', async ({ page }) => {
         await openCanvas(page);
         // React Flow's measurement and selection writes are not edits.

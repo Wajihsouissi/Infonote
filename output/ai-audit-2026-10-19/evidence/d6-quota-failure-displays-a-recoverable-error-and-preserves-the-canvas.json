@@ -1,0 +1,29 @@
+{
+  "id": "7ea10db7-93bd-439e-bdf9-759c105a53b0",
+  "role": "assistant",
+  "text": "",
+  "steps": [
+    {
+      "id": "0563b019-dabc-4f8d-bf20-8056f966ff28",
+      "kind": "result",
+      "text": "Answering directly",
+      "status": "done",
+      "phase": "route",
+      "startedAt": 1792366817658,
+      "endedAt": 1792366817658
+    }
+  ],
+  "intent": "ask",
+  "status": "error",
+  "createdNodeIds": [],
+  "at": "2026-10-18T23:40:17.658Z",
+  "provenance": {
+    "turnId": "7ea10db7-93bd-439e-bdf9-759c105a53b0",
+    "createdAt": "2026-10-18T23:40:17.660Z",
+    "model": null,
+    "effort": "efficient",
+    "prompt": "Give me a quick Orion launch checklist.",
+    "sources": []
+  },
+  "error": "Rate limit exceeded. Try again in 30 seconds."
+}

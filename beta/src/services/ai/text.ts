@@ -22,7 +22,12 @@ type ChatCompletionResponse = {
 };
 
 /** How a caller with `onDelta` receives the answer as it arrives. */
-type StreamOptions = AIRequestOptions & { onDelta: (delta: string) => void; signal?: AbortSignal };
+type StreamOptions = AIRequestOptions & {
+    onDelta: (delta: string) => void;
+    signal?: AbortSignal;
+    /** Structured artifacts must fail atomically instead of gluing JSON fragments. */
+    continueOnTruncation?: boolean;
+};
 
 /** The ceiling this request asked for, if it asked for one. */
 const ceilingFor = (options: AIRequestOptions): number | undefined =>
@@ -247,7 +252,7 @@ export async function streamText(prompt: string, options: StreamOptions): Promis
     let result = await streamTextOnce(prompt, options);
     let text = result.text;
 
-    for (let round = 0; round < MAX_CONTINUATIONS && result.truncated && !options.signal?.aborted; round += 1) {
+    for (let round = 0; round < MAX_CONTINUATIONS && result.truncated && options.continueOnTruncation !== false && !options.signal?.aborted; round += 1) {
         const before = text;
         let seamSent = false;
         try {

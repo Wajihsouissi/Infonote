@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chnk it · Video keyframes</title>
+<style>
+:root{color-scheme:dark;--bg:#050912;--panel:#0b1426;--muted:#a8bbd5;--line:#233652;--blue:#92cfff;--coral:#ff654c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#132650 0,transparent 48%),var(--bg);color:#f7faff;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding:52px 32px 60px}header{display:flex;justify-content:space-between;gap:32px;align-items:flex-start;margin-bottom:36px}
+.brand{font-weight:800;letter-spacing:-1.5px;font-size:35px}.brand span{color:var(--coral)}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:22px 0 8px}
+h1{font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 14px;max-width:700px}header p{color:var(--muted);max-width:640px;margin:0}
+nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding-top:8px}nav a{padding:10px 15px;border:1px solid var(--line);border-radius:10px;color:#dbeaff;text-decoration:none;background:#0b1426}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.frame{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.image-button{display:block;width:100%;padding:0;border:0;background:#050912;cursor:zoom-in}.image-button img{display:block;width:100%;height:auto}
+.meta{display:flex;gap:12px;align-items:center;padding:17px 20px 0}.number{width:35px;color:var(--blue);font:600 14px ui-monospace,monospace}h2{font-size:18px;margin:0;font-weight:650}.time{font-size:12px;color:var(--muted);margin:3px 0 0}.download{margin-left:auto;color:var(--blue);font-size:12px;text-decoration:none;white-space:nowrap}
+.motion{margin:12px 20px 20px 67px;color:var(--muted);font-size:13px;max-width:60ch}footer{padding-top:30px;color:var(--muted);font-size:12px}
+dialog{padding:0;border:1px solid var(--line);border-radius:12px;background:#050912;color:white;width:min(96vw,1720px);max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#000d}dialog img{display:block;width:100%;height:auto;max-height:84vh;object-fit:contain}.modal-bar{display:flex;justify-content:space-between;padding:10px 16px;gap:20px;align-items:center}#close{background:transparent;border:1px solid var(--line);border-radius:7px;color:white;padding:7px 13px;cursor:pointer}
+a:hover{color:white;border-color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:850px){main{padding:28px 16px}header{display:block}nav{justify-content:flex-start;margin-top:22px}.grid{grid-template-columns:1fr}.motion{margin-left:20px}h1{letter-spacing:-1px}}
+</style></head><body><main>
+<header><div><div class="brand">chnk <span>it.</span></div><p class="eyebrow">Video keyframes · NeuraFlow reference</p><h1>One small idea.<br>The whole picture.</h1><p>14 PNG keyframes across 11 scenes, following the 2:40 coffee-club story. Dark navy, blue glass, cyan rims and the real Chnk it canvas vocabulary.</p></div><nav><a href="storyboard.md">Storyboard</a><a href="prompts.md">Prompts</a><a href="prompts.json" download>Prompt JSON</a></nav></header>
+<section class="grid" aria-label="Ordered video keyframes"><article class="frame" id="scene-01">
+<button class="image-button" data-file="01-the-idea.png" data-title="01 · The idea" aria-label="Open The idea at full size"><img src="01-the-idea.png" alt="The idea — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">01</span><div><h2>The idea</h2><p class="time">0:00–0:07</p></div><a class="download" href="01-the-idea.png" download aria-label="Download The idea PNG">PNG ↗</a></div>
+<p class="motion">Type the idea, blink the cursor, then ease the camera forward.</p></article>
+<article class="frame" id="scene-02">
+<button class="image-button" data-file="02-one-idea-three-tools.png" data-title="02 · The problem" aria-label="Open The problem at full size"><img src="02-one-idea-three-tools.png" alt="The problem — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">02</span><div><h2>The problem</h2><p class="time">0:07–0:25</p></div><a class="download" href="02-one-idea-three-tools.png" download aria-label="Download The problem PNG">PNG ↗</a></div>
+<p class="motion">Introduce the document, whiteboard and hand-built map in sequence; let the three windows drift apart.</p></article>
+<article class="frame" id="scene-03">
+<button class="image-button" data-file="03-one-place.png" data-title="03 · The turn" aria-label="Open The turn at full size"><img src="03-one-place.png" alt="The turn — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">03</span><div><h2>The turn</h2><p class="time">0:25–0:30</p></div><a class="download" href="03-one-place.png" download aria-label="Download The turn PNG">PNG ↗</a></div>
+<p class="motion">Sweep the duplicate windows away. Settle on the dotted Chnk it canvas.</p></article>
+<article class="frame" id="scene-04">
+<button class="image-button" data-file="04-collect-and-connect.png" data-title="04 · Collect" aria-label="Open Collect at full size"><img src="04-collect-and-connect.png" alt="Collect — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">04</span><div><h2>Collect</h2><p class="time">0:30–0:45</p></div><a class="download" href="04-collect-and-connect.png" download aria-label="Download Collect PNG">PNG ↗</a></div>
+<p class="motion">Drop in the photo, colour swatches, link, checklist and table; draw one connection.</p></article>
+<article class="frame" id="scene-05">
+<button class="image-button" data-file="05-a-real-document.png" data-title="05 · Shape" aria-label="Open Shape at full size"><img src="05-a-real-document.png" alt="Shape — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">05</span><div><h2>Shape</h2><p class="time">0:45–1:05</p></div><a class="download" href="05-a-real-document.png" download aria-label="Download Shape PNG">PNG ↗</a></div>
+<p class="motion">Merge the pieces into a card, push into the document, then reveal the slash menu and blocks.</p></article>
+<article class="frame" id="scene-06a">
+<button class="image-button" data-file="06a-open-the-note.png" data-title="06a · Before the map" aria-label="Open Before the map at full size"><img src="06a-open-the-note.png" alt="Before the map — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">06a</span><div><h2>Before the map</h2><p class="time">1:05–1:12</p></div><a class="download" href="06a-open-the-note.png" download aria-label="Download Before the map PNG">PNG ↗</a></div>
+<p class="motion">Open the linear note. Hold this matching composition before the map appears.</p></article>
+<article class="frame" id="scene-06b">
+<button class="image-button" data-file="06b-note-becomes-mindmap.png" data-title="06b · The note becomes a mind map" aria-label="Open The note becomes a mind map at full size"><img src="06b-note-becomes-mindmap.png" alt="The note becomes a mind map — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">06b</span><div><h2>The note becomes a mind map</h2><p class="time">1:12–1:27</p></div><a class="download" href="06b-note-becomes-mindmap.png" download aria-label="Download The note becomes a mind map PNG">PNG ↗</a></div>
+<p class="motion">Lift headings into branches, add child nodes and draw connectors. Highlight the same Saturday pop-up text on both sides to show sync.</p></article>
+<article class="frame" id="scene-07">
+<button class="image-button" data-file="07-a-canvas-inside-every-card.png" data-title="07 · Go deeper" aria-label="Open Go deeper at full size"><img src="07-a-canvas-inside-every-card.png" alt="Go deeper — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">07</span><div><h2>Go deeper</h2><p class="time">1:27–1:47</p></div><a class="download" href="07-a-canvas-inside-every-card.png" download aria-label="Download Go deeper PNG">PNG ↗</a></div>
+<p class="motion">Push through Coffee club → Launch → Saturday pop-up, keeping the breadcrumb visible; then pull back.</p></article>
+<article class="frame" id="scene-08">
+<button class="image-button" data-file="08-overview-and-focus.png" data-title="08 · Overview and focus" aria-label="Open Overview and focus at full size"><img src="08-overview-and-focus.png" alt="Overview and focus — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">08</span><div><h2>Overview and focus</h2><p class="time">1:47–1:59</p></div><a class="download" href="08-overview-and-focus.png" download aria-label="Download Overview and focus PNG">PNG ↗</a></div>
+<p class="motion">Show side panel → center peek → full screen, then icon → folder → medium → expanded.</p></article>
+<article class="frame" id="scene-09a">
+<button class="image-button" data-file="09a-ai-ask.png" data-title="09a · AI — Ask" aria-label="Open AI — Ask at full size"><img src="09a-ai-ask.png" alt="AI — Ask — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">09a</span><div><h2>AI — Ask</h2><p class="time">1:59–2:07</p></div><a class="download" href="09a-ai-ask.png" download aria-label="Download AI — Ask PNG">PNG ↗</a></div>
+<p class="motion">Slide in the AI panel, attach the card, ask the question, then keep the answer on the canvas.</p></article>
+<article class="frame" id="scene-09b">
+<button class="image-button" data-file="09b-ai-create.png" data-title="09b · AI — Create" aria-label="Open AI — Create at full size"><img src="09b-ai-create.png" alt="AI — Create — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">09b</span><div><h2>AI — Create</h2><p class="time">2:07–2:15</p></div><a class="download" href="09b-ai-create.png" download aria-label="Download AI — Create PNG">PNG ↗</a></div>
+<p class="motion">Build the Saturday pop-up cards and their connections one piece at a time.</p></article>
+<article class="frame" id="scene-09c">
+<button class="image-button" data-file="09c-ai-write.png" data-title="09c · AI — Write" aria-label="Open AI — Write at full size"><img src="09c-ai-write.png" alt="AI — Write — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">09c</span><div><h2>AI — Write</h2><p class="time">2:15–2:22</p></div><a class="download" href="09c-ai-write.png" download aria-label="Download AI — Write PNG">PNG ↗</a></div>
+<p class="motion">Open Generate with AI inside the note and reveal the paragraph beside its insertion cursor.</p></article>
+<article class="frame" id="scene-10">
+<button class="image-button" data-file="10-the-whole-picture.png" data-title="10 · The whole journey" aria-label="Open The whole journey at full size"><img src="10-the-whole-picture.png" alt="The whole journey — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">10</span><div><h2>The whole journey</h2><p class="time">2:22–2:32</p></div><a class="download" href="10-the-whole-picture.png" download aria-label="Download The whole journey PNG">PNG ↗</a></div>
+<p class="motion">Pull back to the organized workspace. Keep the original small idea as the visual anchor.</p></article>
+<article class="frame" id="scene-11">
+<button class="image-button" data-file="11-end-card.png" data-title="11 · End card" aria-label="Open End card at full size"><img src="11-end-card.png" alt="End card — Chnk it cinematic marketing keyframe" loading="lazy" width="1672" height="941"></button>
+<div class="meta"><span class="number">11</span><div><h2>End card</h2><p class="time">2:32–2:40</p></div><a class="download" href="11-end-card.png" download aria-label="Download End card PNG">PNG ↗</a></div>
+<p class="motion">Resolve to the logo and tagline. Introduce the beta button, then the market-fit question.</p></article></section>
+<footer>Click any frame for its full-size view. 14 native PNGs at 1672 × 941, approximately 16:9. These are designed still keyframes for animation; the UI and AI examples are illustrative. AI features require sign-in. No beta URL was supplied, so the end frame contains no invented address.</footer>
+</main><dialog id="preview"><div class="modal-bar"><span id="preview-title"></span><button id="close" type="button">Close ×</button></div><img id="preview-image" alt=""></dialog>
+<script>
+const dialog=document.getElementById('preview'),large=document.getElementById('preview-image'),title=document.getElementById('preview-title');
+document.querySelectorAll('.image-button').forEach(button=>button.addEventListener('click',()=>{large.src=button.dataset.file;large.alt=button.dataset.title;title.textContent=button.dataset.title;dialog.showModal()}));
+document.getElementById('close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+</script></body></html>

@@ -1,5 +1,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { placeCaret, revealBlock, type CaretTarget } from '../caret';
+import { placeCaret, revealBlock, type CaretTarget } from '../text/caret';
+import type { Block } from '../types';
+import { serializeInline } from '../text/inlineFormat';
+import { renderContentWithLinks } from '../text/links';
 
 /** Frames to keep looking for a block that has not mounted yet. */
 const MOUNT_ATTEMPTS = 5;
@@ -9,6 +12,7 @@ const FOCUS_ATTEMPTS = 60;
 
 interface UseBlockFocusOptions {
     blockRefs: React.RefObject<Record<string, HTMLElement | null>>;
+    blocksRef: React.RefObject<Block[]>;
 }
 
 /**
@@ -18,7 +22,7 @@ interface UseBlockFocusOptions {
  * block exists, scrolling it into view unless the move was bookkeeping rather
  * than navigation (restoring focus after a drag).
  */
-export function useBlockFocus({ blockRefs }: UseBlockFocusOptions) {
+export function useBlockFocus({ blockRefs, blocksRef }: UseBlockFocusOptions) {
     const [focusId, setFocusId] = useState<string | null>(null);
     const caretRef = useRef<CaretTarget | null>(null);
     const silentRef = useRef(false);
@@ -51,6 +55,16 @@ export function useBlockFocus({ blockRefs }: UseBlockFocusOptions) {
         let frame: number | null = null;
 
         const apply = (el: HTMLElement) => {
+            // A structural command can update the active host (forward Delete,
+            // for example). Ordinary focused typing avoids prop-driven DOM
+            // replacement; an explicit focus request must reconcile this edit
+            // before placing its caret, or the next input overwrites the merge.
+            const block = blocksRef.current.find(block=>block.id===focusId);
+            const literal = block?.type === 'code';
+            if (block && el.isContentEditable && serializeInline(el,literal)!==block.content) {
+                if (literal) el.textContent=block.content;
+                else el.innerHTML=renderContentWithLinks(block.content);
+            }
             el.focus({ preventScroll: true });
             const silent = silentRef.current;
             silentRef.current = false;
@@ -92,7 +106,7 @@ export function useBlockFocus({ blockRefs }: UseBlockFocusOptions) {
             cancelled = true;
             if (frame !== null) cancelAnimationFrame(frame);
         };
-    }, [focusId, blockRefs]);
+    }, [focusId, blockRefs, blocksRef]);
 
     return { focusId, focusBlock, setCaret };
 }

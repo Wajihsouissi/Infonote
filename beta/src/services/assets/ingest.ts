@@ -10,7 +10,7 @@
  * dropped on the editor body went straight into the document. One funnel means
  * one limit, one error message, and one place that decides what a file becomes.
  */
-import { formatBytes, resolveMediaTypeFromFile, type ResolvedMediaType } from '../../features/editor/mediaTypes';
+import { formatBytes, resolveMediaTypeFromFile, type ResolvedMediaType } from '../../features/editor/blocks/media/mediaTypes';
 import { putAsset } from './assetStore';
 import { makeAssetRef } from './assetRef';
 

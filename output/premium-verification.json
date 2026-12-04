@@ -1,0 +1,32 @@
+[
+  {
+    "theme": "dark",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "themePersistence": "pass",
+    "faqKeyboard": "pass",
+    "comparison": "pass",
+    "pricingInput": "pass"
+  },
+  {
+    "theme": "light",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "themePersistence": "pass",
+    "faqKeyboard": "pass",
+    "comparison": "pass",
+    "pricingInput": "pass"
+  }
+]

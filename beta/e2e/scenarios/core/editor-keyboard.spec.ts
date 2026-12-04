@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from '../../support/fixtures';
-import { addNote, clickEmptyCanvas, focusEditor, openCanvas, typeBlock } from '../../support/canvas';
+import { addNote, clickEmptyCanvas, fitView, focusEditor, openCanvas, typeBlock } from '../../support/canvas';
 import { nodeByLabel, waitForCanvasState } from '../../support/canvasState';
 
 /**
@@ -172,7 +172,9 @@ test.describe('core: editor keyboard (K)', () => {
         });
         const node = page.locator('.react-flow__node[data-id="k8-node"]');
         await expect(node).toBeVisible();
-        await node.locator('.interaction-overlay').click({ force: true });
+        await fitView(page);
+        await page.bringToFront();
+        await node.locator('.interaction-overlay').click();
         const editable = node.locator('[contenteditable="true"]').first();
         await expect(editable).toBeVisible({ timeout: 15_000 });
         await editable.click();

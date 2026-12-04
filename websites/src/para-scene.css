@@ -1,0 +1,26 @@
+.para-home-title { fill:var(--text-main);font-size:17px;font-weight:600;letter-spacing:-.02em; }
+.para-routes { opacity:.45; }
+.para-note-meta { fill:var(--site-text-muted);font-size:10px; }
+.para-home-sub { fill:var(--site-text-muted);font-size:12px; }
+.para-home-example { fill:var(--site-text-muted);font-size:11px;opacity:.65; }
+.para-note-title { fill:var(--text-main);font-size:14px;font-weight:600; }
+.para-task { fill:var(--site-text-secondary);font-size:11px; }
+.para-caption { fill:var(--site-text-secondary);font-size:13px; }
+.para-done-label { fill:var(--bg-base);font-size:10px;font-weight:600; }
+.para-working-note { transform:translate(var(--para-right),0);animation-name:paraWorkingNote; }
+.para-complete { stroke-dasharray:11;animation-name:paraComplete;--t:2.45s;--d:.35s; }
+.para-done { animation-name:paraDone; }
+.mscene[data-compact] .para-home-title { font-size:14px; }
+.mscene[data-compact] .para-home-sub { font-size:10px; }
+.mscene[data-compact] .para-home-example { font-size:9px; }
+.mscene[data-compact] .para-note-title { font-size:10.5px; }
+.mscene[data-compact] .para-task { font-size:9px; }
+.mscene[data-compact] .para-note-meta { font-size:8.5px; }
+@keyframes paraWorkingNote {
+  0% { opacity:0;transform:translate(0,0) scale(.95); }
+  9% { opacity:1; }
+  27%,68% { opacity:1;transform:translate(0,var(--para-up)); }
+  100% { opacity:1;transform:translate(var(--para-right),0); }
+}
+@keyframes paraComplete { from { stroke-dashoffset:11; } to { stroke-dashoffset:0; } }
+@keyframes paraDone { from { opacity:0; } to { opacity:1; } }

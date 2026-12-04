@@ -1,0 +1,62 @@
+/* Geometry, paper and connections. Every scene has its own narrative clock. */
+.method-scene-svg { display:block;width:100%;height:100%;overflow:visible;font-family:var(--font-sans); }
+.method-scene-svg .ms-lines { fill:var(--site-text-muted);opacity:.26; }
+.ms-ghost { opacity:.17;color:var(--site-text-muted); }
+.ms-muted { fill:var(--site-text-muted); }
+.ms-folder-title { fill:var(--text-main);font-size:19px;font-weight:600;letter-spacing:-.015em; }
+.ms-folder-detail { font-size:12px; }
+.ms-paper-title { fill:var(--text-main);font-size:19px;font-weight:600;letter-spacing:-.015em; }
+.ms-node-title { fill:var(--text-main);font-size:20px;font-weight:600;letter-spacing:-.02em; }
+.ms-node-body { fill:var(--site-text-secondary);font-size:15px; }
+.ms-small-title { fill:var(--site-text-secondary);font-size:14px;font-weight:500; }
+.ms-note-meta { font-size:11px; }
+.ms-id { fill:var(--site-tone-violet);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums; }
+.ms-root-title { fill:var(--text-main);font-size:22px;font-weight:600;letter-spacing:-.02em; }
+.ms-sentence { fill:var(--text-main);font-weight:500;letter-spacing:-.015em; }
+.ms-atomic-title,.ms-insight-title { fill:var(--text-main);font-size:22px;font-weight:600;letter-spacing:-.02em; }
+.ms-sort-routes { opacity:.17; }
+.method-sort { --ms-duration:12s; }
+.method-branch { --ms-duration:10s; }
+
+.ms-motion { animation-duration:var(--ms-duration);animation-timing-function:cubic-bezier(.4,0,.2,1);animation-iteration-count:infinite;animation-fill-mode:both; }
+.ms-sort-context { animation-name:msSortContext; }
+.ms-sort-note { transform:translate(var(--archive-x),var(--archive-y));animation-name:msSortNote; }
+.ms-sort-photo,.ms-sort-tasks { transform:translate(var(--sort-x),var(--sort-y)); }
+.ms-sort-photo { animation-name:msSortPhoto; }
+.ms-sort-tasks { animation-name:msSortTasks; }
+.ms-sort-inbox { opacity:0;font-size:13px;animation-name:msSortInbox; }
+.ms-sort-done { stroke-dasharray:20;animation-name:msSortDone; }
+@keyframes msSortContext { 0%,15%{opacity:.7;}45%,96%{opacity:.18;}100%{opacity:.7;} }
+@keyframes msSortNote {
+  0%,11%{opacity:1;transform:translate(0,0) rotate(-4deg);}
+  25%{opacity:1;transform:translate(var(--project-x),calc(var(--project-y) - 42px)) rotate(0);}
+  32%,52%{opacity:1;transform:translate(var(--project-x),var(--project-y));}
+  60%{opacity:1;transform:translate(var(--project-x),calc(var(--project-y) - 64px));}
+  72%{opacity:1;transform:translate(var(--archive-x),calc(var(--archive-y) - 64px));}
+  80%,96%{opacity:1;transform:translate(var(--archive-x),var(--archive-y));}
+  98%{opacity:0;transform:translate(var(--archive-x),var(--archive-y));}
+  98.01%{opacity:0;transform:translate(0,0) rotate(-4deg);}
+  100%{opacity:1;transform:translate(0,0) rotate(-4deg);}
+}
+@keyframes msSortPhoto { 0%,23%{opacity:1;transform:translate(0,0) rotate(5deg);}36%{opacity:1;transform:translate(var(--sort-x),calc(var(--sort-y) - 38px)) rotate(0);}43%,96%{opacity:1;transform:translate(var(--sort-x),var(--sort-y));}98%{opacity:0;transform:translate(var(--sort-x),var(--sort-y));}98.01%{opacity:0;transform:translate(0,0) rotate(5deg);}100%{opacity:1;transform:translate(0,0) rotate(5deg);} }
+@keyframes msSortTasks { 0%,18%{opacity:1;transform:translate(0,0) rotate(-8deg);}31%{opacity:1;transform:translate(var(--sort-x),calc(var(--sort-y) - 32px)) rotate(0);}39%,96%{opacity:1;transform:translate(var(--sort-x),var(--sort-y));}98%{opacity:0;transform:translate(var(--sort-x),var(--sort-y));}98.01%{opacity:0;transform:translate(0,0) rotate(-8deg);}100%{opacity:1;transform:translate(0,0) rotate(-8deg);} }
+@keyframes msSortInbox { 0%,15%{opacity:1;}26%,96%{opacity:0;}100%{opacity:1;} }
+@keyframes msSortDone { 0%,43%{opacity:0;stroke-dashoffset:20;}50%,96%{opacity:1;stroke-dashoffset:0;}98%,100%{opacity:0;stroke-dashoffset:20;} }
+.ms-map-shell { animation-name:msMapShell; }
+.ms-map-sentence { opacity:0;animation-name:msMapSentence; }
+.ms-map-typing { animation-name:msMapTyping;animation-timing-function:steps(21,end); }
+.ms-map-core { animation-name:msMapCore; }
+.ms-map-node { animation-name:msMapNode; }
+.ms-map-node-1 { animation-delay:.17s; }.ms-map-node-2{animation-delay:.34s;}
+.ms-map-line { stroke-dasharray:1;animation-name:msMapLine;animation-timing-function:linear; }
+.ms-map-line-1{animation-delay:.17s;}.ms-map-line-2{animation-delay:.34s;}
+.ms-map-context { animation-name:msMapContext; }
+@keyframes msMapShell { 0%,28%{x:var(--seed-x);y:var(--seed-y);width:var(--seed-w);height:var(--seed-h);opacity:1;}46%,96%{x:var(--root-x);y:var(--root-y);width:var(--root-w);height:var(--root-h);opacity:1;}98%{x:var(--root-x);y:var(--root-y);width:var(--root-w);height:var(--root-h);opacity:0;}98.01%{x:var(--seed-x);y:var(--seed-y);width:var(--seed-w);height:var(--seed-h);opacity:0;}100%{x:var(--seed-x);y:var(--seed-y);width:var(--seed-w);height:var(--seed-h);opacity:1;} }
+@keyframes msMapSentence { 0%,28%{opacity:1;}35%,98%{opacity:0;}100%{opacity:1;} }
+@keyframes msMapTyping { 0%,3%{transform:scaleX(0);}24%,98%{transform:scaleX(1);}98.01%,100%{transform:scaleX(0);} }
+@keyframes msMapCore { 0%,35%{opacity:0;}46%,96%{opacity:1;}98%,100%{opacity:0;} }
+@keyframes msMapNode { 0%,41%{opacity:0;transform:translate(var(--branch-x),var(--branch-y)) scale(.9);}62%,94%{opacity:1;transform:translate(0,0) scale(1);}97%{opacity:0;transform:translate(0,0) scale(1);}98%,100%{opacity:0;transform:translate(var(--branch-x),var(--branch-y)) scale(.9);} }
+@keyframes msMapLine { 0%,43%{opacity:0;stroke-dashoffset:1;}60%,94%{opacity:1;stroke-dashoffset:0;}97%{opacity:0;stroke-dashoffset:0;}98%,100%{opacity:0;stroke-dashoffset:1;} }
+@keyframes msMapContext { 0%,55%{opacity:0;}76%,94%{opacity:.25;}98%,100%{opacity:0;} }
+@media(prefers-reduced-motion:reduce) { .method-scene-svg .ms-motion{animation:none!important;}.method-scene-svg .ms-sort-done{stroke-dashoffset:0;}.method-scene-svg .ms-map-line{stroke-dashoffset:0;} }
+

@@ -1,121 +1,94 @@
-import { DEFAULT_HIGHLIGHT_HUE, HIGHLIGHT_PATTERN } from '../inlineFormat';
-
-/**
- * Turning URLs in stored text into links, safely.
- *
- * The text is markdown, and it is rendered into a contentEditable — so anything
- * that reaches innerHTML has to be escaped first, and only http(s) may become a
- * clickable href.
- */
+import { DEFAULT_HIGHLIGHT_HUE, HIGHLIGHT_PATTERN } from './inlineFormat';
+import { toSafeHttpUrl } from './safeLink';
 
 export function isUrl(str: string): boolean {
-    const trimmed = str.trim();
-    // Match standard HTTP/HTTPS URLs or raw www. domains or valid domain patterns
-    const urlPattern = /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(\/[^\s]*)?$/i;
-    return urlPattern.test(trimmed);
+    return /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(\/[^\s]*)?$/i.test(str.trim());
 }
 
 function escapeHtml(value: string): string {
-    return value
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+const renderMarks = (html: string): string => html
+    .replace(/\*\*\*([\s\S]*?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\+\+([\s\S]*?)\+\+/g, '<u>$1</u>')
+    .replace(/(^|[^*])\*(?!\s)([\s\S]*?)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/~~([\s\S]*?)~~/g, '<s>$1</s>');
 
-function toSafeHttpUrl(value: string): string | null {
-    const normalized = value.startsWith('www.') ? `https://${value}` : value;
-    try {
-        const parsed = new URL(normalized);
-        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
-        return parsed.href;
-    } catch {
-        return null;
-    }
-}
-
-// Renders a single line of content to safe HTML with inline markdown support:
-// links ([label](url) + bare URLs), **bold**, *italic*, `code`, and ~~strike~~.
-// Everything is HTML-escaped FIRST, so user/AI text can never inject markup;
-// markdown markers survive escaping and are converted afterward.
-export function renderContentWithLinks(content: string): string {
+/** Recognize atoms before interpreting emphasis. URLs never pass through the
+ * mark renderer, and code cannot accidentally turn its contents into links.
+ * The private token prefix is absent from the input, so literal user data
+ * cannot impersonate an atom or disappear during restoration. */
+export function renderContentWithLinks(content: string, linkify = true): string {
     if (!content) return '';
-
-    // 1) Escape everything up front (XSS-safe baseline).
-    let html = escapeHtml(content);
-
-    // Recover a streamed label such as `**Solution:*` before regular emphasis
-    // parsing. This is a model truncation shape, not a user-authored literal,
-    // and without repair the marker remains visible in an otherwise formatted
-    // editor block.
+    const atoms: string[] = [];
+    let prefix = '\uE000chnk-inline-', collision = 0;
+    while (content.includes(prefix)) prefix = `\uE000chnk-inline-${++collision}-`;
+    const protect = (html: string) => { const token = prefix + atoms.length + '\uE001'; atoms.push(html); return token; };
+    let html = '', cursor = 0;
+    while (cursor < content.length) {
+        if (content[cursor] === '\x60') {
+            let length = 1;
+            while (content[cursor + length] === '\x60') length++;
+            const fence = '\x60'.repeat(length), end = content.indexOf(fence, cursor + length);
+            if (end >= 0 && end > cursor + length) {
+                const code = escapeHtml(content.slice(cursor + length, end));
+                html += protect('<code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85em; padding: 0.2em 0.4em; border-radius: 3px; color: #eb5757; background: var(--glass-bg, rgba(135,131,120,0.15));">' + code + '</code>');
+                cursor = end + length; continue;
+            }
+        }
+        if (linkify && content[cursor] === '[') {
+            const labelEnd = content.indexOf('](', cursor + 1);
+            if (labelEnd >= 0 && !content.slice(cursor, labelEnd).includes('\n')) {
+                let end = labelEnd + 2, depth = 1;
+                for (; end < content.length && depth; end++) {
+                    if (content[end] === '(') depth++;
+                    else if (content[end] === ')') depth--;
+                }
+                if (!depth) {
+                    const url = content.slice(labelEnd + 2, end - 1);
+                    const label = content.slice(cursor + 1, labelEnd);
+                    const internal = /^chnk:\/\/(page|node)\/([A-Za-z0-9_-]+)$/.exec(url);
+                    const href = !/[\s<>]/.test(url) ? toSafeHttpUrl(url) : null;
+                    if (internal && label) {
+                        const attribute = internal[1] === 'page' ? 'data-page-id' : 'data-cite-node';
+                        const className = internal[1] === 'page' ? 'editor-page-chip' : 'editor-cite-chip';
+                        // Firefox cannot focus anchors nested in an editable.
+                        // An atomic link-role span retains keyboard access there.
+                        html += protect('<span ' + attribute + '="' + escapeHtml(internal[2]) + '" contenteditable="false" role="link" tabindex="0" class="' + className + '">' + renderContentWithLinks(label, false) + '</span>');
+                    } else if (href && label) {
+                        html += protect('<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" class="editor-inline-link" style="text-decoration: underline; font-weight: 500;">' + renderContentWithLinks(label, false) + '</a>');
+                    } else html += escapeHtml(content.slice(cursor, end));
+                    cursor = end; continue;
+                }
+            }
+        }
+        if (linkify && /[hw]/i.test(content[cursor]) && /^(?:https?:\/\/|www\.)/i.test(content.slice(cursor, cursor + 8))
+            && (cursor === 0 || !/[\w]/.test(content[cursor - 1]))) {
+            const raw = /^(?:https?:\/\/|www\.)[^\s<>"']+/i.exec(content.slice(cursor))?.[0];
+            if (raw) {
+                let url = raw.replace(/[.,!?;:]+$/, '');
+                const before = content.slice(0, cursor);
+                const surrounding = /(\*{1,3}|\+\+|~~)$/.exec(before)?.[1]
+                    ?? (/==(?:[a-z]+\|)?$/.test(before) ? '==' : null);
+                if (surrounding && url.endsWith(surrounding)) url = url.slice(0, -surrounding.length);
+                for (const [open, close] of [['(', ')'], ['[', ']'], ['{', '}']]) {
+                    while (url.endsWith(close) && url.split(close).length > url.split(open).length) url = url.slice(0, -1);
+                }
+                const href = toSafeHttpUrl(url);
+                if (href) {
+                    html += protect('<a href="' + escapeHtml(href) + '" data-bare-url="true" target="_blank" rel="noopener noreferrer" class="editor-inline-link" style="text-decoration: underline; font-weight: 500;">' + escapeHtml(url) + '</a>');
+                    cursor += url.length; continue;
+                }
+            }
+        }
+        html += escapeHtml(content[cursor++]);
+    }
+    // Preserve the existing repair for a streamed, truncated model label.
     html = html.replace(/^(\s*)\*{1,2}([^\s*:\n][^*:\n]{0,78}:)\*(?!\*)\s*/, '$1<strong>$2</strong> ');
-
-    // 2) Protect inline code spans so their contents aren't treated as
-    //    bold/italic/links. Stash them and restore at the very end.
-    const codeStash: string[] = [];
-    html = html.replace(/`([^`]+)`/g, (_m, code: string) => {
-        const token = `\uE000${codeStash.length}\uE001`;
-        
-        // Parse basic markdown emphasis inside the code span so users can have bold code
-        const innerHTML = code
-            .replace(/\*\*\*([\s\S]*?)\*\*\*/g, '<strong><em>$1</em></strong>')
-            .replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\+\+([\s\S]*?)\+\+/g, '<u>$1</u>')
-            .replace(/(^|[^*])\*(?!\s)([\s\S]*?)\*(?!\*)/g, '$1<em>$2</em>')
-            .replace(/~~([\s\S]*?)~~/g, '<s>$1</s>');
-
-        codeStash.push(
-            `<code style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 0.85em; padding: 0.2em 0.4em; border-radius: 3px; color: #eb5757; background: var(--glass-bg, rgba(135,131,120,0.15));">${innerHTML}</code>`
-        );
-        return token;
-    });
-
-    // 2.5) Inline page chips: [Title](chnk://page/<id>) -> an atomic, non-editable
-    //      chip. CSS adds the 📄 icon so the title stays clean for serialization.
-    html = html.replace(/\[([^\]]+)\]\(chnk:\/\/page\/([A-Za-z0-9_-]+)\)/g, (_m, title: string, id: string) =>
-        `<a data-page-id="${escapeHtml(id)}" contenteditable="false" class="editor-page-chip">${title}</a>`
-    );
-
-    // 2.55) Node citations: [Title](chnk://node/<id>) -> an atomic chip that
-    //       flies the canvas to the card the AI leaned on. Same mechanism as the
-    //       page chip above rather than a second one, so it serialises, copies
-    //       and survives a round trip like every other inline chip already does.
-    //       See features/ai/aiCitations.ts.
-    html = html.replace(/\[([^\]]+)\]\(chnk:\/\/node\/([A-Za-z0-9_-]+)\)/g, (_m, title: string, id: string) =>
-        `<a data-cite-node="${escapeHtml(id)}" contenteditable="false" class="editor-cite-chip">${title}</a>`
-    );
-
-    // 2.6) Highlights: ==hue|text== (or a bare ==text==) -> <mark>. Before links
-    //      and emphasis so markers *inside* a highlight still convert, and the
-    //      hue comes from a fixed alternation so it can't inject an attribute.
-    html = html.replace(HIGHLIGHT_PATTERN, (_m, hue: string | undefined, text: string) =>
-        `<mark class="editor-mark" data-hue="${hue || DEFAULT_HIGHLIGHT_HUE}">${text}</mark>`
-    );
-
-    // 3) Links: [label](url) and bare URLs (operating on the escaped string).
-    //    Groups: 1=label, 2=markdownUrl, 3=rawUrl.
-    const linkPattern = /\[([^\]]+)\]\(([^\s()<>]+)\)|((?:https?:\/\/|www\.)[^\s()<>]+(?:\([\w\d]+\)|[^\s`!()[\]{};:'".,<>?«»“”‘’]))/gi;
-    html = html.replace(linkPattern, (match, label: string, markdownUrl: string, rawUrl: string) => {
-        const url = label ? markdownUrl : rawUrl;
-        // The URL was escaped, so &→&amp;. Decode for validation/href value.
-        const href = toSafeHttpUrl((url || '').replace(/&amp;/g, '&'));
-        if (!href) return match;
-        const text = label || rawUrl;
-        return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="editor-inline-link" style="text-decoration: underline; font-weight: 500;">${text}</a>`;
-    });
-
-    // 4) Emphasis. Bold before italic so ** isn't eaten by the * rule.
-    //    Underline (++x++) runs before italic too so its plus signs are safe.
-    html = html
-        .replace(/\*\*\*([\s\S]*?)\*\*\*/g, '<strong><em>$1</em></strong>')
-        .replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\+\+([\s\S]*?)\+\+/g, '<u>$1</u>')
-        .replace(/(^|[^*])\*(?!\s)([\s\S]*?)\*(?!\*)/g, '$1<em>$2</em>')
-        .replace(/~~([\s\S]*?)~~/g, '<s>$1</s>');
-
-    // 5) Restore protected code spans.
-    html = html.replace(/\uE000(\d+)\uE001/g, (_m, i: string) => codeStash[Number(i)] || '');
-
-    return html;
+    html = html.replace(HIGHLIGHT_PATTERN, (_match, hue: string | undefined, text: string) =>
+        '<mark class="editor-mark" data-hue="' + (hue || DEFAULT_HIGHLIGHT_HUE) + '">' + text + '</mark>');
+    html = renderMarks(html);
+    return html.replace(new RegExp(prefix + '(\\d+)\uE001', 'g'), (_match, index: string) => atoms[Number(index)] ?? _match);
 }

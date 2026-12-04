@@ -1,8 +1,11 @@
 import { useState, useCallback, useRef, useLayoutEffect } from 'react';
 import type { Block, BlockType, BlockMetadata } from '../types';
 import { v4 as uuidv4 } from 'uuid';
-import { createGalleryMetadata, getGalleryItems, isGalleryMember } from '../galleryTypes';
-import { emptyColumnsMetadata, emptyTableMetadata } from '../menuBlocks';
+import { createGalleryMetadata, getGalleryItems, isGalleryMember } from '../gallery/galleryTypes';
+import { emptyColumnsMetadata, emptyTableMetadata } from '../ui/menus/block/menuBlocks';
+import { spawnBlockNodeBelow, requestBlockFocus } from '../drag/canvasBlockSpawn';
+import { beginHistoryGesture, endHistoryGesture } from '../../../store/temporalControl';
+import { useStore } from '../../../store/useStore';
 
 interface SlashCommandProps {
     editorRef: React.RefObject<HTMLDivElement | null>;
@@ -11,6 +14,8 @@ interface SlashCommandProps {
     setBlocks: React.Dispatch<React.SetStateAction<Block[]>>;
     debouncedOnUpdate: (newBlocks: Block[]) => void;
     setFocusId: (id: string | null) => void;
+    singleBlockOnly?: boolean;
+    nodeId?: string;
 }
 
 export function useSlashCommand({
@@ -19,6 +24,8 @@ export function useSlashCommand({
     setBlocks,
     debouncedOnUpdate,
     setFocusId,
+    singleBlockOnly,
+    nodeId,
 }: SlashCommandProps) {
     const [slashMenuState, setSlashMenuState] = useState<{ anchorRect: DOMRect | { top: number; left: number; bottom: number }, blockId: string } | null>(null);
     const slashMenuStateRef = useRef(slashMenuState);
@@ -29,6 +36,7 @@ export function useSlashCommand({
     const convertBlock = useCallback((id: string | undefined, type: BlockType, metadata?: BlockMetadata, content?: string) => {
         const targetId = id || (slashMenuStateRef.current ? slashMenuStateRef.current.blockId : null);
         if (!targetId) return;
+        const canvasDivider = type === 'divider' && singleBlockOnly && nodeId;
 
         // A divider has no editable content, so it never registers a focusable
         // DOM ref. Converting a block to one used to leave focus with nowhere
@@ -50,6 +58,8 @@ export function useSlashCommand({
             }
         }
 
+        if (canvasDivider) beginHistoryGesture(useStore.getState());
+        try {
         setBlocks(prev => {
             const index = prev.findIndex(b => b.id === targetId);
             if (index === -1) return prev;
@@ -105,7 +115,7 @@ export function useSlashCommand({
                 }
             }
 
-            if (type === 'divider' && trailingTextBlockId && !updated.some(b => b.id === trailingTextBlockId)) {
+            if (type === 'divider' && !canvasDivider && trailingTextBlockId && !updated.some(b => b.id === trailingTextBlockId)) {
                 updated.splice(index + 1, 0, { id: trailingTextBlockId, type: 'text', content: '', indent: currentBlock.indent || 0 });
             }
 
@@ -123,9 +133,13 @@ export function useSlashCommand({
         //     }
         // }
 
-        setFocusId(trailingTextBlockId || targetId);
+        if (canvasDivider && trailingTextBlockId) {
+            spawnBlockNodeBelow(nodeId!, { id: trailingTextBlockId, type: 'text', content: '' });
+            requestBlockFocus(trailingTextBlockId);
+        } else setFocusId(trailingTextBlockId || targetId);
         setSlashMenuState(null);
-    }, [debouncedOnUpdate, setBlocks, setFocusId, blocksRef]); // `blocks` deliberately absent: the ref is the live list
+        } finally { if (canvasDivider) endHistoryGesture(useStore.getState()); }
+    }, [debouncedOnUpdate, setBlocks, setFocusId, blocksRef, singleBlockOnly, nodeId]); // `blocks` deliberately absent: the ref is the live list
 
     const handleSlashOpen = useCallback((id: string) => {
         const selection = window.getSelection();

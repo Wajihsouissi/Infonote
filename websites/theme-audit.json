@@ -1,0 +1,105 @@
+{
+  "files": [
+    "ai-showcase.css",
+    "comparison-section.css",
+    "ComparisonSection.tsx",
+    "connected-ai.css",
+    "core-feature-rail.css",
+    "CoreFeatureRail.tsx",
+    "CoreFeatureVisuals.tsx",
+    "EverydayHandoff.tsx",
+    "faq-section.css",
+    "FAQSection.tsx",
+    "feature-bento.css",
+    "FeatureExtras.tsx",
+    "FeatureGhostIcon.tsx",
+    "FeatureIllustrations.tsx",
+    "ghost-block-field.css",
+    "journey-scenes.css",
+    "marketing-note.css",
+    "mcp-showcase.css",
+    "MCPLaunchInterior.tsx",
+    "MCPLaunchPlan.tsx",
+    "MCPNodeReplicas.tsx",
+    "MCPProviderShell.tsx",
+    "MCPWorkspace.tsx",
+    "method-stories.css",
+    "methodology.css",
+    "MethodStoryIllustrations.tsx",
+    "peek-overlay.css",
+    "styles.css",
+    "theme-tokens.css"
+  ],
+  "exceptions": [
+    "Authored user-facing color-block swatches",
+    "SVG alpha masks that encode geometry",
+    "Physical shadow paint and alpha",
+    "Existing token fallbacks",
+    "Existing photographic/bitmap assets",
+    "Dedicated provider roles with original Ink chrome protected"
+  ],
+  "initialInventory": {
+    "hexOccurrences": 505,
+    "distinctHexSpellings": 360
+  },
+  "protectedInkPaints": 36,
+  "note": "Initial inventory includes masks, content swatches and fallbacks; it is not a defect count. Root semantic declarations preserve legacy Ink values. Paper-derived roles and topic ghost adaptation are scoped to light mode; Paper ghost opacity is .32, while existing Ink component values remain. Native palette and transition are imported unchanged.",
+  "schemaVersion": 1,
+  "sourceRoot": "src",
+  "protectedInkBreakdown": {
+    "materialGhostAndAISend": 12,
+    "providerChrome": 24,
+    "providerCount": 4,
+    "rolesPerProvider": 6
+  },
+  "sources": {
+    "nativePalette": "../beta/src/styles/design/colours.css",
+    "semanticLayer": "src/theme-tokens.css",
+    "bootstrap": "index.html",
+    "control": "src/ThemeToggle.tsx",
+    "transition": "../beta/src/utils/themeTransition.ts",
+    "guard": "scripts/check-theme.mjs"
+  },
+  "verification": {
+    "build": "Passed after final mobile SVG visibility fix",
+    "paintGuard": {
+      "result": "passed",
+      "exactPaintCount": 36,
+      "additionalChecks": [
+        "Direct token self-reference rejection",
+        "Required Paper-only ghost selector"
+      ],
+      "limit": "Specified paint baseline; no full dependency-cycle analysis or historical pixel comparison"
+    },
+    "detector": {
+      "result": [],
+      "runs": 1,
+      "timing": "Before final mobile-only theme SVG display exception; not rerun afterward"
+    },
+    "runtime": {
+      "keyboardDarkToLight": "Selected FAQ answer retained: What can I put inside a note?",
+      "reload": "Saved Light preference retained",
+      "mobile": {
+        "viewportWidth": 390,
+        "documentWidth": 375,
+        "horizontalOverflow": false,
+        "themeSvgDisplay": "block",
+        "themeSvgWidthApprox": 18
+      }
+    },
+    "representativeContrast": {
+      "paperBody": 7.38,
+      "paperCardSecondary": 5.6,
+      "paperMuted": 6.31,
+      "inkSecondary": 10.45
+    },
+    "review": {
+      "disposition": "Ship",
+      "materialFindings": 0,
+      "basis": "Source review, eleven representative captures and supplied runtime evidence",
+      "limit": "Representative consistency and protected paint values, not every historical frame"
+    },
+    "artifactsRoot": "../.impeccable/review/theme",
+    "graphify": "Attempted; unavailable because Bun was missing"
+  }
+}

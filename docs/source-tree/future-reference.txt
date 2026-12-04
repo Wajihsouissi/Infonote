@@ -1,0 +1,694 @@
+future-features/legacy-app/
+|-- src/
+|   |-- assets/
+|   |   |-- icons/
+|   |   |   |-- Activity.svg
+|   |   |   |-- AlertCircle.svg
+|   |   |   |-- AlertTriangle.svg
+|   |   |   |-- AlignCenter.svg
+|   |   |   |-- AlignLeft.svg
+|   |   |   |-- AlignRight.svg
+|   |   |   |-- AppWindow.svg
+|   |   |   |-- ArrowDown.svg
+|   |   |   |-- ArrowLeft.svg
+|   |   |   |-- ArrowRight.svg
+|   |   |   |-- ArrowRightLeft.svg
+|   |   |   |-- ArrowUp.svg
+|   |   |   |-- ArrowUpRight.svg
+|   |   |   |-- BadgeCheck.svg
+|   |   |   |-- BarChart3.svg
+|   |   |   |-- Bold.svg
+|   |   |   |-- BookOpen.svg
+|   |   |   |-- Box.svg
+|   |   |   |-- BrainCircuit.svg
+|   |   |   |-- Bug.svg
+|   |   |   |-- Calendar.svg
+|   |   |   |-- Camera.svg
+|   |   |   |-- Check.svg
+|   |   |   |-- CheckCircle.svg
+|   |   |   |-- CheckCircle2.svg
+|   |   |   |-- CheckSquare.svg
+|   |   |   |-- ChevronDown.svg
+|   |   |   |-- ChevronLeft.svg
+|   |   |   |-- ChevronRight.svg
+|   |   |   |-- ChevronsUpDown.svg
+|   |   |   |-- ChevronUp.svg
+|   |   |   |-- CircleDot.svg
+|   |   |   |-- Clipboard.svg
+|   |   |   |-- ClipboardList.svg
+|   |   |   |-- ClipboardPaste.svg
+|   |   |   |-- Clock.svg
+|   |   |   |-- Cloud.svg
+|   |   |   |-- CloudAlert.svg
+|   |   |   |-- CloudCheck.svg
+|   |   |   |-- CloudDownload.svg
+|   |   |   |-- CloudOff.svg
+|   |   |   |-- CloudSync.svg
+|   |   |   |-- CloudUpload.svg
+|   |   |   |-- Code.svg
+|   |   |   |-- Copy.svg
+|   |   |   |-- CornerDownLeft.svg
+|   |   |   |-- CornerDownRight.svg
+|   |   |   |-- Crosshair.svg
+|   |   |   |-- Cuboid.svg
+|   |   |   |-- Database.svg
+|   |   |   |-- Download.svg
+|   |   |   |-- Edit3.svg
+|   |   |   |-- Eraser.svg
+|   |   |   |-- Expand.svg
+|   |   |   |-- ExternalLink.svg
+|   |   |   |-- Eye.svg
+|   |   |   |-- EyeOff.svg
+|   |   |   |-- File.svg
+|   |   |   |-- FileText.svg
+|   |   |   |-- Filter.svg
+|   |   |   |-- Flag.svg
+|   |   |   |-- Folder.svg
+|   |   |   |-- FolderCheck.svg
+|   |   |   |-- FolderOpen.svg
+|   |   |   |-- FolderSync.svg
+|   |   |   |-- FolderX.svg
+|   |   |   |-- Frame.svg
+|   |   |   |-- Gauge.svg
+|   |   |   |-- GitBranch.svg
+|   |   |   |-- GitMerge.svg
+|   |   |   |-- Globe.svg
+|   |   |   |-- Grid.svg
+|   |   |   |-- Grid3x3.svg
+|   |   |   |-- GripHorizontal.svg
+|   |   |   |-- GripVertical.svg
+|   |   |   |-- HardDrive.svg
+|   |   |   |-- Hash.svg
+|   |   |   |-- History.svg
+|   |   |   |-- Home.svg
+|   |   |   |-- Image.svg
+|   |   |   |-- ImageOff.svg
+|   |   |   |-- ImagePlus.svg
+|   |   |   |-- Info.svg
+|   |   |   |-- Italic.svg
+|   |   |   |-- Keyboard.svg
+|   |   |   |-- Layers.svg
+|   |   |   |-- Layout.svg
+|   |   |   |-- LayoutGrid.svg
+|   |   |   |-- LayoutList.svg
+|   |   |   |-- LayoutTemplate.svg
+|   |   |   |-- Library.svg
+|   |   |   |-- Link.svg
+|   |   |   |-- Link2.svg
+|   |   |   |-- List.svg
+|   |   |   |-- ListCollapse.svg
+|   |   |   |-- ListTodo.svg
+|   |   |   |-- Lock.svg
+|   |   |   |-- LogIn.svg
+|   |   |   |-- LogOut.svg
+|   |   |   |-- Mail.svg
+|   |   |   |-- Map.svg
+|   |   |   |-- Maximize2.svg
+|   |   |   |-- Menu.svg
+|   |   |   |-- MessageSquare.svg
+|   |   |   |-- Minus.svg
+|   |   |   |-- Monitor.svg
+|   |   |   |-- Moon.svg
+|   |   |   |-- MoreHorizontal.svg
+|   |   |   |-- Network.svg
+|   |   |   |-- Palette.svg
+|   |   |   |-- PanelLeft.svg
+|   |   |   |-- PanelLeftClose.svg
+|   |   |   |-- PanelLeftOpen.svg
+|   |   |   |-- PanelRight.svg
+|   |   |   |-- Paperclip.svg
+|   |   |   |-- Pencil.svg
+|   |   |   |-- PenLine.svg
+|   |   |   |-- Play.svg
+|   |   |   |-- Plus.svg
+|   |   |   |-- README.md
+|   |   |   |-- Redo.svg
+|   |   |   |-- RefreshCw.svg
+|   |   |   |-- RotateCcw.svg
+|   |   |   |-- Save.svg
+|   |   |   |-- Scaling.svg
+|   |   |   |-- Scan.svg
+|   |   |   |-- Scissors.svg
+|   |   |   |-- Search.svg
+|   |   |   |-- Send.svg
+|   |   |   |-- Settings.svg
+|   |   |   |-- Shield.svg
+|   |   |   |-- ShieldAlert.svg
+|   |   |   |-- ShoppingBag.svg
+|   |   |   |-- Sliders.svg
+|   |   |   |-- SlidersHorizontal.svg
+|   |   |   |-- Sparkles.svg
+|   |   |   |-- Spline.svg
+|   |   |   |-- SquarePen.svg
+|   |   |   |-- Star.svg
+|   |   |   |-- StickyNote.svg
+|   |   |   |-- Strikethrough.svg
+|   |   |   |-- Sun.svg
+|   |   |   |-- Tag.svg
+|   |   |   |-- Text.svg
+|   |   |   |-- Trash.svg
+|   |   |   |-- Trash2.svg
+|   |   |   |-- Tv.svg
+|   |   |   |-- Type.svg
+|   |   |   |-- Underline.svg
+|   |   |   |-- Undo.svg
+|   |   |   |-- Undo2.svg
+|   |   |   |-- Unlink.svg
+|   |   |   |-- Upload.svg
+|   |   |   |-- UploadCloud.svg
+|   |   |   |-- User.svg
+|   |   |   |-- UserCheck.svg
+|   |   |   |-- UserPlus.svg
+|   |   |   |-- Users.svg
+|   |   |   |-- Video.svg
+|   |   |   |-- Waypoints.svg
+|   |   |   |-- Workflow.svg
+|   |   |   |-- X.svg
+|   |   |   |-- Zap.svg
+|   |   |   |-- ZoomIn.svg
+|   |   |   `-- ZoomOut.svg
+|   |   |-- Chunk-AI.mp4
+|   |   |-- mindmap_visual.png
+|   |   `-- react.svg
+|   |-- components/
+|   |   |-- icons/
+|   |   |   |-- createIcon.tsx
+|   |   |   `-- index.ts
+|   |   |-- ui/
+|   |   |   |-- border-beam.tsx
+|   |   |   |-- Button.module.css
+|   |   |   |-- Button.tsx
+|   |   |   |-- CrystalLoader.module.css
+|   |   |   |-- CrystalLoader.tsx
+|   |   |   |-- DuotoneIcon.tsx
+|   |   |   |-- link-preview.tsx
+|   |   |   |-- number-ticker.tsx
+|   |   |   |-- Tabs.module.css
+|   |   |   `-- Tabs.tsx
+|   |   `-- ErrorBoundary.tsx
+|   |-- config/
+|   |   |-- aiEffort.ts
+|   |   |-- aiModels.ts
+|   |   |-- featureFlags.ts
+|   |   `-- layout.ts
+|   |-- features/
+|   |   |-- admin/
+|   |   |   |-- hooks/
+|   |   |   |   `-- useSiteTelemetry.ts
+|   |   |   |-- AdminDashboard.module.css
+|   |   |   |-- AdminDashboard.tsx
+|   |   |   `-- AdminGate.tsx
+|   |   |-- ai/
+|   |   |   |-- aiCanvasOperations.ts
+|   |   |   |-- AICanvasOrganizationPreview.module.css
+|   |   |   |-- AICanvasOrganizationPreview.tsx
+|   |   |   |-- aiCanvasStream.ts
+|   |   |   |-- AIChatHistory.module.css
+|   |   |   |-- AIChatHistory.tsx
+|   |   |   |-- AICitationPreview.module.css
+|   |   |   |-- AICitationPreview.tsx
+|   |   |   |-- aiCitations.ts
+|   |   |   |-- AIClarifierOverlay.module.css
+|   |   |   |-- AIClarifierOverlay.tsx
+|   |   |   |-- AIClarifyForm.module.css
+|   |   |   |-- AIClarifyForm.tsx
+|   |   |   |-- AICommandPicker.tsx
+|   |   |   |-- aiCommands.ts
+|   |   |   |-- aiCompose.ts
+|   |   |   |-- AIContextBar.module.css
+|   |   |   |-- AIContextBar.tsx
+|   |   |   |-- AIMarkdown.tsx
+|   |   |   |-- AIMentionPicker.module.css
+|   |   |   |-- AIMentionPicker.tsx
+|   |   |   |-- AIPanel.module.css
+|   |   |   |-- AIPanel.tsx
+|   |   |   |-- aiPrompt.ts
+|   |   |   |-- AIProvenanceMark.module.css
+|   |   |   |-- AIProvenanceMark.tsx
+|   |   |   |-- AIRegenerateDialog.module.css
+|   |   |   |-- AIRegenerateDialog.tsx
+|   |   |   |-- aiResultUtils.ts
+|   |   |   |-- aiRouter.ts
+|   |   |   |-- aiRunner.ts
+|   |   |   |-- AIRunTrace.module.css
+|   |   |   |-- AIRunTrace.tsx
+|   |   |   |-- aiScope.ts
+|   |   |   |-- aiStrategy.ts
+|   |   |   |-- aiTelemetry.ts
+|   |   |   |-- AIThinkingOrb.tsx
+|   |   |   |-- AITurnResult.module.css
+|   |   |   |-- AITurnResult.tsx
+|   |   |   |-- aiTypes.ts
+|   |   |   |-- attachments.ts
+|   |   |   |-- canvasContext.ts
+|   |   |   |-- SelectedNodeStrip.module.css
+|   |   |   `-- SelectedNodeStrip.tsx
+|   |   |-- auth/
+|   |   |   |-- AuthContext.ts
+|   |   |   |-- authFlow.ts
+|   |   |   |-- AuthModal.module.css
+|   |   |   |-- AuthModal.tsx
+|   |   |   |-- AuthPage.module.css
+|   |   |   |-- AuthProvider.tsx
+|   |   |   |-- LoginPage.tsx
+|   |   |   |-- ProfilePage.module.css
+|   |   |   |-- ProfilePage.tsx
+|   |   |   |-- SignupPage.tsx
+|   |   |   |-- UpdatePasswordPage.tsx
+|   |   |   |-- useAuth.ts
+|   |   |   |-- WelcomeModal.module.css
+|   |   |   `-- WelcomeModal.tsx
+|   |   |-- block/
+|   |   |   |-- BlockLodBody.module.css
+|   |   |   |-- BlockLodBody.tsx
+|   |   |   |-- BlockNode.module.css
+|   |   |   `-- BlockNode.tsx
+|   |   |-- canvas/
+|   |   |   |-- hooks/
+|   |   |   |   |-- index.ts
+|   |   |   |   |-- lodStore.ts
+|   |   |   |   |-- useCanvasDetail.ts
+|   |   |   |   |-- useCanvasDrop.ts
+|   |   |   |   |-- useCanvasNodeDrag.ts
+|   |   |   |   |-- useCanvasStoreSelectors.ts
+|   |   |   |   |-- useCanvasViewport.ts
+|   |   |   |   `-- useRealtimeSync.ts
+|   |   |   |-- BranchDeleteConfirmation.module.css
+|   |   |   |-- BranchDeleteConfirmation.tsx
+|   |   |   |-- CanvasBoard.module.css
+|   |   |   |-- CanvasBoard.tsx
+|   |   |   |-- CanvasContextMenu.module.css
+|   |   |   |-- CanvasContextMenu.tsx
+|   |   |   |-- CanvasMiniMap.tsx
+|   |   |   |-- CanvasSlashMenu.module.css
+|   |   |   |-- CanvasSlashMenu.tsx
+|   |   |   |-- CenteredEdge.tsx
+|   |   |   |-- CloudLoadModal.tsx
+|   |   |   |-- CloudSyncModal.tsx
+|   |   |   |-- CustomConnectionLine.tsx
+|   |   |   |-- DragChip.module.css
+|   |   |   |-- DragChip.tsx
+|   |   |   |-- LiveCursors.module.css
+|   |   |   |-- LiveCursors.tsx
+|   |   |   |-- LocalSyncModal.tsx
+|   |   |   |-- nodeMemo.ts
+|   |   |   |-- NotionImportModal.tsx
+|   |   |   |-- ShareWorkspaceModal.tsx
+|   |   |   |-- useDelayedFlag.ts
+|   |   |   |-- WorkspaceLoadOverlay.module.css
+|   |   |   `-- WorkspaceLoadOverlay.tsx
+|   |   |-- card/
+|   |   |   |-- hooks/
+|   |   |   |   |-- index.ts
+|   |   |   |   |-- mountScheduler.ts
+|   |   |   |   |-- useLazyRender.ts
+|   |   |   |   |-- useNoteMetadata.ts
+|   |   |   |   `-- useScheduledMount.ts
+|   |   |   |-- meta/
+|   |   |   |   |-- CardMetaBar.module.css
+|   |   |   |   |-- CardMetaBar.tsx
+|   |   |   |   `-- MetaPopover.tsx
+|   |   |   |-- properties/
+|   |   |   |   |-- AddPropertyMenu.tsx
+|   |   |   |   |-- AssigneeProperty.tsx
+|   |   |   |   |-- DateProperty.tsx
+|   |   |   |   |-- NotePropertiesPanel.tsx
+|   |   |   |   |-- PriorityProperty.tsx
+|   |   |   |   |-- ProgressProperty.tsx
+|   |   |   |   |-- Properties.module.css
+|   |   |   |   |-- propertyIcons.ts
+|   |   |   |   |-- PropertyRow.tsx
+|   |   |   |   |-- StatusProperty.tsx
+|   |   |   |   `-- UrlProperty.tsx
+|   |   |   |-- solar/
+|   |   |   |   |-- index.ts
+|   |   |   |   |-- LazySolarIcon.tsx
+|   |   |   |   |-- legacyIcons.ts
+|   |   |   |   |-- solarCatalog.ts
+|   |   |   |   |-- solarCore.ts
+|   |   |   |   `-- solarRest.ts
+|   |   |   |-- tasks/
+|   |   |   |   |-- CardTasks.module.css
+|   |   |   |   |-- CardTasksModal.tsx
+|   |   |   |   |-- TaskDetail.tsx
+|   |   |   |   |-- TaskList.tsx
+|   |   |   |   `-- TaskProgress.tsx
+|   |   |   |-- AISkeletonCard.module.css
+|   |   |   |-- AISkeletonCard.tsx
+|   |   |   |-- cardTasks.ts
+|   |   |   |-- ChunkItPanel.module.css
+|   |   |   |-- ChunkItPanel.tsx
+|   |   |   |-- chunkItUtils.ts
+|   |   |   |-- ConvertCardModal.module.css
+|   |   |   |-- ConvertCardModal.tsx
+|   |   |   |-- CoverPicker.tsx
+|   |   |   |-- EmojiPickerPanel.tsx
+|   |   |   |-- FolderArt.module.css
+|   |   |   |-- FolderArt.tsx
+|   |   |   |-- FusedNoteNode.module.css
+|   |   |   |-- FusedNoteNode.tsx
+|   |   |   |-- iconMap.ts
+|   |   |   |-- IconPicker.module.css
+|   |   |   |-- IconPicker.tsx
+|   |   |   |-- NoteBody.module.css
+|   |   |   |-- NoteBody.tsx
+|   |   |   |-- NoteBodyPreview.module.css
+|   |   |   |-- NoteBodyPreview.tsx
+|   |   |   |-- NoteCard.module.css
+|   |   |   |-- NoteCard.tsx
+|   |   |   |-- NoteCoverSection.tsx
+|   |   |   |-- NoteExpandedContent.tsx
+|   |   |   |-- NoteFooterStats.tsx
+|   |   |   |-- NoteMetadataSection.tsx
+|   |   |   `-- SkeletonLoader.tsx
+|   |   |-- clipboard/
+|   |   |   |-- clipboardPayload.ts
+|   |   |   `-- writeClipboard.ts
+|   |   |-- editor/
+|   |   |   |-- blocks/
+|   |   |   |   |-- ColorBlock.tsx
+|   |   |   |   |-- colorUtils.ts
+|   |   |   |   |-- ColumnsBlock.module.css
+|   |   |   |   |-- ColumnsBlock.tsx
+|   |   |   |   |-- ContainerBlock.module.css
+|   |   |   |   |-- ContainerBlock.tsx
+|   |   |   |   |-- LinkBlock.module.css
+|   |   |   |   |-- LinkBlock.tsx
+|   |   |   |   |-- MediaPlaceholder.module.css
+|   |   |   |   |-- MediaPlaceholder.tsx
+|   |   |   |   |-- mediaThumbnail.ts
+|   |   |   |   |-- mediaTypes.ts
+|   |   |   |   |-- PageBlock.module.css
+|   |   |   |   `-- ResizableMediaWrapper.tsx
+|   |   |   |-- document/
+|   |   |   |   `-- tableLayout.ts
+|   |   |   |-- drag/
+|   |   |   |   `-- blockDragLock.ts
+|   |   |   |-- gallery/
+|   |   |   |   |-- GalleryBlock.module.css
+|   |   |   |   |-- GalleryBlock.tsx
+|   |   |   |   |-- galleryTypes.ts
+|   |   |   |   `-- useTileFlip.ts
+|   |   |   |-- hooks/
+|   |   |   |   |-- useBlockCommands.ts
+|   |   |   |   |-- useBlockDragAndDrop.ts
+|   |   |   |   |-- useBlockSelection.ts
+|   |   |   |   `-- useSlashCommand.ts
+|   |   |   |-- specifications/
+|   |   |   |   `-- test_specifications.md
+|   |   |   |-- text/
+|   |   |   |   |-- inlineFormat.ts
+|   |   |   |   |-- markdownShortcuts.ts
+|   |   |   |   `-- pasteUtils.ts
+|   |   |   |-- ui/
+|   |   |   |   |-- BlockMenu.tsx
+|   |   |   |   |-- ColorBlockModal.module.css
+|   |   |   |   |-- ColorBlockModal.tsx
+|   |   |   |   |-- CustomDateTimePicker.module.css
+|   |   |   |   |-- CustomDateTimePicker.tsx
+|   |   |   |   |-- FloatingToolbar.tsx
+|   |   |   |   |-- menuConstants.tsx
+|   |   |   |   |-- SelectionCapsule.module.css
+|   |   |   |   |-- SelectionCapsule.tsx
+|   |   |   |   `-- SlashMenu.tsx
+|   |   |   |-- BlockComponents.tsx
+|   |   |   |-- BlockEditor.module.css
+|   |   |   |-- BlockEditor.tsx
+|   |   |   |-- BlockItem.tsx
+|   |   |   |-- SortableBlockWrapper.tsx
+|   |   |   `-- types.ts
+|   |   |-- file/
+|   |   |   |-- delimited.ts
+|   |   |   |-- FileArt.module.css
+|   |   |   |-- FileArt.tsx
+|   |   |   |-- FileCard.module.css
+|   |   |   |-- FileCard.tsx
+|   |   |   |-- fileKinds.ts
+|   |   |   |-- fileRenderers.module.css
+|   |   |   |-- fileRenderers.tsx
+|   |   |   |-- fileView.ts
+|   |   |   |-- FileViewer.module.css
+|   |   |   |-- FileViewer.tsx
+|   |   |   `-- index.ts
+|   |   |-- kanban/
+|   |   |   |-- calendarModel.ts
+|   |   |   |-- KanbanBlockPreview.tsx
+|   |   |   |-- KanbanCalendar.module.css
+|   |   |   |-- KanbanCalendar.tsx
+|   |   |   |-- KanbanCalendarChip.tsx
+|   |   |   |-- KanbanCalendarDay.tsx
+|   |   |   |-- KanbanCalendarTaskChip.tsx
+|   |   |   |-- KanbanCalendarTray.tsx
+|   |   |   |-- KanbanCard.module.css
+|   |   |   |-- KanbanCard.tsx
+|   |   |   |-- KanbanColumnDeleteModal.module.css
+|   |   |   |-- KanbanColumnDeleteModal.tsx
+|   |   |   |-- kanbanDragScale.ts
+|   |   |   |-- KanbanLane.tsx
+|   |   |   |-- KanbanNode.module.css
+|   |   |   |-- KanbanNode.tsx
+|   |   |   |-- KanbanTimedEvent.tsx
+|   |   |   |-- KanbanTimeGrid.module.css
+|   |   |   |-- KanbanTimeGrid.tsx
+|   |   |   |-- kanbanTypes.ts
+|   |   |   `-- KanbanYearGrid.tsx
+|   |   |-- landing/
+|   |   |   |-- hooks/
+|   |   |   |   `-- useDashboardData.ts
+|   |   |   |-- LandingPage.module.css
+|   |   |   `-- LandingPage.tsx
+|   |   |-- marketplace/
+|   |   |   |-- MarketplacePage.module.css
+|   |   |   `-- MarketplacePage.tsx
+|   |   |-- navigation/
+|   |   |   |-- Breadcrumbs.module.css
+|   |   |   `-- Breadcrumbs.tsx
+|   |   |-- search/
+|   |   |   |-- search.worker.ts
+|   |   |   |-- SearchResults.tsx
+|   |   |   `-- searchUtils.ts
+|   |   |-- sync/
+|   |   |   `-- SyncCoordinator.tsx
+|   |   |-- templates/
+|   |   |   |-- templateDefinitions.ts
+|   |   |   `-- TemplatePreviewModal.tsx
+|   |   |-- ui/
+|   |   |   |-- feedback/
+|   |   |   |   |-- AnonSaveReminder.module.css
+|   |   |   |   |-- AnonSaveReminder.tsx
+|   |   |   |   |-- LimitNoticeModal.module.css
+|   |   |   |   `-- LimitNoticeModal.tsx
+|   |   |   |-- hooks/
+|   |   |   |   |-- modifierKeysStore.ts
+|   |   |   |   `-- useModifierKeys.ts
+|   |   |   |-- panels/
+|   |   |   |   |-- CenterModal.tsx
+|   |   |   |   |-- FullscreenModal.module.css
+|   |   |   |   |-- FullscreenModal.tsx
+|   |   |   |   |-- FullscreenNoteList.module.css
+|   |   |   |   |-- FullscreenNoteList.tsx
+|   |   |   |   |-- peekContent.tsx
+|   |   |   |   |-- SidePanel.tsx
+|   |   |   |   |-- SidePeek.module.css
+|   |   |   |   |-- SidePeek.tsx
+|   |   |   |   |-- TableOfContentsPanel.module.css
+|   |   |   |   `-- TableOfContentsPanel.tsx
+|   |   |   |-- preferences/
+|   |   |   |   |-- KeyboardShortcutsPanel.module.css
+|   |   |   |   |-- KeyboardShortcutsPanel.tsx
+|   |   |   |   |-- ThemeSwitcher.module.css
+|   |   |   |   `-- ThemeSwitcher.tsx
+|   |   |   |-- toolbars/
+|   |   |   |   |-- BottomMenu.module.css
+|   |   |   |   |-- BottomMenu.tsx
+|   |   |   |   |-- EdgeEditingToolbar.module.css
+|   |   |   |   |-- EdgeEditingToolbar.tsx
+|   |   |   |   |-- HistoryControls.module.css
+|   |   |   |   |-- HistoryControls.tsx
+|   |   |   |   |-- MultiSelectionToolbar.module.css
+|   |   |   |   `-- MultiSelectionToolbar.tsx
+|   |   |   |-- CanvasLimitBadge.module.css
+|   |   |   |-- CanvasLimitBadge.tsx
+|   |   |   |-- ChipInput.module.css
+|   |   |   |-- ChipInput.tsx
+|   |   |   |-- CustomDatePicker.module.css
+|   |   |   |-- CustomDatePicker.tsx
+|   |   |   |-- CustomSelect.module.css
+|   |   |   |-- CustomSelect.tsx
+|   |   |   |-- HomeButton.module.css
+|   |   |   |-- HomeButton.tsx
+|   |   |   |-- MediaLightbox.module.css
+|   |   |   |-- MediaLightbox.tsx
+|   |   |   |-- MetadataPanel.module.css
+|   |   |   |-- MetadataPanel.tsx
+|   |   |   |-- ModifierKeyIndicator.module.css
+|   |   |   |-- ModifierKeyIndicator.tsx
+|   |   |   |-- PeekMenu.tsx
+|   |   |   |-- StorageChoiceModal.module.css
+|   |   |   |-- StorageChoiceModal.tsx
+|   |   |   |-- StorageControls.module.css
+|   |   |   |-- StorageControls.tsx
+|   |   |   |-- Tooltip.module.css
+|   |   |   `-- Tooltip.tsx
+|   |   `-- youtube/
+|   |       |-- index.ts
+|   |       |-- studyAiService.ts
+|   |       |-- YouTubeNode.module.css
+|   |       |-- YouTubeNode.tsx
+|   |       |-- YouTubePlayer.module.css
+|   |       |-- YouTubePlayer.tsx
+|   |       |-- YouTubeStudio.module.css
+|   |       |-- YouTubeStudio.tsx
+|   |       |-- youtubeStudy.ts
+|   |       `-- youtubeTranscriptService.ts
+|   |-- lib/
+|   |   `-- utils.ts
+|   |-- services/
+|   |   |-- assets/
+|   |   |   |-- AssetMedia.module.css
+|   |   |   |-- AssetMedia.tsx
+|   |   |   |-- assetRef.ts
+|   |   |   |-- assetStore.ts
+|   |   |   |-- assetSync.ts
+|   |   |   |-- folderAssets.ts
+|   |   |   |-- index.ts
+|   |   |   |-- ingest.ts
+|   |   |   `-- useAssetUrl.ts
+|   |   |-- notion/
+|   |   |   |-- notionConverter.ts
+|   |   |   `-- notionImport.ts
+|   |   |-- storage/
+|   |   |   |-- AIChatCloudStore.ts
+|   |   |   |-- AIChatStore.ts
+|   |   |   |-- FileSystemBackend.ts
+|   |   |   |-- LocalWorkspaceStore.ts
+|   |   |   |-- storagePreference.ts
+|   |   |   `-- types.ts
+|   |   |-- supabase/
+|   |   |   `-- client.ts
+|   |   |-- aiAuthHeader.ts
+|   |   |-- aiService.ts
+|   |   |-- cloudSync.ts
+|   |   |-- collaboration.ts
+|   |   |-- errorTelemetry.ts
+|   |   |-- FileSystemStorage.ts
+|   |   |-- metadataService.ts
+|   |   |-- realtimeSync.ts
+|   |   |-- searchService.ts
+|   |   |-- StorageManager.ts
+|   |   |-- syncController.ts
+|   |   `-- tocService.ts
+|   |-- store/
+|   |   |-- slices/
+|   |   |   |-- aiSlice.ts
+|   |   |   |-- authSlice.ts
+|   |   |   |-- navigationSlice.ts
+|   |   |   |-- nodeSlice.ts
+|   |   |   |-- storageSlice.ts
+|   |   |   `-- uiSlice.ts
+|   |   |-- blockNodeStyle.ts
+|   |   |-- contentHydration.ts
+|   |   |-- contentSync.ts
+|   |   |-- historyConfig.ts
+|   |   |-- nodeIndex.ts
+|   |   |-- nodeLimits.ts
+|   |   |-- temporalControl.ts
+|   |   |-- types.ts
+|   |   |-- useContentNodes.ts
+|   |   `-- useStore.ts
+|   |-- styles/
+|   |   |-- DESIGN_SYSTEM.md
+|   |   `-- design-system.css
+|   |-- The-website/
+|   |   |-- illustrations/
+|   |   |   |-- FlowStateIllustration.tsx
+|   |   |   |-- InfiniteCanvasIllustration.tsx
+|   |   |   |-- LocalStorageIllustration.tsx
+|   |   |   |-- MindmappingIllustration.tsx
+|   |   |   |-- mock-elements.tsx
+|   |   |   |-- ParaMethodIllustration.tsx
+|   |   |   |-- scene-kit.tsx
+|   |   |   |-- SecondBrainIllustration.tsx
+|   |   |   |-- StepCaptureIllustration.tsx
+|   |   |   |-- StepChunkIllustration.tsx
+|   |   |   |-- StepConnectIllustration.tsx
+|   |   |   `-- ZettelkastenIllustration.tsx
+|   |   |-- journey/
+|   |   |   |-- .impeccable/
+|   |   |   |   `-- design.json
+|   |   |   |-- DESIGN.md
+|   |   |   |-- journeyData.ts
+|   |   |   |-- JourneyPage.module.css
+|   |   |   |-- JourneyPage.tsx
+|   |   |   |-- JourneyPrimitives.tsx
+|   |   |   |-- JourneyScenes.tsx
+|   |   |   `-- useJourneyMotion.ts
+|   |   |-- website3test/
+|   |   |   |-- .impeccable/
+|   |   |   |   `-- design.json
+|   |   |   |-- DESIGN.md
+|   |   |   |-- main.tsx
+|   |   |   |-- researchStory.ts
+|   |   |   |-- useResearchMotion.ts
+|   |   |   |-- Website3TestPage.module.css
+|   |   |   `-- Website3TestPage.tsx
+|   |   |-- website4test/
+|   |   |   |-- components/
+|   |   |   |   |-- ChapterRail.tsx
+|   |   |   |   |-- ConnectionDemo.module.css
+|   |   |   |   |-- ConnectionDemo.tsx
+|   |   |   |   |-- DeskReference.tsx
+|   |   |   |   |-- Faq.tsx
+|   |   |   |   |-- ResearchCard.module.css
+|   |   |   |   |-- ResearchCard.tsx
+|   |   |   |   `-- StorageExplainer.tsx
+|   |   |   |-- scenes/
+|   |   |   |   |-- AssistScene.tsx
+|   |   |   |   |-- ChunkScene.tsx
+|   |   |   |   |-- ClosingScene.tsx
+|   |   |   |   |-- CollectionScene.tsx
+|   |   |   |   |-- ConnectionScene.tsx
+|   |   |   |   |-- DepthScene.tsx
+|   |   |   |   |-- PlanScene.tsx
+|   |   |   |   |-- Scenes.module.css
+|   |   |   |   `-- useWires.ts
+|   |   |   |-- physics.ts
+|   |   |   |-- researchStory.ts
+|   |   |   |-- useResearchStoryMotion.ts
+|   |   |   |-- Website4TestPage.module.css
+|   |   |   `-- Website4TestPage.tsx
+|   |   |-- FeaturesPage.tsx
+|   |   |-- MarketingPage.module.css
+|   |   `-- MarketingPage.tsx
+|   |-- utils/
+|   |   |-- cardDate.ts
+|   |   |-- colorUtils.ts
+|   |   |-- findNonOverlappingPosition.ts
+|   |   |-- performance.ts
+|   |   |-- themeTransition.ts
+|   |   `-- throttle.ts
+|   |-- App.tsx
+|   |-- ARCHITECTURE.md
+|   |-- main.tsx
+|   |-- types.ts
+|   `-- vite-env.d.ts
+|-- api/
+|   |-- _lib/
+|   |   |-- aiGuard.js
+|   |   |-- aiUpstream.d.ts
+|   |   |-- aiUpstream.js
+|   |   |-- geminiSearch.d.ts
+|   |   `-- geminiSearch.js
+|   |-- ai/
+|   |   |-- grounded.js
+|   |   |-- image.js
+|   |   |-- stream.js
+|   |   `-- text.js
+|   |-- notion/
+|   |   |-- fetch.js
+|   |   `-- search.js
+|   |-- workspace/
+|   |   |-- invite-health.js
+|   |   `-- invite.js
+|   `-- youtube/
+|       `-- transcript.js

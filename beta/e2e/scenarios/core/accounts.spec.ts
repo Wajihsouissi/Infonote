@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../../support/fixtures';
-import { addNote, NODE as PANE_NODE, openCanvas, PANE, reload } from '../../support/canvas';
+import { addNote, NODE as PANE_NODE, openCanvas, PANE, reload, selectNode } from '../../support/canvas';
 import { makeCards, readCanvasState, type CanvasStateNode, seedCanvasState, waitForCanvasState } from '../../support/canvasState';
 
 /**
@@ -235,12 +235,27 @@ test.describe('core: guest nesting limit (N)', () => {
     }
 
     async function dragOnto(page: Page, from: string, to: string): Promise<void> {
-        const handle = page.locator(`${PANE_NODE}[data-id="${from}"] .custom-drag-handle`).first();
+        const handle = page.locator(`${PANE_NODE}[data-id="${from}"]`);
         const target = page.locator(`${PANE_NODE}[data-id="${to}"]`);
-        const a = (await handle.boundingBox())!;
+        await selectNode(handle);
+        await expect(handle.locator('[data-canvas-node-interaction="interact"]')).toBeVisible();
+        const dragSurface = handle.locator('[class*="minimalHeader"].custom-drag-handle');
+        await expect(dragSurface).toBeVisible();
+        const a = (await dragSurface.boundingBox())!;
         const b = (await target.boundingBox())!;
-        await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+        await expect.poll(() => page.evaluate(({ x, y, id }) => {
+            const hit = document.elementFromPoint(x, y);
+            const node = hit?.closest('.react-flow__node');
+            return Boolean(hit?.closest('.custom-drag-handle')) && !hit?.closest('.nodrag')
+                && node?.getAttribute('data-id') === id
+                && node.classList.contains('draggable');
+        }, { x: a.x + a.width / 2, y: a.y + 4, id: from })).toBe(true);
+        // Start on the visible card interaction surface. The outer React Flow
+        // node also bounds portals above the card, which are not draggable.
+        await page.mouse.move(a.x + a.width / 2, a.y + 4);
         await page.mouse.down();
+        await page.mouse.move(a.x + a.width / 2 + 40, a.y + 4, { steps: 8 });
+        await expect(page.locator('body')).toHaveClass(/chnk-it-node-dragging/);
         // Intermediate moves: React Flow and the drop-target check both need them.
         await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 12 });
         await page.waitForTimeout(150);

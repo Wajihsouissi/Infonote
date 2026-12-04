@@ -1,0 +1,624 @@
+- generic [ref=e3]:
+  - link "Skip to content" [ref=e4] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e5]:
+    - link "Chnk it, back to top" [ref=e6] [cursor=pointer]:
+      - /url: "#top"
+      - generic [ref=e12]: Chnk it
+    - navigation "Main navigation" [ref=e13]:
+      - link "The journey" [ref=e14] [cursor=pointer]:
+        - /url: "#journey"
+      - link "Your method" [ref=e15] [cursor=pointer]:
+        - /url: "#methods"
+      - link "What’s next" [ref=e16] [cursor=pointer]:
+        - /url: "#next"
+    - generic [ref=e17]:
+      - button "Sign in" [ref=e18] [cursor=pointer]
+      - button "Try the canvas" [ref=e19] [cursor=pointer]
+  - main [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: A new way to think in pieces
+        - heading "Start with a thought. See the whole picture." [level=1] [ref=e30]: Start with a thought.See the whole picture.
+        - paragraph [ref=e31]: Chnk it gives an idea room to become notes, connections, references, and a plan. Every piece stays part of the same story.
+        - generic [ref=e32]:
+          - button "Start with one idea" [ref=e33] [cursor=pointer]
+          - link "Explore the journey" [ref=e39] [cursor=pointer]:
+            - /url: "#journey"
+      - generic "Illustrative Chnk it canvas with an idea and connected notes" [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: A new idea
+            - generic [ref=e55]: 100%
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - generic [ref=e77]: Visual direction
+              - img "Three everyday garments arranged as a visual reference" [ref=e78]
+            - generic [ref=e81]:
+              - generic [ref=e82]:
+                - generic [ref=e90]: Business idea
+                - generic [ref=e91]: •••
+              - generic [ref=e92]:
+                - generic [ref=e93]: The thought
+                - strong [ref=e94]: What if getting dressed felt simpler?
+                - paragraph [ref=e95]: Fewer, better pieces for everyday life.
+            - generic [ref=e97]:
+              - generic [ref=e103]: Film reference
+              - generic [ref=e104]: Shape, movement, feeling
+            - generic [ref=e105]: One idea. Room for everything.
+      - generic [ref=e107]:
+        - generic [ref=e108]: One canvas. Every layer of an idea.
+        - link "Scroll to follow it" [ref=e109] [cursor=pointer]:
+          - /url: "#journey"
+    - region [ref=e114]:
+      - generic [ref=e115]:
+        - text: One idea, eighteen steps
+        - heading "Follow the thought." [level=2] [ref=e116]
+        - paragraph [ref=e117]: Watch one note change shape, then open it without losing the work inside.
+      - generic [ref=e118]:
+        - generic:
+          - generic "Illustrative Chnk it story scene 1 of 3":
+            - generic:
+              - generic:
+                - generic: Everyday uniform
+                - generic:
+                  - paragraph
+                  - paragraph
+                  - paragraph
+                  - paragraph
+                  - paragraph
+          - generic: 01 / 18
+        - generic [ref=e119]:
+          - region [ref=e120]:
+            - generic [ref=e121]:
+              - generic [ref=e122]: "01"
+              - paragraph [ref=e123]: Write the first thought
+              - heading "It starts inside a card." [level=3] [ref=e124]
+              - paragraph [ref=e125]: A rough idea for an everyday clothing line becomes a real note. Scroll to write the first lines.
+          - region [ref=e126]:
+            - generic [ref=e127]:
+              - generic [ref=e128]: "02"
+              - paragraph [ref=e129]: Open the idea
+              - heading "The note becomes a map." [level=3] [ref=e130]
+              - paragraph [ref=e131]: Move into the card. Its written blocks separate into connected ideas around one fused note, then more possibilities appear as wireframes.
+          - region [ref=e132]:
+            - generic [ref=e133]:
+              - generic [ref=e134]: "03"
+              - paragraph [ref=e135]: Bring it together
+              - heading "A card with room to grow." [level=3] [ref=e136]
+              - paragraph [ref=e137]: The fused note becomes a card. An image, table, video reference, and link arrive one by one, while the next blocks wait as outlines.
+          - region [ref=e138]:
+            - generic [ref=e139]:
+              - generic [ref=e140]: "04"
+              - paragraph [ref=e141]: Keep the canvas close
+              - heading "Side peek." [level=3] [ref=e142]
+              - paragraph [ref=e143]: Write beside the canvas and see the new line in the same card.
+          - region [ref=e144]:
+            - generic [ref=e145]:
+              - generic [ref=e146]: "05"
+              - paragraph [ref=e147]: Open the note
+              - heading "Center peek." [level=3] [ref=e148]
+              - paragraph [ref=e149]: The side pane becomes a centered view of the same note.
+          - region [ref=e150]:
+            - generic [ref=e151]:
+              - generic [ref=e152]: "06"
+              - paragraph [ref=e153]: Focus on writing
+              - heading "Fullscreen." [level=3] [ref=e154]
+              - paragraph [ref=e155]: The same note becomes a full writing workspace.
+          - region [ref=e156]:
+            - generic [ref=e157]:
+              - generic [ref=e158]: "07"
+              - paragraph [ref=e159]: Build the note
+              - heading "Thoughts become blocks." [level=3] [ref=e160]
+              - paragraph [ref=e161]: The note rail folds away while headings, an image, and a table take shape together.
+          - region [ref=e162]:
+            - generic [ref=e163]:
+              - generic [ref=e164]: "08"
+              - paragraph [ref=e165]: Move ideas freely
+              - heading "Rearrange any block." [level=3] [ref=e166]
+              - paragraph [ref=e167]: Drag a task above the visual references and the document keeps the new order.
+          - region [ref=e168]:
+            - generic [ref=e169]:
+              - generic [ref=e170]: "09"
+              - paragraph [ref=e171]: Write side by side
+              - heading "A second note opens." [level=3] [ref=e172]
+              - paragraph [ref=e173]: Everyday Uniform stays open while Launch Question slides into the other half of the same fullscreen workspace.
+          - region [ref=e174]:
+            - generic [ref=e175]:
+              - generic [ref=e176]: "10"
+              - paragraph [ref=e177]: Plan the story
+              - heading "A launch takes shape." [level=3] [ref=e178]
+              - paragraph [ref=e179]: The second note grows with styled text, a quote, a callout, numbered steps, bullets, and a toggle.
+          - region [ref=e180]:
+            - generic [ref=e181]:
+              - generic [ref=e182]: "11"
+              - paragraph [ref=e183]: Collect the references
+              - heading "Bring the assets together." [level=3] [ref=e184]
+              - paragraph [ref=e185]: Five overlapping images form a real collage board. A short note introduces three video studies side by side.
+          - region [ref=e186]:
+            - generic [ref=e187]:
+              - generic [ref=e188]: "12"
+              - paragraph [ref=e189]: Build the release
+              - heading "Give the plan a place." [level=3] [ref=e190]
+              - paragraph [ref=e191]: After the film references, the launch note ends with one Campaign calendar page.
+          - region [ref=e192]:
+            - generic [ref=e193]:
+              - generic [ref=e194]: "13"
+              - paragraph [ref=e195]: Make it yours
+              - heading "Color belongs here too." [level=3] [ref=e196]
+              - paragraph [ref=e197]: Six real color blocks complete the palette inside Everyday Uniform.
+          - region [ref=e198]:
+            - generic [ref=e199]:
+              - generic [ref=e200]: "14"
+              - paragraph [ref=e201]: Back to the big picture
+              - heading "Two notes, one canvas." [level=3] [ref=e202]
+              - paragraph [ref=e203]: Everyday Uniform and Launch Question leave fullscreen together and settle as two expanded cards on the canvas.
+          - region [ref=e204]:
+            - generic [ref=e205]:
+              - generic [ref=e206]: "15"
+              - paragraph [ref=e207]: Give a story its place
+              - heading "A note becomes a folder." [level=3] [ref=e208]
+              - paragraph [ref=e209]: Everyday Uniform stays open. Launch Question folds into a folder beside it.
+          - region [ref=e210]:
+            - generic [ref=e211]:
+              - generic [ref=e212]: "16"
+              - paragraph [ref=e213]: Keep references close
+              - heading "A card for the visual direction." [level=3] [ref=e214]
+              - paragraph [ref=e215]: The medium view holds a quick reference among the larger ideas.
+          - region [ref=e216]:
+            - generic [ref=e217]:
+              - generic [ref=e218]: "17"
+              - paragraph [ref=e219]: See the small shape
+              - heading "An idea at a glance." [level=3] [ref=e220]
+              - paragraph [ref=e221]: The icon view gives the first collection a compact home.
+          - region [ref=e222]:
+            - generic [ref=e223]:
+              - generic [ref=e224]: "18"
+              - paragraph [ref=e225]: One line is enough
+              - heading "Five ways to see a card." [level=3] [ref=e226]
+              - paragraph [ref=e227]: An inline card joins the expanded note, folder, medium card, and icon card on the same canvas.
+    - region "Ask the canvas. Keep the answer." [ref=e228]:
+      - generic [ref=e230]:
+        - generic:
+          - generic: Chnk it AI
+          - heading "Ask the canvas. Keep the answer." [level=2]: Ask the canvas.Keep the answer.
+          - paragraph: Your ideas are already here. AI helps you see what they could become.
+        - generic:
+          - generic:
+            - generic: Three directions from one note
+            - generic: Editable on your canvas
+        - generic [ref=e231]:
+          - generic [ref=e232]:
+            - generic [ref=e239]: Turn Everyday Uniform into a launch plan
+            - generic [ref=e240]: Reading Everyday Uniform
+            - button "Show the AI plan" [ref=e241] [cursor=pointer]
+          - generic "Explore the generated cards" [ref=e246]:
+            - generic [ref=e247]: Focus a card
+            - button "Audience" [ref=e248] [cursor=pointer]
+            - button "First collection" [ref=e249] [cursor=pointer]
+            - button "Launch" [ref=e250] [cursor=pointer]
+        - generic [ref=e251]: Chnk it AI turns the Everyday Uniform note into three expanded cards for its audience, first collection, and launch. Use the chat controls to focus a card.
+      - region [ref=e252]:
+        - generic [ref=e253]:
+          - generic [ref=e255]:
+            - img "ChatGPT" [ref=e256]
+            - img "Claude" [ref=e257]
+            - img "Gemini" [ref=e258]
+            - img "Grok" [ref=e259]
+          - generic [ref=e260]:
+            - heading "Your AI. Your canvas." [level=2] [ref=e261]
+            - paragraph [ref=e262]: Keep the AI you already use. Bring the ideas into Chnk it.
+            - generic [ref=e263]:
+              - generic [ref=e264]: Coming after MVP
+              - paragraph [ref=e265]: A planned MCP server connection for your conversations.
+        - generic [ref=e267]:
+          - generic [ref=e268]:
+            - heading "A conversation is just the beginning." [level=3] [ref=e269]
+            - paragraph [ref=e270]: Scroll to see the same ideas take shape.
+          - generic [ref=e271]:
+            - article [ref=e272]:
+              - generic [ref=e273]:
+                - heading "In ChatGPT" [level=4] [ref=e275]
+                - generic [ref=e276]:
+                  - generic [ref=e277]: A linear conversation
+                  - generic [ref=e278]: Connected on your canvas
+              - 'img "ChatGPT preview: a conversation about Everyday uniform becomes connected Audience, First collection, and Launch cards on a Chnk it canvas." [ref=e279]':
+                - generic [ref=e281]:
+                  - generic [ref=e289]: New chat
+                  - generic [ref=e290]: Recent
+                  - generic [ref=e295]: Everyday uniform
+                  - generic [ref=e297]: Start with three clear directions.
+                  - generic [ref=e299]: Ask anything
+                - generic [ref=e305]:
+                  - generic [ref=e318]: Everyday uniform
+                  - generic [ref=e319]: Chnk it canvas
+                - generic [ref=e323]:
+                  - generic [ref=e325]: Help me shape my first collection.
+                  - generic [ref=e326]:
+                    - generic [ref=e334]: Everyday uniform
+                    - generic [ref=e335]: A first collection
+                - generic [ref=e336]:
+                  - generic [ref=e348]: Audience
+                  - generic [ref=e349]: People who want less noise.
+                  - generic [ref=e350]: Fewer, better pieces.
+                - generic [ref=e352]:
+                  - generic [ref=e364]: First collection
+                  - generic [ref=e365]: Three pieces, many days.
+                  - generic [ref=e366]: Cotton twill. Heavy jersey.
+                - generic [ref=e368]:
+                  - generic [ref=e380]: Launch
+                  - generic [ref=e381]: Tell the story behind each piece.
+                  - generic [ref=e382]: A week of everyday moments.
+              - generic [ref=e384]:
+                - button "Visualize the ChatGPT conversation" [ref=e385] [cursor=pointer]:
+                  - generic [ref=e397]: Turn this chat into a canvas
+                - generic [ref=e402]: MCP preview
+            - article [ref=e403]:
+              - generic [ref=e404]:
+                - heading "In Claude" [level=4] [ref=e406]
+                - generic [ref=e407]:
+                  - generic [ref=e408]: A linear conversation
+                  - generic [ref=e409]: Connected on your canvas
+              - 'img "Claude preview: a conversation about Everyday uniform becomes connected Audience, First collection, and Launch cards on a Chnk it canvas." [ref=e410]':
+                - generic [ref=e412]:
+                  - generic [ref=e420]: New chat
+                  - generic [ref=e421]: Recent
+                  - generic [ref=e426]: Everyday uniform
+                  - generic [ref=e428]: Start with three clear directions.
+                  - generic [ref=e430]: Reply to Claude…
+                - generic [ref=e436]:
+                  - generic [ref=e449]: Everyday uniform
+                  - generic [ref=e450]: Chnk it canvas
+                - generic [ref=e454]:
+                  - generic [ref=e456]: Help me shape my first collection.
+                  - generic [ref=e457]:
+                    - generic [ref=e465]: Everyday uniform
+                    - generic [ref=e466]: A first collection
+                - generic [ref=e467]:
+                  - generic [ref=e479]: Audience
+                  - generic [ref=e480]: People who want less noise.
+                  - generic [ref=e481]: Fewer, better pieces.
+                - generic [ref=e483]:
+                  - generic [ref=e495]: First collection
+                  - generic [ref=e496]: Three pieces, many days.
+                  - generic [ref=e497]: Cotton twill. Heavy jersey.
+                - generic [ref=e499]:
+                  - generic [ref=e511]: Launch
+                  - generic [ref=e512]: Tell the story behind each piece.
+                  - generic [ref=e513]: A week of everyday moments.
+              - generic [ref=e515]:
+                - button "Visualize the Claude conversation" [ref=e516] [cursor=pointer]:
+                  - generic [ref=e528]: Turn this chat into a canvas
+                - generic [ref=e533]: MCP preview
+          - paragraph [ref=e534]: Same thoughts. More room to connect them.
+      - generic "Ways to work with Chnk it AI" [ref=e535]:
+        - generic [ref=e536]:
+          - text: One thought, more possibilities
+          - heading "Stay in your flow." [level=3] [ref=e537]
+        - generic [ref=e538]:
+          - article [ref=e539]:
+            - heading "Ask" [level=4] [ref=e547]
+            - paragraph [ref=e548]: Get an answer grounded in the notes you choose.
+            - generic [ref=e549]:
+              - generic [ref=e550]: Everyday Uniform
+              - generic [ref=e557]: The first collection has a clear point of view.
+              - generic [ref=e558]: Fewer, better pieces for everyday life.
+          - article [ref=e559]:
+            - heading "Organize" [level=4] [ref=e573]
+            - paragraph [ref=e574]: Turn scattered thoughts into cards and connections.
+            - generic [ref=e575]:
+              - generic [ref=e576]: Audience
+              - generic [ref=e583]: First collection
+              - generic [ref=e590]: Launch
+          - article [ref=e597]:
+            - heading "Build" [level=4] [ref=e607]
+            - paragraph [ref=e608]: Make a useful chart, tool, or diagram inside a note.
+            - generic [ref=e609]: Campaign calendar
+    - region [ref=e623]:
+      - generic [ref=e624]:
+        - heading "Built around your ideas." [level=2] [ref=e625]
+        - paragraph [ref=e626]: Keep your work close, give it depth, and make it do more.
+      - generic [ref=e627]:
+        - article [ref=e628]:
+          - generic [ref=e629]:
+            - heading "Your work. On your device." [level=3] [ref=e630]
+            - paragraph [ref=e631]: Local-first saving keeps your notes and canvases close, ready for your next thought.
+          - img [ref=e633]:
+            - generic [ref=e644]:
+              - generic [ref=e653]: Everyday uniform
+              - generic [ref=e654]: First collection
+            - generic [ref=e660]:
+              - generic [ref=e671]: Everyday uniform
+              - generic [ref=e672]: First collection
+            - generic [ref=e702]:
+              - generic [ref=e703]: Saving locally
+              - generic [ref=e706]: Saved on this device
+        - article [ref=e713]:
+          - generic [ref=e714]:
+            - heading "A note that can do more." [level=3] [ref=e715]
+            - paragraph [ref=e716]: Turn a prompt into a working chart, tool, or interface inside your note.
+          - generic [ref=e718]:
+            - img [ref=e721]:
+              - generic [ref=e725]:
+                - generic [ref=e733]: Material costs
+                - generic [ref=e735]:
+                  - generic [ref=e736]: Cost per piece
+                  - generic [ref=e737]:
+                    - generic [ref=e738]: Cotton
+                    - generic [ref=e739]: $18
+                  - generic [ref=e740]:
+                    - generic [ref=e741]: Linen
+                    - generic [ref=e742]: $24
+                  - generic [ref=e743]:
+                    - generic [ref=e744]: Denim
+                    - generic [ref=e745]: $28
+            - img [ref=e746]:
+              - generic [ref=e750]:
+                - generic [ref=e758]: First-drop budget
+                - generic [ref=e760]:
+                  - generic [ref=e761]: Pieces
+                  - generic [ref=e762]: $24 / piece
+                  - generic [ref=e763]:
+                    - generic [ref=e764]: "100"
+                    - generic [ref=e765]: $2,400
+                  - generic [ref=e766]:
+                    - generic [ref=e767]: "150"
+                    - generic [ref=e768]: $3,600
+                  - generic [ref=e773]: Collection cost
+            - img [ref=e774]:
+              - generic [ref=e778]:
+                - generic [ref=e786]: Launch funnel
+                - generic [ref=e788]:
+                  - generic [ref=e789]:
+                    - generic [ref=e791]: Visitors
+                    - generic [ref=e792]: 2,400
+                  - generic [ref=e793]:
+                    - generic [ref=e795]: Interested
+                    - generic [ref=e796]: "840"
+                  - generic [ref=e797]:
+                    - generic [ref=e799]: Orders
+                    - generic [ref=e800]: "126"
+                  - generic [ref=e801]:
+                    - generic [ref=e802]: Overall conversion
+                    - generic [ref=e803]: 5.3%
+        - article [ref=e804]:
+          - img [ref=e806]:
+            - generic [ref=e807]: Canvas
+            - generic [ref=e808]:
+              - generic [ref=e809]: /
+              - generic [ref=e810]: Everyday uniform
+            - generic [ref=e811]:
+              - generic [ref=e812]: /
+              - generic [ref=e813]: Materials
+            - generic [ref=e818]:
+              - generic [ref=e819]: Visual direction
+              - generic [ref=e835]: Everyday uniform
+              - generic [ref=e847]: The fit
+              - generic [ref=e852]: Materials
+              - generic [ref=e865]: Cotton twill
+              - generic [ref=e866]:
+                - generic [ref=e868]: Material
+                - generic [ref=e869]: Heavy jersey
+          - generic [ref=e873]:
+            - heading "There’s more inside." [level=3] [ref=e874]
+            - paragraph [ref=e875]: Open a card into its own canvas. Follow an idea deeper, then find your way back.
+        - article [ref=e876]:
+          - generic [ref=e877]: Coming soon
+          - img [ref=e879]:
+            - generic [ref=e890]: First collection
+            - generic [ref=e891]: Plan
+            - generic [ref=e894]: Make
+            - generic [ref=e897]: Ready
+            - generic [ref=e900]: Lookbook
+            - generic [ref=e914]: Samples
+            - generic [ref=e928]: First drop
+          - generic [ref=e944]:
+            - heading "Board planning" [level=3] [ref=e945]
+            - paragraph [ref=e946]: A new way to move ideas from a thought to a plan.
+        - article [ref=e947]:
+          - generic [ref=e948]: Coming soon
+          - img [ref=e950]:
+            - generic [ref=e961]: Launch questions
+            - generic [ref=e963]: What should we test first?
+            - generic [ref=e964]: Test the fit. Then the story.
+            - generic [ref=e986]: You
+            - generic [ref=e992]: Mia
+          - generic [ref=e998]:
+            - heading "Collaboration" [level=3] [ref=e999]
+            - paragraph [ref=e1000]: Make room for other minds in the same creative space.
+        - article [ref=e1001]:
+          - generic [ref=e1002]:
+            - heading "Find the thought. Follow the thread." [level=3] [ref=e1003]
+            - paragraph [ref=e1004]: Search your notes and their contents. Find your way back to the right canvas.
+          - img [ref=e1006]:
+            - generic [ref=e1016]: first collection
+            - generic [ref=e1024]:
+              - generic [ref=e1033]: Everyday uniform
+              - generic [ref=e1034]: Canvas / First collection
+            - generic [ref=e1035]:
+              - generic [ref=e1044]: Launch questions
+              - generic [ref=e1045]: Canvas / First collection / Launch
+            - generic [ref=e1046]:
+              - generic [ref=e1054]: Visual direction
+              - generic [ref=e1055]: Canvas / First collection / References
+        - article [ref=e1056]:
+          - img [ref=e1058]:
+            - generic [ref=e1060]: Aa
+          - generic [ref=e1061]:
+            - heading "Rich text" [level=3] [ref=e1062]
+            - paragraph [ref=e1063]: Make it yours.
+        - article [ref=e1064]:
+          - generic [ref=e1118]:
+            - heading "Five views." [level=3] [ref=e1119]
+            - paragraph [ref=e1120]: One note.
+        - region "Content types you can bring together" [ref=e1121]:
+          - generic [ref=e1123]:
+            - list [ref=e1124]:
+              - listitem [ref=e1125]: Notes
+              - listitem [ref=e1126]: Images
+              - listitem [ref=e1127]: Videos
+              - listitem [ref=e1128]: Tables
+              - listitem [ref=e1129]: Code
+              - listitem [ref=e1130]: Links
+              - listitem [ref=e1131]: Files
+              - listitem [ref=e1132]: Checklists
+              - listitem [ref=e1133]: Galleries
+              - listitem [ref=e1134]: Quotes
+              - listitem [ref=e1135]: Callouts
+              - listitem [ref=e1136]: Toggles
+              - listitem [ref=e1137]: Columns
+              - listitem [ref=e1138]: Headings
+              - listitem [ref=e1139]: Bullet lists
+              - listitem [ref=e1140]: Numbered lists
+              - listitem [ref=e1141]: Color palettes
+              - listitem [ref=e1142]: AI blocks
+            - list [ref=e1143]:
+              - listitem [ref=e1144]: Notes
+              - listitem [ref=e1145]: Images
+              - listitem [ref=e1146]: Videos
+              - listitem [ref=e1147]: Tables
+              - listitem [ref=e1148]: Code
+              - listitem [ref=e1149]: Links
+              - listitem [ref=e1150]: Files
+              - listitem [ref=e1151]: Checklists
+              - listitem [ref=e1152]: Galleries
+              - listitem [ref=e1153]: Quotes
+              - listitem [ref=e1154]: Callouts
+              - listitem [ref=e1155]: Toggles
+              - listitem [ref=e1156]: Columns
+              - listitem [ref=e1157]: Headings
+              - listitem [ref=e1158]: Bullet lists
+              - listitem [ref=e1159]: Numbered lists
+              - listitem [ref=e1160]: Color palettes
+              - listitem [ref=e1161]: AI blocks
+          - button "Pause scrolling content types" [ref=e1162] [cursor=pointer]
+      - generic [ref=e1166]:
+        - generic [ref=e1167]:
+          - heading "The next chapter is taking shape." [level=3] [ref=e1168]
+          - paragraph [ref=e1169]: Explore what’s coming to Chnk it.
+        - link "See our roadmap" [ref=e1170] [cursor=pointer]:
+          - /url: "#next"
+    - region [ref=e1177]:
+      - generic [ref=e1178]:
+        - generic [ref=e1179]:
+          - heading "Your mind. Your method." [level=2] [ref=e1180]: Your mind.Your method.
+          - paragraph [ref=e1181]: Map a thought. Build a second brain. Connect what you learn. There’s more than one way to think in chunks.
+        - button "Pause illustrations" [ref=e1182] [cursor=pointer]:
+          - generic [ref=e1186]: Pause motion
+      - generic [ref=e1187]:
+        - article [ref=e1188]:
+          - generic [ref=e1189]:
+            - heading "PARA. A place for every chunk." [level=3] [ref=e1190]: PARA.A place for every chunk.
+            - paragraph [ref=e1191]: "Tiago Forte’s PARA gives information four homes: Projects, Areas, Resources, and Archives. Organize by what you need to act on, then move finished work out of your way."
+            - paragraph [ref=e1192]: For your projects, your responsibilities, and everything worth keeping.
+            - link "Explore the PARA method" [ref=e1193] [cursor=pointer]:
+              - /url: https://fortelabs.com/blog/para/
+          - 'img "PARA story: a note, an image, and a checklist are captured in an inbox. They move into Projects, Resources, and Areas. The same First collection note is completed, lifted out of Projects, and kept in Archives." [ref=e1199]':
+            - generic [ref=e1200]:
+              - generic [ref=e1201]: Projects
+              - generic [ref=e1210]: Areas
+              - generic [ref=e1219]: Resources
+              - generic [ref=e1228]: Archives
+            - generic [ref=e1237]:
+              - generic [ref=e1256]:
+                - generic [ref=e1261]: First
+                - generic [ref=e1262]: collection
+              - generic [ref=e1279]: Inbox
+            - generic [ref=e1284]: Catch the pieces.
+            - generic [ref=e1285]: Give each one a useful home.
+            - generic [ref=e1286]: Finish the project. Keep the work.
+        - article [ref=e1287]:
+          - generic [ref=e1288]:
+            - heading "Mind Mapping. Let one thought branch out." [level=3] [ref=e1289]: Mind Mapping.Let one thought branch out.
+            - paragraph [ref=e1290]: Start with one idea. Branch into themes, then add the details that belong to each. See the relationships before you settle on an outline.
+            - paragraph [ref=e1291]: For the brainstorm that needs room before it needs an order.
+            - link "Explore mind mapping" [ref=e1292] [cursor=pointer]:
+              - /url: https://www.mindmapping.com/mind-map
+          - 'img "Mind Mapping story: An everyday uniform is typed as a sentence. The writing surface shrinks into the word Uniform. Audience, Collection, and Launch unpack from the thought, their branches grow, and supporting details complete the map." [ref=e1298]':
+            - generic [ref=e1300]: An everyday uniform.
+            - generic [ref=e1309]: Uniform
+            - generic [ref=e1312]:
+              - generic [ref=e1318]: Audience
+              - generic [ref=e1319]: Less noise
+            - generic [ref=e1321]:
+              - generic [ref=e1330]: Collection
+              - generic [ref=e1331]: Three pieces
+            - generic [ref=e1334]:
+              - generic [ref=e1340]: Launch
+              - generic [ref=e1341]: Tell the story
+            - generic [ref=e1342]: Start with one thought.
+            - generic [ref=e1343]: Find the themes inside it.
+            - generic [ref=e1344]: See the idea, not just the sentence.
+        - article [ref=e1345]:
+          - generic [ref=e1346]:
+            - heading "Zettelkasten. Small notes. Deeper connections." [level=3] [ref=e1347]: Zettelkasten.Small notes. Deeper connections.
+            - paragraph [ref=e1348]: Capture one idea per note, in your own words. Link it to a related thought and write why it connects. Small notes become a body of knowledge you can follow.
+            - paragraph [ref=e1349]: For reading, research, and the ideas you want to keep developing.
+            - link "Explore Zettelkasten" [ref=e1350] [cursor=pointer]:
+              - /url: https://zettelkasten.de/introduction/
+          - 'img "Zettelkasten story: a passage is highlighted while reading. The highlight lifts off the page and becomes note 03, rewritten as Reduce everyday choices. It meets an older note about routines, and a new thought opens with both reference identifiers retained." [ref=e1356]':
+            - generic [ref=e1357]:
+              - generic [ref=e1368]: Reading notes
+              - generic [ref=e1378]: A passage worth keeping
+            - generic [ref=e1380]:
+              - generic [ref=e1386]: Fewer decisions. More attention.
+              - generic [ref=e1387]:
+                - generic [ref=e1389]: "03"
+                - generic [ref=e1390]: Reduce everydaychoices.
+            - generic [ref=e1391]:
+              - generic [ref=e1396]: "01"
+              - generic [ref=e1397]: Routines
+            - generic [ref=e1411]:
+              - generic [ref=e1422]: A new thought
+              - generic [ref=e1424]: A useful uniformfrees attention.
+              - generic [ref=e1425]:
+                - generic [ref=e1427]: "01"
+                - generic [ref=e1429]: "03"
+                - generic [ref=e1430]: Keep the connections.
+            - generic [ref=e1431]: Read a passage.
+            - generic [ref=e1432]: One idea, in your own words.
+            - generic [ref=e1433]: A new thought, with its connections.
+      - generic [ref=e1434]:
+        - generic [ref=e1435]:
+          - heading "One thought is enough to begin." [level=3] [ref=e1436]
+          - paragraph [ref=e1437]: Start with a blank canvas. Make a little room for what’s on your mind.
+        - button "Start your canvas" [ref=e1438] [cursor=pointer]
+    - generic [ref=e1444]:
+      - generic [ref=e1445]:
+        - text: What we are imagining next
+        - heading "The space keeps growing." [level=2] [ref=e1446]
+        - paragraph [ref=e1447]: Ideas for what could follow. These are directions, with no release dates yet.
+      - generic [ref=e1448]:
+        - article [ref=e1449]:
+          - generic [ref=e1462]: Exploring
+          - heading "Shared spaces" [level=3] [ref=e1463]
+          - paragraph [ref=e1464]: Bring other minds into the same project when it is ready to grow beyond one person.
+          - generic [ref=e1465]:
+            - generic [ref=e1466]: S
+            - generic [ref=e1467]: A
+            - generic [ref=e1468]: +
+        - article [ref=e1469]:
+          - generic [ref=e1477]: Exploring
+          - heading "More ways to plan" [level=3] [ref=e1478]
+          - paragraph [ref=e1479]: See ideas across boards and time, then return to the detail inside each card.
+        - article [ref=e1484]:
+          - generic [ref=e1492]: Exploring
+          - heading "Connected sources" [level=3] [ref=e1493]
+          - paragraph [ref=e1494]: Keep more of the material behind an idea close to the work.
+    - generic [ref=e1495]:
+      - generic [ref=e1501]: Your turn
+      - heading "What could your first idea become?" [level=2] [ref=e1502]
+      - paragraph [ref=e1503]: Put it down. Give it shape. Follow where it leads.
+      - generic [ref=e1504]:
+        - button "Try the canvas" [ref=e1505] [cursor=pointer]
+        - button "Create an account" [ref=e1511] [cursor=pointer]
+  - contentinfo [ref=e1513]:
+    - link "Chnk it, back to top" [ref=e1514] [cursor=pointer]:
+      - /url: "#top"
+      - generic [ref=e1520]: Chnk it
+    - generic [ref=e1521]: Think in pieces. Keep the whole picture.
+    - generic [ref=e1522]:
+      - link "The journey" [ref=e1523] [cursor=pointer]:
+        - /url: "#journey"
+      - link "Back to top ↑" [ref=e1524] [cursor=pointer]:
+        - /url: "#top"

@@ -1,16 +1,16 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { Block, BlockMetadata, BlockType } from '../types';
-import { caretOffsetIn, caretX, isCaretOnFirstLine, isCaretOnLastLine, type CaretTarget } from '../caret';
-import { enclosingToggle, isHiddenByCollapsedToggle } from '../blockTree';
-import { isCanvasBlockNode, requestBlockFocus, spawnBlockNodeBelow } from '../canvasBlockSpawn';
+import { caretOffsetIn, caretX, isCaretOnFirstLine, isCaretOnLastLine, splitInlineSelection, type CaretTarget } from '../text/caret';
+import { enclosingToggle, visibleBlockNeighbour } from '../document/blockTree';
+import { isCanvasBlockNode, requestBlockFocus, spawnBlockNodeBelow } from '../drag/canvasBlockSpawn';
 import {
     DEFAULT_HIGHLIGHT_HUE,
     getActiveHighlightFromSelection,
     type HighlightHue,
     type InlineFormat,
-} from '../inlineFormat';
-import { rememberRevert, revertableConversion, type AutoFormatMemory } from '../autoFormat';
+} from '../text/inlineFormat';
+import { rememberRevert, revertableConversion, type AutoFormatMemory } from '../text/autoFormat';
 import { useStableCallback } from '../../../utils/useStableCallback';
 
 /** Block types that carry a caret but no text of their own to merge with. */
@@ -64,6 +64,8 @@ interface KeyContext extends EditorKeyboardContext {
     index: number;
     block: Block | undefined;
     caretOffset: () => number;
+    splitContent: () => { before: string; after: string; collapsed: boolean };
+    atEdge: (edge: 'start' | 'end') => boolean;
 }
 
 /**
@@ -76,11 +78,19 @@ interface KeyContext extends EditorKeyboardContext {
  */
 export function useEditorKeyboard(ctx: EditorKeyboardContext) {
     return useStableCallback((event: ReactKeyboardEvent, id: string, rawContent: string) => {
+        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
         // Browsers leave a trailing newline or zero-width space in a
         // contentEditable; neither is part of the block's text.
         const content = rawContent.replace(/[\n\u200B]+$/, '');
         const blocks = ctx.blocksRef.current;
         const index = blocks.findIndex((block) => block.id === id);
+        let split: ReturnType<typeof splitInlineSelection> | undefined;
+        const splitContent = () => {
+            if (split === undefined) split = splitInlineSelection(event.target as HTMLElement);
+            if (split) return split;
+            const offset = caretOffsetIn(event.target as HTMLElement);
+            return { before: content.slice(0, offset), after: content.slice(offset), collapsed: true };
+        };
 
         const keyCtx: KeyContext = {
             ...ctx,
@@ -91,6 +101,11 @@ export function useEditorKeyboard(ctx: EditorKeyboardContext) {
             index,
             block: index === -1 ? undefined : blocks[index],
             caretOffset: () => caretOffsetIn(event.target as HTMLElement),
+            splitContent,
+            atEdge: (edge) => {
+                const parts = splitContent();
+                return parts.collapsed && (edge === 'start' ? parts.before === '' : parts.after === '');
+            },
         };
 
         for (const handle of HANDLERS) {
@@ -121,7 +136,7 @@ const HANDLERS: ((ctx: KeyContext) => boolean)[] = [
  * rather than letting the browser inject <b> tags, which would not survive the
  * round trip through stored text.
  */
-function handleFormattingShortcut({ event, formatting }: KeyContext): boolean {
+export function handleFormattingShortcut({ event, formatting }: Pick<EditorKeyboardContext, 'formatting'> & { event: ReactKeyboardEvent }): boolean {
     const mod = event.ctrlKey || event.metaKey;
     if (!mod) return false;
     const key = event.key.toLowerCase();
@@ -200,7 +215,7 @@ function handleBlockShortcut(ctx: KeyContext): boolean {
  *   - inside the body      → a new line after the whole toggle
  */
 function handleToggleEnter(ctx: KeyContext): boolean {
-    const { event, content, blocks, index, block, slashMenuStateRef } = ctx;
+    const { event, blocks, index, block, slashMenuStateRef } = ctx;
     if (event.key !== 'Enter' || slashMenuStateRef.current || !block) return false;
 
     const indent = block.indent || 0;
@@ -212,9 +227,7 @@ function handleToggleEnter(ctx: KeyContext): boolean {
     if (event.shiftKey && isHeader) return true;
 
     event.preventDefault();
-    const caret = ctx.caretOffset();
-    const before = content.substring(0, caret);
-    const after = content.substring(caret);
+    const { before, after } = ctx.splitContent();
     const newId = uuidv4();
 
     if (event.shiftKey && parentToggle) {
@@ -262,22 +275,20 @@ function spawnToggleOnCanvas(ctx: KeyContext, before: string, after: string, new
         next[index] = { ...next[index], content: before };
         ctx.writeBlocks(next);
     }
-    spawnBlockNodeBelow(nodeId!, { id: newId, type: 'toggle', content: after, indent: 0, metadata: { isCollapsed: false } });
     requestBlockFocus(newId);
+    spawnBlockNodeBelow(nodeId!, { id: newId, type: 'toggle', content: after, indent: 0, metadata: { isCollapsed: false } });
 }
 
 /** Enter: split the line, or start the next block. */
 function handleEnter(ctx: KeyContext): boolean {
-    const { event, id, content, blocks, index, block, slashMenuStateRef, nodeId } = ctx;
+    const { event, id, blocks, index, block, slashMenuStateRef, nodeId } = ctx;
     if (event.key !== 'Enter' || event.shiftKey) return false;
     if (slashMenuStateRef.current) return true;
     // A code block takes the newline itself.
     if (block?.type === 'code') return true;
 
     event.preventDefault();
-    const caret = ctx.caretOffset();
-    const before = content.substring(0, caret);
-    const after = content.substring(caret);
+    const { before, after } = ctx.splitContent();
 
     /* On the canvas a standalone block becomes a NODE per line, so Enter
        spawns the next node — unless we are inside a toggle, whose body stays
@@ -291,8 +302,8 @@ function handleEnter(ctx: KeyContext): boolean {
             next[index] = { ...next[index], content: before };
             ctx.writeBlocks(next);
         }
-        spawnBlockNodeBelow(nodeId!, { id: newBlockId, type, content: after, indent: block?.indent || 0 });
         requestBlockFocus(newBlockId);
+        spawnBlockNodeBelow(nodeId!, { id: newBlockId, type, content: after, indent: block?.indent || 0 });
         return true;
     }
 
@@ -304,7 +315,7 @@ function handleEnter(ctx: KeyContext): boolean {
     let type: BlockType = CONTINUING_TYPES.has(block.type) ? block.type : 'text';
     let indent = block.indent || 0;
     // Enter at the end of an open toggle starts its body, indented.
-    if (block.type === 'toggle' && !block.metadata?.isCollapsed && caret === content.length) {
+    if (block.type === 'toggle' && !block.metadata?.isCollapsed && after === '') {
         type = 'text';
         indent += 1;
     }
@@ -375,7 +386,7 @@ function handleBackspace(ctx: KeyContext): boolean {
         return true;
     }
 
-    if (ctx.caretOffset() !== 0) return false;
+    if (!ctx.atEdge('start')) return false;
 
     if ((block.indent || 0) > 0) {
         event.preventDefault();
@@ -393,11 +404,12 @@ function handleBackspace(ctx: KeyContext): boolean {
         return true;
     }
 
+    const joinOffset = ctx.blockRefs.current[previous.id]?.textContent?.length ?? previous.content.length;
     const next = [...blocks];
     next.splice(index, 1);
     next[index - 1] = { ...previous, content: previous.content + content };
     ctx.writeBlocks(next);
-    ctx.focusBlock(previous.id, previous.content.length);
+    ctx.focusBlock(previous.id, joinOffset);
     return true;
 }
 
@@ -406,7 +418,7 @@ function handleDelete(ctx: KeyContext): boolean {
     const { event, content, blocks, index, commands } = ctx;
     if (event.key !== 'Delete') return false;
     if (index === -1 || index >= blocks.length - 1) return false;
-    if (ctx.caretOffset() !== content.length) return false;
+    if (!ctx.atEdge('end')) return false;
 
     event.preventDefault();
     const following = blocks[index + 1];
@@ -416,11 +428,12 @@ function handleDelete(ctx: KeyContext): boolean {
         return true;
     }
 
+    const joinOffset = (event.target as HTMLElement).textContent?.length ?? content.length;
     const next = [...blocks];
     next.splice(index + 1, 1);
     next[index] = { ...blocks[index], content: blocks[index].content + following.content };
     ctx.writeBlocks(next);
-    ctx.focusBlock(ctx.id, content.length);
+    ctx.focusBlock(ctx.id, joinOffset);
     return true;
 }
 
@@ -432,8 +445,8 @@ function handleArrows(ctx: KeyContext): boolean {
     const up = event.key === 'ArrowUp';
 
     if (event.shiftKey) {
-        const atEdge = up ? ctx.caretOffset() === 0 : ctx.caretOffset() === content.length;
-        const neighbour = up ? index - 1 : index + 1;
+        const atEdge = ctx.atEdge(up ? 'start' : 'end');
+        const neighbour = visibleBlockNeighbour(blocks, index, up ? 'previous' : 'next');
         if (!atEdge || neighbour < 0 || neighbour >= blocks.length) return false;
 
         event.preventDefault();
@@ -451,10 +464,7 @@ function handleArrows(ctx: KeyContext): boolean {
     const atEdgeLine = content === '' || (up ? isCaretOnFirstLine() : isCaretOnLastLine());
     if (!atEdgeLine) return false;
 
-    let target = up ? index - 1 : index + 1;
-    while (target >= 0 && target < blocks.length && isHiddenByCollapsedToggle(blocks, target)) {
-        target += up ? -1 : 1;
-    }
+    const target = visibleBlockNeighbour(blocks, index, up ? 'previous' : 'next');
     if (target < 0 || target >= blocks.length) return false;
 
     event.preventDefault();
@@ -473,7 +483,8 @@ function handleSelectAll(ctx: KeyContext): boolean {
     if (!(event.ctrlKey || event.metaKey) || event.key !== 'a') return false;
 
     const selection = window.getSelection();
-    const wholeBlockSelected = selection && selection.toString() === content;
+    const visibleText = (event.target as HTMLElement).textContent ?? content;
+    const wholeBlockSelected = selection && selection.toString() === visibleText;
     if (!wholeBlockSelected && content !== '') return false;
 
     event.preventDefault();

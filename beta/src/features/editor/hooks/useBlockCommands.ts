@@ -4,9 +4,16 @@ import type { Block, BlockType, BlockMetadata } from '../types';
 /** Payload for handleBlockMenuAction, keyed to the action being performed. */
 type BlockMenuActionValue = BlockType | { type: 'text' | 'background'; value: string } | number;
 import { v4 as uuidv4 } from 'uuid';
-import { parseFiles, parseTextOrHtml } from '../pasteUtils';
-import { createGalleryMetadata } from '../galleryTypes';
-import { decodePayload, payloadBlocks } from '../../clipboard/clipboardPayload';
+import { parseFiles, parseTextOrHtml, renderContentWithLinks } from '../text/pasteUtils';
+import { createGalleryMetadata } from '../gallery/galleryTypes';
+import { cloneBlocks, decodePayload, payloadBlocks } from '../../clipboard/clipboardPayload';
+import { groupCanvasRoots } from '../document/canvasBlockGroups';
+import { requestBlockFocus, spawnBlockNodeBelow } from '../drag/canvasBlockSpawn';
+import { splitInlineSelection } from '../text/caret';
+import { beginHistoryGesture, endHistoryGesture } from '../../../store/temporalControl';
+import { useStore } from '../../../store/useStore';
+import { blocksForDrag, moveBlocksByOne } from '../drag/blockReorder';
+import { rebasePastedBlocks } from '../document/pasteBlocks';
 
 interface BlockCommandsProps {
     editorRef: React.RefObject<HTMLDivElement | null>;
@@ -229,7 +236,7 @@ export function useBlockCommands({
 
                     const copies = indices.map(i => {
                         const b = prev[i];
-                        return { ...b, id: uuidv4(), indent: b.indent || 0 };
+                        return { ...cloneBlocks([b])[0], indent: b.indent || 0 };
                     });
 
                     newBlocks.splice(lastIndex + 1, 0, ...copies);
@@ -239,7 +246,8 @@ export function useBlockCommands({
                 break;
             case 'delete':
                 setBlocks(prev => {
-                    const newBlocks = prev.filter(b => !targetIds.includes(b.id));
+                    const ids = new Set(blocksForDrag(prev,new Set(targetIds)).map(block=>block.id));
+                    const newBlocks = prev.filter(b => !ids.has(b.id));
                     debouncedOnUpdate(newBlocks);
                     return newBlocks;
                 });
@@ -323,16 +331,39 @@ export function useBlockCommands({
            stay headings, checkboxes keep their ticks, images stay images.
            Anything from elsewhere falls through to the text/HTML parser. */
         const internal = payloadBlocks(decodePayload(e.clipboardData.getData('text/html')) ?? { v: 1, kind: 'blocks', blocks: [] });
-        const parsedBlocks = internal && internal.length > 0 ? internal : parseTextOrHtml(e);
+        const parsedBlocks = rebasePastedBlocks(internal && internal.length > 0 ? internal : parseTextOrHtml(e),targetBlock?.indent||0);
         if (parsedBlocks.length === 0) return;
 
         e.preventDefault();
 
         const currentBlock = blocksRef.current.find(b => b.id === blockId);
         const isCurrentBlockEmpty = currentBlock && currentBlock.type === 'text' && !currentBlock.content.trim();
+        const firstBlock = parsedBlocks[0];
+
+        // A standalone node owns one root. Preserve rich pasted roots as
+        // adjacent canvas nodes instead of letting the owner truncate them.
+        if (singleBlockOnly && nodeId && currentBlock && (parsedBlocks.length > 1 || firstBlock.type !== 'text')) {
+            const parts = splitInlineSelection(e.target as HTMLElement);
+            const before = parts?.before ?? currentBlock.content;
+            const after = parts?.after ?? '';
+            const next = [
+                ...(before ? [{ ...currentBlock, content: before }] : []),
+                ...cloneBlocks(parsedBlocks),
+                ...(after ? [{ id: uuidv4(), type: 'text' as const, content: after }] : []),
+            ];
+            const groups = groupCanvasRoots(next);
+            beginHistoryGesture(useStore.getState());
+            try {
+                setBlocks(groups[0]);
+                debouncedOnUpdate(groups[0]);
+                let anchor = nodeId;
+                for (const group of groups.slice(1)) anchor = spawnBlockNodeBelow(anchor, group) ?? anchor;
+                requestBlockFocus(groups.at(-1)![0].id);
+            } finally { endHistoryGesture(useStore.getState()); }
+            return;
+        }
 
         // 1. Empty Block URL Upgrade: replace empty block with first link block
-        const firstBlock = parsedBlocks[0];
         const remainingBlocks = parsedBlocks.slice(1);
         if (firstBlock.type === 'link' && isCurrentBlockEmpty) {
             setBlocks(prev => {
@@ -350,47 +381,20 @@ export function useBlockCommands({
             return;
         }
 
-        // 2. Determine caret offset for splitting
-        const selection = window.getSelection();
-        let caretOffset = 0;
-        let textBefore = '';
-        let textAfter = '';
-        let wasSplit = false;
+        // Split the editable DOM, not Markdown source offsets or the nearest
+        // <strong>/<a> ancestor. Markers do not occupy caret columns, and both
+        // remaining halves need balanced formatting after replacing selection.
+        const parts = currentBlock ? splitInlineSelection(e.target as HTMLElement) : null;
+        const textBefore = parts?.before ?? '';
+        const textAfter = parts?.after ?? '';
+        const wasSplit = parts !== null;
 
-        if (selection && selection.rangeCount > 0 && currentBlock) {
-            const range = selection.getRangeAt(0);
-            const preCaretRange = range.cloneRange();
-            let container: Node | null = range.startContainer;
-            while (container && container.nodeType !== Node.ELEMENT_NODE) {
-                container = container.parentNode;
-            }
-            if (container && (container as HTMLElement).isContentEditable) {
-                preCaretRange.selectNodeContents(container);
-                preCaretRange.setEnd(range.startContainer, range.startOffset);
-                caretOffset = preCaretRange.toString().length;
-
-                /* Measure the END of the selection too, not just the start.
-                   Reading only the start meant the highlighted text was kept as
-                   `textAfter` and re-appended below the pasted content, so
-                   pasting over a selection duplicated it instead of replacing
-                   it. For a collapsed caret start and end are equal and this
-                   behaves exactly as before. */
-                const postCaretRange = range.cloneRange();
-                postCaretRange.selectNodeContents(container);
-                postCaretRange.setEnd(range.endContainer, range.endOffset);
-                const selectionEnd = postCaretRange.toString().length;
-
-                const fullText = currentBlock.content || '';
-                textBefore = fullText.substring(0, caretOffset);
-                textAfter = fullText.substring(Math.max(caretOffset, selectionEnd));
-                wasSplit = true;
-            }
-        }
-
-        // 3. If it's a simple, single text block paste, use the native execCommand to insert text inline
+        // A single paragraph stays inline. Rebuild supported markup from our
+        // serializer's Markdown, never insert the clipboard's raw HTML. Using
+        // insertText here exposed literal markers and discarded rich paste.
         if (parsedBlocks.length === 1 && firstBlock.type === 'text') {
             if (firstBlock.content) {
-                document.execCommand('insertText', false, firstBlock.content);
+                document.execCommand('insertHTML', false, renderContentWithLinks(firstBlock.content));
             }
             return;
         }
@@ -438,33 +442,29 @@ export function useBlockCommands({
                 setFocusId(parsedBlocks[parsedBlocks.length - 1].id);
             }
         }
-    }, [debouncedOnUpdate, setBlocks, blocksRef, setFocusId]);
+    }, [debouncedOnUpdate, setBlocks, blocksRef, setFocusId, nodeId, singleBlockOnly]);
 
     // Batch operations
 
     // Move block up in the list
     const moveBlockUp = useCallback((id: string) => {
         setBlocks(prev => {
-            const index = prev.findIndex(b => b.id === id);
-            if (index <= 0) return prev; // Already at top or not found
-            const newBlocks = [...prev];
-            [newBlocks[index - 1], newBlocks[index]] = [newBlocks[index], newBlocks[index - 1]];
+            const newBlocks = moveBlocksByOne(prev,id,selectedBlockIds,-1);
+            if (newBlocks === prev) return prev;
             debouncedOnUpdate(newBlocks);
             return newBlocks;
         });
-    }, [setBlocks, debouncedOnUpdate]);
+    }, [selectedBlockIds,setBlocks, debouncedOnUpdate]);
 
     // Move block down in the list
     const moveBlockDown = useCallback((id: string) => {
         setBlocks(prev => {
-            const index = prev.findIndex(b => b.id === id);
-            if (index === -1 || index >= prev.length - 1) return prev; // At bottom or not found
-            const newBlocks = [...prev];
-            [newBlocks[index], newBlocks[index + 1]] = [newBlocks[index + 1], newBlocks[index]];
+            const newBlocks = moveBlocksByOne(prev,id,selectedBlockIds,1);
+            if (newBlocks === prev) return prev;
             debouncedOnUpdate(newBlocks);
             return newBlocks;
         });
-    }, [setBlocks, debouncedOnUpdate]);
+    }, [selectedBlockIds,setBlocks, debouncedOnUpdate]);
 
     // Duplicate a single block
     const duplicateBlock = useCallback((id: string) => {
@@ -472,7 +472,7 @@ export function useBlockCommands({
             const index = prev.findIndex(b => b.id === id);
             if (index === -1) return prev;
             const block = prev[index];
-            const newBlock = { ...block, id: uuidv4() };
+            const newBlock = cloneBlocks([block])[0];
             const newBlocks = [...prev];
             newBlocks.splice(index + 1, 0, newBlock);
             debouncedOnUpdate(newBlocks);
@@ -508,7 +508,8 @@ export function useBlockCommands({
         if (selectedBlockIds.size === 0) return;
 
         setBlocks(prev => {
-            const newBlocks = prev.filter(b => !selectedBlockIds.has(b.id));
+            const ids = new Set(blocksForDrag(prev,selectedBlockIds).map(block=>block.id));
+            const newBlocks = prev.filter(b => !ids.has(b.id));
             debouncedOnUpdate(newBlocks);
             setSelectedBlockIds(new Set()); // Clear selection
             return newBlocks;

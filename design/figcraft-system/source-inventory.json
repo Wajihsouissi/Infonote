@@ -1,0 +1,5949 @@
+{
+  "app": "Chnk it",
+  "scope": "Current beta application, excluding marketing website",
+  "sources": [
+    "beta/src/styles/design/colours.css",
+    "beta/src/styles/design/component-tokens.css"
+  ],
+  "tokens": [
+    {
+      "name": "font-sans",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 26
+      },
+      "raw": {
+        "Ink": "'Outfit', sans-serif",
+        "Paper": "'Outfit', sans-serif"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "'Outfit', sans-serif",
+        "Paper": "'Outfit', sans-serif"
+      }
+    },
+    {
+      "name": "font-serif",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 27
+      },
+      "raw": {
+        "Ink": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,\n    'Times New Roman', serif",
+        "Paper": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,\n    'Times New Roman', serif"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,\n    'Times New Roman', serif",
+        "Paper": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,\n    'Times New Roman', serif"
+      }
+    },
+    {
+      "name": "font-mono",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 29
+      },
+      "raw": {
+        "Ink": "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas,\n    'Liberation Mono', monospace",
+        "Paper": "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas,\n    'Liberation Mono', monospace"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas,\n    'Liberation Mono', monospace",
+        "Paper": "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas,\n    'Liberation Mono', monospace"
+      }
+    },
+    {
+      "name": "radius-xs",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 33
+      },
+      "raw": {
+        "Ink": "4px",
+        "Paper": "4px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 4,
+        "Paper": 4
+      }
+    },
+    {
+      "name": "radius-sm",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 34
+      },
+      "raw": {
+        "Ink": "7px",
+        "Paper": "7px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 7,
+        "Paper": 7
+      }
+    },
+    {
+      "name": "radius-md",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 35
+      },
+      "raw": {
+        "Ink": "9px",
+        "Paper": "9px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 9,
+        "Paper": 9
+      }
+    },
+    {
+      "name": "radius-lg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 36
+      },
+      "raw": {
+        "Ink": "12px",
+        "Paper": "12px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      }
+    },
+    {
+      "name": "radius-xl",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 37
+      },
+      "raw": {
+        "Ink": "14px",
+        "Paper": "14px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 14,
+        "Paper": 14
+      }
+    },
+    {
+      "name": "radius-pill",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 38
+      },
+      "raw": {
+        "Ink": "999px",
+        "Paper": "999px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 999,
+        "Paper": 999
+      }
+    },
+    {
+      "name": "r-xs",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 48
+      },
+      "raw": {
+        "Ink": "4px",
+        "Paper": "4px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 4,
+        "Paper": 4
+      }
+    },
+    {
+      "name": "r-control",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 49
+      },
+      "raw": {
+        "Ink": "8px",
+        "Paper": "8px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      }
+    },
+    {
+      "name": "r-md",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 50
+      },
+      "raw": {
+        "Ink": "12px",
+        "Paper": "12px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      }
+    },
+    {
+      "name": "r-surface",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 51
+      },
+      "raw": {
+        "Ink": "16px",
+        "Paper": "16px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 16,
+        "Paper": 16
+      }
+    },
+    {
+      "name": "r-lg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 52
+      },
+      "raw": {
+        "Ink": "24px",
+        "Paper": "24px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 24,
+        "Paper": 24
+      }
+    },
+    {
+      "name": "r-panel",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 53
+      },
+      "raw": {
+        "Ink": "32px",
+        "Paper": "32px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 32,
+        "Paper": 32
+      }
+    },
+    {
+      "name": "corner-smooth",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 57
+      },
+      "raw": {
+        "Ink": "superellipse(2)",
+        "Paper": "superellipse(2)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "superellipse(2)",
+        "Paper": "superellipse(2)"
+      }
+    },
+    {
+      "name": "transition-fast",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 60
+      },
+      "raw": {
+        "Ink": "0.15s ease",
+        "Paper": "0.15s ease"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0.15s ease",
+        "Paper": "0.15s ease"
+      }
+    },
+    {
+      "name": "transition-smooth",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 61
+      },
+      "raw": {
+        "Ink": "0.4s cubic-bezier(0.25, 0.8, 0.25, 1)",
+        "Paper": "0.4s cubic-bezier(0.25, 0.8, 0.25, 1)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0.4s cubic-bezier(0.25, 0.8, 0.25, 1)",
+        "Paper": "0.4s cubic-bezier(0.25, 0.8, 0.25, 1)"
+      }
+    },
+    {
+      "name": "ease-rise",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 62
+      },
+      "raw": {
+        "Ink": "cubic-bezier(0.22, 0.9, 0.3, 1)",
+        "Paper": "cubic-bezier(0.22, 0.9, 0.3, 1)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "cubic-bezier(0.22, 0.9, 0.3, 1)",
+        "Paper": "cubic-bezier(0.22, 0.9, 0.3, 1)"
+      }
+    },
+    {
+      "name": "media-plate",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 73
+      },
+      "raw": {
+        "Ink": "#777777",
+        "Paper": "#777777"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#777777",
+        "Paper": "#777777"
+      }
+    },
+    {
+      "name": "action",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 78
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "highlight",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 79
+      },
+      "raw": {
+        "Ink": "#f365c0",
+        "Paper": "#f365c0"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f365c0",
+        "Paper": "#f365c0"
+      }
+    },
+    {
+      "name": "bg-inset",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 273
+      },
+      "raw": {
+        "Ink": "#000000",
+        "Paper": "#faf9f6"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#faf9f6"
+      }
+    },
+    {
+      "name": "bg-base",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 274
+      },
+      "raw": {
+        "Ink": "#090909",
+        "Paper": "#f8f7f5"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#090909",
+        "Paper": "#f8f7f5"
+      }
+    },
+    {
+      "name": "bg-rail",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 275
+      },
+      "raw": {
+        "Ink": "#121212",
+        "Paper": "#ffffff"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#121212",
+        "Paper": "#ffffff"
+      }
+    },
+    {
+      "name": "bg-card",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 277
+      },
+      "raw": {
+        "Ink": "#1a1a1a",
+        "Paper": "#ffffff"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#1a1a1a",
+        "Paper": "#ffffff"
+      }
+    },
+    {
+      "name": "bg-raised",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 279
+      },
+      "raw": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      }
+    },
+    {
+      "name": "bg-workspace",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 281
+      },
+      "raw": {
+        "Ink": "#101010",
+        "Paper": "#faf9f6"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#101010",
+        "Paper": "#faf9f6"
+      }
+    },
+    {
+      "name": "bg-frame",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 283
+      },
+      "raw": {
+        "Ink": "#191919",
+        "Paper": "#ffffff"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#191919",
+        "Paper": "#ffffff"
+      }
+    },
+    {
+      "name": "bg-node",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 285
+      },
+      "raw": {
+        "Ink": "#202020",
+        "Paper": "#ffffff"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#202020",
+        "Paper": "#ffffff"
+      }
+    },
+    {
+      "name": "bg-node-well",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 287
+      },
+      "raw": {
+        "Ink": "#171717",
+        "Paper": "#f8f7f5"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#171717",
+        "Paper": "#f8f7f5"
+      }
+    },
+    {
+      "name": "node-tint-l",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 293
+      },
+      "raw": {
+        "Ink": "0.44",
+        "Paper": "0.93"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 0.44,
+        "Paper": 0.93
+      }
+    },
+    {
+      "name": "node-tint-c",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 294
+      },
+      "raw": {
+        "Ink": "0.125",
+        "Paper": "0.052"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 0.125,
+        "Paper": 0.052
+      }
+    },
+    {
+      "name": "node-well-tint-l",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 295
+      },
+      "raw": {
+        "Ink": "0.355",
+        "Paper": "0.90"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 0.355,
+        "Paper": 0.9
+      }
+    },
+    {
+      "name": "node-well-tint-c",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 296
+      },
+      "raw": {
+        "Ink": "0.11",
+        "Paper": "0.045"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 0.11,
+        "Paper": 0.045
+      }
+    },
+    {
+      "name": "line",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 299
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.10)",
+        "Paper": "rgba(26, 22, 14, 0.09)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      }
+    },
+    {
+      "name": "line-strong",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 300
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.18)",
+        "Paper": "rgba(26, 22, 14, 0.18)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      }
+    },
+    {
+      "name": "line-heavy",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 301
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.28)",
+        "Paper": "rgba(26, 22, 14, 0.30)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff47",
+        "Paper": "#1a160e4d"
+      }
+    },
+    {
+      "name": "hover-wash",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 302
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.08)",
+        "Paper": "rgba(26, 22, 14, 0.05)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      }
+    },
+    {
+      "name": "inset-wash",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 303
+      },
+      "raw": {
+        "Ink": "rgba(0, 0, 0, 0.28)",
+        "Paper": "rgba(26, 22, 14, 0.06)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#00000047",
+        "Paper": "#1a160e0f"
+      }
+    },
+    {
+      "name": "active-wash",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 304
+      },
+      "raw": {
+        "Ink": "rgba(255, 80, 64, 0.16)",
+        "Paper": "rgba(255, 80, 64, 0.13)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff504021"
+      }
+    },
+    {
+      "name": "dot",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 305
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.18)",
+        "Paper": "rgba(26, 22, 14, 0.16)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e29"
+      }
+    },
+    {
+      "name": "text-main",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 308
+      },
+      "raw": {
+        "Ink": "#ffffff",
+        "Paper": "#1e1a14"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff",
+        "Paper": "#1e1a14"
+      }
+    },
+    {
+      "name": "text-soft",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 309
+      },
+      "raw": {
+        "Ink": "#e6e6e6",
+        "Paper": "#565145"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#e6e6e6",
+        "Paper": "#565145"
+      }
+    },
+    {
+      "name": "text-faint",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 310
+      },
+      "raw": {
+        "Ink": "#a3a3a3",
+        "Paper": "#888374"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a3a3a3",
+        "Paper": "#888374"
+      }
+    },
+    {
+      "name": "accent",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 313
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "accent-hover",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 314
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "accent-ink",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 315
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "accent-deep",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 316
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "accent-dim",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 317
+      },
+      "raw": {
+        "Ink": "rgba(255, 80, 64, 0.16)",
+        "Paper": "rgba(255, 80, 64, 0.12)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff50401f"
+      }
+    },
+    {
+      "name": "accent-wash",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 318
+      },
+      "raw": {
+        "Ink": "rgba(255, 80, 64, 0.22)",
+        "Paper": "rgba(255, 80, 64, 0.16)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504038",
+        "Paper": "#ff504029"
+      }
+    },
+    {
+      "name": "on-accent",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 319
+      },
+      "raw": {
+        "Ink": "#000000",
+        "Paper": "#000000"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#000000"
+      }
+    },
+    {
+      "name": "on-accent-rgb",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 320
+      },
+      "raw": {
+        "Ink": "0, 0, 0",
+        "Paper": "0, 0, 0"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0, 0, 0",
+        "Paper": "0, 0, 0"
+      }
+    },
+    {
+      "name": "accent-rgb",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 321
+      },
+      "raw": {
+        "Ink": "255, 80, 64",
+        "Paper": "255, 80, 64"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "255, 80, 64",
+        "Paper": "255, 80, 64"
+      }
+    },
+    {
+      "name": "secondary",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 325
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "secondary-ink",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 326
+      },
+      "raw": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      }
+    },
+    {
+      "name": "secondary-dim",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 327
+      },
+      "raw": {
+        "Ink": "rgba(255, 80, 64, 0.15)",
+        "Paper": "rgba(255, 80, 64, 0.12)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504026",
+        "Paper": "#ff50401f"
+      }
+    },
+    {
+      "name": "secondary-rgb",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 328
+      },
+      "raw": {
+        "Ink": "255, 80, 64",
+        "Paper": "255, 80, 64"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "255, 80, 64",
+        "Paper": "255, 80, 64"
+      }
+    },
+    {
+      "name": "ok",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 331
+      },
+      "raw": {
+        "Ink": "#5ac875",
+        "Paper": "#348a51"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#5ac875",
+        "Paper": "#348a51"
+      }
+    },
+    {
+      "name": "warn",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 332
+      },
+      "raw": {
+        "Ink": "#ffc31f",
+        "Paper": "#de6e28"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffc31f",
+        "Paper": "#de6e28"
+      }
+    },
+    {
+      "name": "danger",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 333
+      },
+      "raw": {
+        "Ink": "#f5430b",
+        "Paper": "#c9390c"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f5430b",
+        "Paper": "#c9390c"
+      }
+    },
+    {
+      "name": "ok-rgb",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 334
+      },
+      "raw": {
+        "Ink": "90, 200, 117",
+        "Paper": "52, 138, 81"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "90, 200, 117",
+        "Paper": "52, 138, 81"
+      }
+    },
+    {
+      "name": "warn-rgb",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 335
+      },
+      "raw": {
+        "Ink": "255, 195, 31",
+        "Paper": "222, 110, 40"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "255, 195, 31",
+        "Paper": "222, 110, 40"
+      }
+    },
+    {
+      "name": "danger-rgb",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 336
+      },
+      "raw": {
+        "Ink": "245, 67, 11",
+        "Paper": "201, 57, 12"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "245, 67, 11",
+        "Paper": "201, 57, 12"
+      }
+    },
+    {
+      "name": "t-charcoal",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 339
+      },
+      "raw": {
+        "Ink": "#a3a3a3",
+        "Paper": "#737373"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a3a3a3",
+        "Paper": "#737373"
+      }
+    },
+    {
+      "name": "t-pink",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 340
+      },
+      "raw": {
+        "Ink": "#f365c0",
+        "Paper": "#f365c0"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f365c0",
+        "Paper": "#f365c0"
+      }
+    },
+    {
+      "name": "t-yellow",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 341
+      },
+      "raw": {
+        "Ink": "#c3ff33",
+        "Paper": "#de6e28"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#c3ff33",
+        "Paper": "#de6e28"
+      }
+    },
+    {
+      "name": "t-purple",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 342
+      },
+      "raw": {
+        "Ink": "#ffa9e2",
+        "Paper": "#f365c0"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffa9e2",
+        "Paper": "#f365c0"
+      }
+    },
+    {
+      "name": "t-green",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 343
+      },
+      "raw": {
+        "Ink": "#5ac875",
+        "Paper": "#348a51"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#5ac875",
+        "Paper": "#348a51"
+      }
+    },
+    {
+      "name": "t-red",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 344
+      },
+      "raw": {
+        "Ink": "#f5430b",
+        "Paper": "#c9390c"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f5430b",
+        "Paper": "#c9390c"
+      }
+    },
+    {
+      "name": "a-rose",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 363
+      },
+      "raw": {
+        "Ink": "#f67a61",
+        "Paper": "#c94c33"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f67a61",
+        "Paper": "#c94c33"
+      }
+    },
+    {
+      "name": "a-amber",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 364
+      },
+      "raw": {
+        "Ink": "#f49b37",
+        "Paper": "#ac641a"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f49b37",
+        "Paper": "#ac641a"
+      }
+    },
+    {
+      "name": "a-citrine",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 365
+      },
+      "raw": {
+        "Ink": "#eebf3f",
+        "Paper": "#8c7219"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#eebf3f",
+        "Paper": "#8c7219"
+      }
+    },
+    {
+      "name": "a-olive",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 366
+      },
+      "raw": {
+        "Ink": "#b3d740",
+        "Paper": "#607f19"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#b3d740",
+        "Paper": "#607f19"
+      }
+    },
+    {
+      "name": "a-jade",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 367
+      },
+      "raw": {
+        "Ink": "#45df95",
+        "Paper": "#1d8556"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#45df95",
+        "Paper": "#1d8556"
+      }
+    },
+    {
+      "name": "a-teal",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 368
+      },
+      "raw": {
+        "Ink": "#46dbdb",
+        "Paper": "#1d8183"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#46dbdb",
+        "Paper": "#1d8183"
+      }
+    },
+    {
+      "name": "a-azure",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 369
+      },
+      "raw": {
+        "Ink": "#4cbaf6",
+        "Paper": "#1c7caf"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#4cbaf6",
+        "Paper": "#1c7caf"
+      }
+    },
+    {
+      "name": "a-indigo",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 370
+      },
+      "raw": {
+        "Ink": "#7284f2",
+        "Paper": "#616bd8"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#7284f2",
+        "Paper": "#616bd8"
+      }
+    },
+    {
+      "name": "a-violet",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 371
+      },
+      "raw": {
+        "Ink": "#bd77f4",
+        "Paper": "#965ac5"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#bd77f4",
+        "Paper": "#965ac5"
+      }
+    },
+    {
+      "name": "a-magenta",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 372
+      },
+      "raw": {
+        "Ink": "#f66eae",
+        "Paper": "#c14984"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f66eae",
+        "Paper": "#c14984"
+      }
+    },
+    {
+      "name": "file-pdf",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 376
+      },
+      "raw": {
+        "Ink": "#f2604a",
+        "Paper": "#c9390c"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f2604a",
+        "Paper": "#c9390c"
+      }
+    },
+    {
+      "name": "file-doc",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 377
+      },
+      "raw": {
+        "Ink": "#62a0ea",
+        "Paper": "#2f6fb0"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#62a0ea",
+        "Paper": "#2f6fb0"
+      }
+    },
+    {
+      "name": "file-sheet",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 378
+      },
+      "raw": {
+        "Ink": "#5ac875",
+        "Paper": "#2f7d4f"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#5ac875",
+        "Paper": "#2f7d4f"
+      }
+    },
+    {
+      "name": "file-slides",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 379
+      },
+      "raw": {
+        "Ink": "#f0a848",
+        "Paper": "#b3651a"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f0a848",
+        "Paper": "#b3651a"
+      }
+    },
+    {
+      "name": "file-image",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 380
+      },
+      "raw": {
+        "Ink": "#c58ce0",
+        "Paper": "#8b4fb0"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#c58ce0",
+        "Paper": "#8b4fb0"
+      }
+    },
+    {
+      "name": "file-video",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 381
+      },
+      "raw": {
+        "Ink": "#f365c0",
+        "Paper": "#b03c86"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f365c0",
+        "Paper": "#b03c86"
+      }
+    },
+    {
+      "name": "file-audio",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 382
+      },
+      "raw": {
+        "Ink": "#8a90ee",
+        "Paper": "#4a52bd"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#8a90ee",
+        "Paper": "#4a52bd"
+      }
+    },
+    {
+      "name": "file-code",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 383
+      },
+      "raw": {
+        "Ink": "#45c4b0",
+        "Paper": "#157d70"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#45c4b0",
+        "Paper": "#157d70"
+      }
+    },
+    {
+      "name": "file-text",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 384
+      },
+      "raw": {
+        "Ink": "#d7b56d",
+        "Paper": "#8f6a1c"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#d7b56d",
+        "Paper": "#8f6a1c"
+      }
+    },
+    {
+      "name": "file-archive",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 385
+      },
+      "raw": {
+        "Ink": "#a8926a",
+        "Paper": "#6f5b33"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a8926a",
+        "Paper": "#6f5b33"
+      }
+    },
+    {
+      "name": "elev-1",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 388
+      },
+      "raw": {
+        "Ink": "0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25)",
+        "Paper": "0 1px 3px rgba(36, 26, 12, 0.07), 0 1px 2px rgba(36, 26, 12, 0.05)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25)",
+        "Paper": "0 1px 3px rgba(36, 26, 12, 0.07), 0 1px 2px rgba(36, 26, 12, 0.05)"
+      }
+    },
+    {
+      "name": "elev-2",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 389
+      },
+      "raw": {
+        "Ink": "0 6px 16px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.35)",
+        "Paper": "0 6px 16px rgba(36, 26, 12, 0.10), 0 12px 28px rgba(36, 26, 12, 0.08)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 6px 16px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.35)",
+        "Paper": "0 6px 16px rgba(36, 26, 12, 0.10), 0 12px 28px rgba(36, 26, 12, 0.08)"
+      }
+    },
+    {
+      "name": "elev-3",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 390
+      },
+      "raw": {
+        "Ink": "0 20px 48px rgba(0, 0, 0, 0.50), 0 32px 72px rgba(0, 0, 0, 0.45)",
+        "Paper": "0 20px 48px rgba(36, 26, 12, 0.16), 0 32px 72px rgba(36, 26, 12, 0.14)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 20px 48px rgba(0, 0, 0, 0.50), 0 32px 72px rgba(0, 0, 0, 0.45)",
+        "Paper": "0 20px 48px rgba(36, 26, 12, 0.16), 0 32px 72px rgba(36, 26, 12, 0.14)"
+      }
+    },
+    {
+      "name": "shadow-lg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 391
+      },
+      "raw": {
+        "Ink": "0 20px 50px rgba(0, 0, 0, 0.56)",
+        "Paper": "0 20px 50px rgba(36, 26, 12, 0.15)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 20px 50px rgba(0, 0, 0, 0.56)",
+        "Paper": "0 20px 50px rgba(36, 26, 12, 0.15)"
+      }
+    },
+    {
+      "name": "scrim",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 392
+      },
+      "raw": {
+        "Ink": "rgba(10, 11, 15, 0.75)",
+        "Paper": "rgba(36, 26, 12, 0.35)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#0a0b0fbf",
+        "Paper": "#241a0c59"
+      }
+    },
+    {
+      "name": "shadow-sm",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 393
+      },
+      "raw": {
+        "Ink": "0 4px 14px rgba(0, 0, 0, 0.36)",
+        "Paper": "0 4px 14px rgba(36, 26, 12, 0.08)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 4px 14px rgba(0, 0, 0, 0.36)",
+        "Paper": "0 4px 14px rgba(36, 26, 12, 0.08)"
+      }
+    },
+    {
+      "name": "focus-ring",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 394
+      },
+      "raw": {
+        "Ink": "0 0 0 3px var(--accent-dim)",
+        "Paper": "0 0 0 3px var(--accent-dim)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 3px #ff504029",
+        "Paper": "0 0 0 3px #ff50401f"
+      }
+    },
+    {
+      "name": "color-bg-base",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 443
+      },
+      "raw": {
+        "Ink": "var(--bg-base)",
+        "Paper": "var(--bg-base)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#090909",
+        "Paper": "#f8f7f5"
+      },
+      "alias": "bg-base"
+    },
+    {
+      "name": "color-bg-surface",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 444
+      },
+      "raw": {
+        "Ink": "var(--bg-rail)",
+        "Paper": "var(--bg-rail)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#121212",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-rail"
+    },
+    {
+      "name": "color-bg-card",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 445
+      },
+      "raw": {
+        "Ink": "var(--bg-card)",
+        "Paper": "var(--bg-card)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#1a1a1a",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-card"
+    },
+    {
+      "name": "color-primary",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 447
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "color-primary-glow",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 448
+      },
+      "raw": {
+        "Ink": "var(--accent-dim)",
+        "Paper": "var(--accent-dim)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff50401f"
+      },
+      "alias": "accent-dim"
+    },
+    {
+      "name": "color-secondary",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 449
+      },
+      "raw": {
+        "Ink": "var(--secondary)",
+        "Paper": "var(--secondary)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "secondary"
+    },
+    {
+      "name": "color-highlight",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 450
+      },
+      "raw": {
+        "Ink": "var(--highlight)",
+        "Paper": "var(--highlight)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f365c0",
+        "Paper": "#f365c0"
+      },
+      "alias": "highlight"
+    },
+    {
+      "name": "color-text-main",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 452
+      },
+      "raw": {
+        "Ink": "var(--text-main)",
+        "Paper": "var(--text-main)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff",
+        "Paper": "#1e1a14"
+      },
+      "alias": "text-main"
+    },
+    {
+      "name": "color-text-muted",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 453
+      },
+      "raw": {
+        "Ink": "var(--text-soft)",
+        "Paper": "var(--text-soft)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#e6e6e6",
+        "Paper": "#565145"
+      },
+      "alias": "text-soft"
+    },
+    {
+      "name": "color-border",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 454
+      },
+      "raw": {
+        "Ink": "var(--line)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line"
+    },
+    {
+      "name": "border",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 456
+      },
+      "raw": {
+        "Ink": "var(--line)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line"
+    },
+    {
+      "name": "border-hover",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 457
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "surface-elevated",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 458
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "glass-bg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 460
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "glass-bg-hover",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 461
+      },
+      "raw": {
+        "Ink": "rgba(52, 52, 52, 0.98)",
+        "Paper": "rgba(255, 255, 255, 0.99)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#343434fa",
+        "Paper": "#fffffffc"
+      }
+    },
+    {
+      "name": "glass-border",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 462
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "glass-shadow",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 463
+      },
+      "raw": {
+        "Ink": "var(--elev-2)",
+        "Paper": "var(--elev-2)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 6px 16px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.35)",
+        "Paper": "0 6px 16px rgba(36, 26, 12, 0.10), 0 12px 28px rgba(36, 26, 12, 0.08)"
+      },
+      "alias": "elev-2"
+    },
+    {
+      "name": "backdrop-blur",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 464
+      },
+      "raw": {
+        "Ink": "12px",
+        "Paper": "12px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      }
+    },
+    {
+      "name": "handle-glass-bg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 466
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.1)",
+        "Paper": "rgba(0, 0, 0, 0.1)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#0000001a"
+      }
+    },
+    {
+      "name": "handle-glass-border",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 467
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.2)",
+        "Paper": "rgba(0, 0, 0, 0.2)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff33",
+        "Paper": "#00000033"
+      }
+    },
+    {
+      "name": "handle-glass-shadow",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 468
+      },
+      "raw": {
+        "Ink": "none",
+        "Paper": "none"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "none",
+        "Paper": "none"
+      }
+    },
+    {
+      "name": "ui-hover",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 470
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "ui-active",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 471
+      },
+      "raw": {
+        "Ink": "var(--active-wash)",
+        "Paper": "var(--active-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff504021"
+      },
+      "alias": "active-wash"
+    },
+    {
+      "name": "ui-border-low",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 472
+      },
+      "raw": {
+        "Ink": "rgba(255, 255, 255, 0.05)",
+        "Paper": "rgba(0, 0, 0, 0.06)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff0d",
+        "Paper": "#0000000f"
+      }
+    },
+    {
+      "name": "modal-bg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 474
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "note-bg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 475
+      },
+      "raw": {
+        "Ink": "var(--bg-card)",
+        "Paper": "var(--bg-card)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#1a1a1a",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-card"
+    },
+    {
+      "name": "xy-background-color-default",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 477
+      },
+      "raw": {
+        "Ink": "var(--bg-inset)",
+        "Paper": "var(--bg-inset)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#faf9f6"
+      },
+      "alias": "bg-inset"
+    },
+    {
+      "name": "rf-controls-bg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 478
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "rf-controls-border",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 479
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "rf-controls-text",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 480
+      },
+      "raw": {
+        "Ink": "var(--text-main)",
+        "Paper": "var(--text-main)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff",
+        "Paper": "#1e1a14"
+      },
+      "alias": "text-main"
+    },
+    {
+      "name": "rf-controls-hover-bg",
+      "source": {
+        "file": "beta/src/styles/design/colours.css",
+        "line": 481
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "canvas-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 6
+      },
+      "raw": {
+        "Ink": "var(--bg-workspace)",
+        "Paper": "var(--bg-workspace)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#101010",
+        "Paper": "#faf9f6"
+      },
+      "alias": "bg-workspace"
+    },
+    {
+      "name": "canvas-dot",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 7
+      },
+      "raw": {
+        "Ink": "var(--dot)",
+        "Paper": "var(--dot)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e29"
+      },
+      "alias": "dot"
+    },
+    {
+      "name": "shell-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 13
+      },
+      "raw": {
+        "Ink": "var(--bg-frame)",
+        "Paper": "var(--bg-frame)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#191919",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-frame"
+    },
+    {
+      "name": "shell-inset",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 14
+      },
+      "raw": {
+        "Ink": "12px",
+        "Paper": "12px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      }
+    },
+    {
+      "name": "shell-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 15
+      },
+      "raw": {
+        "Ink": "40px",
+        "Paper": "40px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 40,
+        "Paper": 40
+      }
+    },
+    {
+      "name": "topbar-h",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 16
+      },
+      "raw": {
+        "Ink": "56px",
+        "Paper": "56px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 56,
+        "Paper": 56
+      }
+    },
+    {
+      "name": "topbar-pad-x",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 17
+      },
+      "raw": {
+        "Ink": "20px",
+        "Paper": "20px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 20,
+        "Paper": 20
+      }
+    },
+    {
+      "name": "topbar-gap",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 18
+      },
+      "raw": {
+        "Ink": "8px",
+        "Paper": "8px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      }
+    },
+    {
+      "name": "panel-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 24
+      },
+      "raw": {
+        "Ink": "var(--shell-bg)",
+        "Paper": "var(--shell-bg)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#191919",
+        "Paper": "#ffffff"
+      },
+      "alias": "shell-bg"
+    },
+    {
+      "name": "panel-body-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 25
+      },
+      "raw": {
+        "Ink": "var(--bg-workspace)",
+        "Paper": "var(--bg-workspace)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#101010",
+        "Paper": "#faf9f6"
+      },
+      "alias": "bg-workspace"
+    },
+    {
+      "name": "panel-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 26
+      },
+      "raw": {
+        "Ink": "var(--shell-radius)",
+        "Paper": "var(--shell-radius)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 40,
+        "Paper": 40
+      },
+      "alias": "shell-radius"
+    },
+    {
+      "name": "panel-inset",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 27
+      },
+      "raw": {
+        "Ink": "var(--shell-inset)",
+        "Paper": "var(--shell-inset)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      },
+      "alias": "shell-inset"
+    },
+    {
+      "name": "node-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 35
+      },
+      "raw": {
+        "Ink": "var(--bg-node)",
+        "Paper": "var(--bg-node)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#202020",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-node"
+    },
+    {
+      "name": "node-well-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 37
+      },
+      "raw": {
+        "Ink": "var(--bg-node-well)",
+        "Paper": "var(--bg-node-well)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#171717",
+        "Paper": "#f8f7f5"
+      },
+      "alias": "bg-node-well"
+    },
+    {
+      "name": "node-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 38
+      },
+      "raw": {
+        "Ink": "var(--r-surface)",
+        "Paper": "var(--r-surface)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 16,
+        "Paper": 16
+      },
+      "alias": "r-surface"
+    },
+    {
+      "name": "node-pad",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 39
+      },
+      "raw": {
+        "Ink": "12px",
+        "Paper": "12px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      }
+    },
+    {
+      "name": "node-spine-w",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 40
+      },
+      "raw": {
+        "Ink": "3px",
+        "Paper": "3px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 3,
+        "Paper": 3
+      }
+    },
+    {
+      "name": "node-ring",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 43
+      },
+      "raw": {
+        "Ink": "0 0 0 1px var(--line-heavy)",
+        "Paper": "0 0 0 1px var(--line-heavy)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 1px #ffffff47",
+        "Paper": "0 0 0 1px #1a160e4d"
+      }
+    },
+    {
+      "name": "node-ring-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 44
+      },
+      "raw": {
+        "Ink": "0 0 0 1.5px var(--line-heavy)",
+        "Paper": "0 0 0 1.5px var(--line-heavy)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 1.5px #ffffff47",
+        "Paper": "0 0 0 1.5px #1a160e4d"
+      }
+    },
+    {
+      "name": "node-ring-selected",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 45
+      },
+      "raw": {
+        "Ink": "0 0 0 2px var(--accent)",
+        "Paper": "0 0 0 2px var(--accent)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 2px #ff5040",
+        "Paper": "0 0 0 2px #ff5040"
+      }
+    },
+    {
+      "name": "node-ring-drag",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 46
+      },
+      "raw": {
+        "Ink": "0 0 0 2px var(--accent)",
+        "Paper": "0 0 0 2px var(--accent)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 2px #ff5040",
+        "Paper": "0 0 0 2px #ff5040"
+      }
+    },
+    {
+      "name": "node-shadow-rest",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 47
+      },
+      "raw": {
+        "Ink": "var(--elev-1)",
+        "Paper": "var(--elev-1)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25)",
+        "Paper": "0 1px 3px rgba(36, 26, 12, 0.07), 0 1px 2px rgba(36, 26, 12, 0.05)"
+      },
+      "alias": "elev-1"
+    },
+    {
+      "name": "node-shadow-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 48
+      },
+      "raw": {
+        "Ink": "var(--elev-2)",
+        "Paper": "var(--elev-2)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 6px 16px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.35)",
+        "Paper": "0 6px 16px rgba(36, 26, 12, 0.10), 0 12px 28px rgba(36, 26, 12, 0.08)"
+      },
+      "alias": "elev-2"
+    },
+    {
+      "name": "node-shadow-drag",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 49
+      },
+      "raw": {
+        "Ink": "var(--elev-3)",
+        "Paper": "var(--elev-3)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 20px 48px rgba(0, 0, 0, 0.50), 0 32px 72px rgba(0, 0, 0, 0.45)",
+        "Paper": "0 20px 48px rgba(36, 26, 12, 0.16), 0 32px 72px rgba(36, 26, 12, 0.14)"
+      },
+      "alias": "elev-3"
+    },
+    {
+      "name": "node-title",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 50
+      },
+      "raw": {
+        "Ink": "var(--text-main)",
+        "Paper": "var(--text-main)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff",
+        "Paper": "#1e1a14"
+      },
+      "alias": "text-main"
+    },
+    {
+      "name": "node-subtle",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 51
+      },
+      "raw": {
+        "Ink": "var(--text-soft)",
+        "Paper": "var(--text-soft)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#e6e6e6",
+        "Paper": "#565145"
+      },
+      "alias": "text-soft"
+    },
+    {
+      "name": "node-meta",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 52
+      },
+      "raw": {
+        "Ink": "var(--text-faint)",
+        "Paper": "var(--text-faint)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a3a3a3",
+        "Paper": "#888374"
+      },
+      "alias": "text-faint"
+    },
+    {
+      "name": "node-field-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 53
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "node-field-active",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 54
+      },
+      "raw": {
+        "Ink": "var(--active-wash)",
+        "Paper": "var(--active-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff504021"
+      },
+      "alias": "active-wash"
+    },
+    {
+      "name": "handle-size",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 57
+      },
+      "raw": {
+        "Ink": "14px",
+        "Paper": "14px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 14,
+        "Paper": 14
+      }
+    },
+    {
+      "name": "handle-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 58
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "handle-ring",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 59
+      },
+      "raw": {
+        "Ink": "2px solid var(--accent)",
+        "Paper": "2px solid var(--accent)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "2px solid #ff5040",
+        "Paper": "2px solid #ff5040"
+      }
+    },
+    {
+      "name": "handle-bg-active",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 60
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "handle-halo",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 61
+      },
+      "raw": {
+        "Ink": "0 0 0 4px var(--accent-dim)",
+        "Paper": "0 0 0 4px var(--accent-dim)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 4px #ff504029",
+        "Paper": "0 0 0 4px #ff50401f"
+      }
+    },
+    {
+      "name": "edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 64
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "edge-selected",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 65
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "edge-w",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 66
+      },
+      "raw": {
+        "Ink": "1.5px",
+        "Paper": "1.5px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 1.5,
+        "Paper": 1.5
+      }
+    },
+    {
+      "name": "edge-w-selected",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 67
+      },
+      "raw": {
+        "Ink": "2px",
+        "Paper": "2px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 2,
+        "Paper": 2
+      }
+    },
+    {
+      "name": "menu-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 70
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "menu-border",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 71
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "menu-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 72
+      },
+      "raw": {
+        "Ink": "var(--r-surface)",
+        "Paper": "var(--r-surface)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 16,
+        "Paper": 16
+      },
+      "alias": "r-surface"
+    },
+    {
+      "name": "menu-shadow",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 73
+      },
+      "raw": {
+        "Ink": "var(--elev-2)",
+        "Paper": "var(--elev-2)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 6px 16px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.35)",
+        "Paper": "0 6px 16px rgba(36, 26, 12, 0.10), 0 12px 28px rgba(36, 26, 12, 0.08)"
+      },
+      "alias": "elev-2"
+    },
+    {
+      "name": "menu-pad",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 74
+      },
+      "raw": {
+        "Ink": "6px",
+        "Paper": "6px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 6,
+        "Paper": 6
+      }
+    },
+    {
+      "name": "menu-item-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 75
+      },
+      "raw": {
+        "Ink": "var(--r-control)",
+        "Paper": "var(--r-control)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      },
+      "alias": "r-control"
+    },
+    {
+      "name": "menu-item-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 76
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "menu-item-active",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 77
+      },
+      "raw": {
+        "Ink": "var(--active-wash)",
+        "Paper": "var(--active-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff504021"
+      },
+      "alias": "active-wash"
+    },
+    {
+      "name": "menu-divider",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 78
+      },
+      "raw": {
+        "Ink": "var(--line)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line"
+    },
+    {
+      "name": "menu-chevron",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 79
+      },
+      "raw": {
+        "Ink": "var(--text-faint)",
+        "Paper": "var(--text-faint)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a3a3a3",
+        "Paper": "#888374"
+      },
+      "alias": "text-faint"
+    },
+    {
+      "name": "toolbar-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 82
+      },
+      "raw": {
+        "Ink": "var(--bg-rail)",
+        "Paper": "var(--bg-rail)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#121212",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-rail"
+    },
+    {
+      "name": "toolbar-border",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 83
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "toolbar-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 84
+      },
+      "raw": {
+        "Ink": "var(--radius-pill)",
+        "Paper": "var(--radius-pill)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 999,
+        "Paper": 999
+      },
+      "alias": "radius-pill"
+    },
+    {
+      "name": "toolbar-shadow",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 85
+      },
+      "raw": {
+        "Ink": "var(--elev-2)",
+        "Paper": "var(--elev-2)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 6px 16px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.35)",
+        "Paper": "0 6px 16px rgba(36, 26, 12, 0.10), 0 12px 28px rgba(36, 26, 12, 0.08)"
+      },
+      "alias": "elev-2"
+    },
+    {
+      "name": "toolbar-btn-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 86
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "toolbar-btn-active",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 87
+      },
+      "raw": {
+        "Ink": "var(--active-wash)",
+        "Paper": "var(--active-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff504021"
+      },
+      "alias": "active-wash"
+    },
+    {
+      "name": "btn-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 90
+      },
+      "raw": {
+        "Ink": "var(--r-surface)",
+        "Paper": "var(--r-surface)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 16,
+        "Paper": 16
+      },
+      "alias": "r-surface"
+    },
+    {
+      "name": "btn-pad",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 91
+      },
+      "raw": {
+        "Ink": "9px 16px",
+        "Paper": "9px 16px"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "9px 16px",
+        "Paper": "9px 16px"
+      }
+    },
+    {
+      "name": "btn-height-sm",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 92
+      },
+      "raw": {
+        "Ink": "32px",
+        "Paper": "32px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 32,
+        "Paper": 32
+      }
+    },
+    {
+      "name": "btn-height-md",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 93
+      },
+      "raw": {
+        "Ink": "40px",
+        "Paper": "40px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 40,
+        "Paper": 40
+      }
+    },
+    {
+      "name": "btn-height-lg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 94
+      },
+      "raw": {
+        "Ink": "48px",
+        "Paper": "48px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 48,
+        "Paper": 48
+      }
+    },
+    {
+      "name": "btn-icon-sm",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 95
+      },
+      "raw": {
+        "Ink": "32px",
+        "Paper": "32px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 32,
+        "Paper": 32
+      }
+    },
+    {
+      "name": "btn-icon-md",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 96
+      },
+      "raw": {
+        "Ink": "40px",
+        "Paper": "40px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 40,
+        "Paper": 40
+      }
+    },
+    {
+      "name": "btn-icon-lg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 97
+      },
+      "raw": {
+        "Ink": "48px",
+        "Paper": "48px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 48,
+        "Paper": 48
+      }
+    },
+    {
+      "name": "bottom-menu-icon-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 98
+      },
+      "raw": {
+        "Ink": "20px",
+        "Paper": "20px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 20,
+        "Paper": 20
+      }
+    },
+    {
+      "name": "btn-primary-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 99
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "btn-primary-bg-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 100
+      },
+      "raw": {
+        "Ink": "var(--accent-hover)",
+        "Paper": "var(--accent-hover)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent-hover"
+    },
+    {
+      "name": "btn-primary-fg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 101
+      },
+      "raw": {
+        "Ink": "var(--on-accent)",
+        "Paper": "var(--on-accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#000000"
+      },
+      "alias": "on-accent"
+    },
+    {
+      "name": "btn-secondary-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 102
+      },
+      "raw": {
+        "Ink": "var(--bg-raised)",
+        "Paper": "var(--bg-raised)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#242424",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-raised"
+    },
+    {
+      "name": "btn-secondary-border",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 103
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "btn-secondary-fg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 104
+      },
+      "raw": {
+        "Ink": "var(--text-main)",
+        "Paper": "var(--text-main)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff",
+        "Paper": "#1e1a14"
+      },
+      "alias": "text-main"
+    },
+    {
+      "name": "btn-secondary-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 105
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "btn-ghost-fg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 106
+      },
+      "raw": {
+        "Ink": "var(--text-soft)",
+        "Paper": "var(--text-soft)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#e6e6e6",
+        "Paper": "#565145"
+      },
+      "alias": "text-soft"
+    },
+    {
+      "name": "btn-ghost-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 107
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "btn-danger-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 108
+      },
+      "raw": {
+        "Ink": "var(--danger)",
+        "Paper": "var(--danger)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f5430b",
+        "Paper": "#c9390c"
+      },
+      "alias": "danger"
+    },
+    {
+      "name": "btn-danger-fg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 109
+      },
+      "raw": {
+        "Ink": "var(--on-accent)",
+        "Paper": "var(--on-accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#000000"
+      },
+      "alias": "on-accent"
+    },
+    {
+      "name": "input-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 112
+      },
+      "raw": {
+        "Ink": "var(--bg-inset)",
+        "Paper": "var(--bg-inset)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#faf9f6"
+      },
+      "alias": "bg-inset"
+    },
+    {
+      "name": "input-border",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 113
+      },
+      "raw": {
+        "Ink": "var(--line)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line"
+    },
+    {
+      "name": "input-border-focus",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 114
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "input-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 115
+      },
+      "raw": {
+        "Ink": "var(--r-control)",
+        "Paper": "var(--r-control)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      },
+      "alias": "r-control"
+    },
+    {
+      "name": "input-pad",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 116
+      },
+      "raw": {
+        "Ink": "9px 12px",
+        "Paper": "9px 12px"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "9px 12px",
+        "Paper": "9px 12px"
+      }
+    },
+    {
+      "name": "chip-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 117
+      },
+      "raw": {
+        "Ink": "var(--radius-pill)",
+        "Paper": "var(--radius-pill)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 999,
+        "Paper": 999
+      },
+      "alias": "radius-pill"
+    },
+    {
+      "name": "chip-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 118
+      },
+      "raw": {
+        "Ink": "var(--accent-dim)",
+        "Paper": "var(--accent-dim)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff50401f"
+      },
+      "alias": "accent-dim"
+    },
+    {
+      "name": "chip-fg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 119
+      },
+      "raw": {
+        "Ink": "var(--accent-ink)",
+        "Paper": "var(--accent-ink)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent-ink"
+    },
+    {
+      "name": "block-node-w",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 131
+      },
+      "raw": {
+        "Ink": "260px",
+        "Paper": "260px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 260,
+        "Paper": 260
+      }
+    },
+    {
+      "name": "block-node-h",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 132
+      },
+      "raw": {
+        "Ink": "56px",
+        "Paper": "56px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 56,
+        "Paper": 56
+      }
+    },
+    {
+      "name": "block-node-gutter-x",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 133
+      },
+      "raw": {
+        "Ink": "14px",
+        "Paper": "14px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 14,
+        "Paper": 14
+      }
+    },
+    {
+      "name": "block-node-gutter-y",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 134
+      },
+      "raw": {
+        "Ink": "8px",
+        "Paper": "8px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      }
+    },
+    {
+      "name": "block-node-inner-h",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 137
+      },
+      "raw": {
+        "Ink": "calc(var(--block-node-h) - 2 * var(--block-node-gutter-y))",
+        "Paper": "calc(var(--block-node-h) - 2 * var(--block-node-gutter-y))"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 40,
+        "Paper": 40
+      }
+    },
+    {
+      "name": "block-node-max",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 142
+      },
+      "raw": {
+        "Ink": "432px",
+        "Paper": "432px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 432,
+        "Paper": 432
+      }
+    },
+    {
+      "name": "block-node-max-user",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 143
+      },
+      "raw": {
+        "Ink": "800px",
+        "Paper": "800px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 800,
+        "Paper": 800
+      }
+    },
+    {
+      "name": "block-gap",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 146
+      },
+      "raw": {
+        "Ink": "6px",
+        "Paper": "6px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 6,
+        "Paper": 6
+      }
+    },
+    {
+      "name": "block-pad-x",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 147
+      },
+      "raw": {
+        "Ink": "8px",
+        "Paper": "8px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      }
+    },
+    {
+      "name": "block-pad-y",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 148
+      },
+      "raw": {
+        "Ink": "2px",
+        "Paper": "2px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 2,
+        "Paper": 2
+      }
+    },
+    {
+      "name": "block-min-h",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 149
+      },
+      "raw": {
+        "Ink": "24px",
+        "Paper": "24px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 24,
+        "Paper": 24
+      }
+    },
+    {
+      "name": "block-font",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 153
+      },
+      "raw": {
+        "Ink": "0.9375rem",
+        "Paper": "0.9375rem"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 15,
+        "Paper": 15
+      }
+    },
+    {
+      "name": "block-h3",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 154
+      },
+      "raw": {
+        "Ink": "1.1875rem",
+        "Paper": "1.1875rem"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 19,
+        "Paper": 19
+      }
+    },
+    {
+      "name": "block-h2",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 155
+      },
+      "raw": {
+        "Ink": "1.5rem",
+        "Paper": "1.5rem"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 24,
+        "Paper": 24
+      }
+    },
+    {
+      "name": "block-h1",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 156
+      },
+      "raw": {
+        "Ink": "1.875rem",
+        "Paper": "1.875rem"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 30,
+        "Paper": 30
+      }
+    },
+    {
+      "name": "block-leading",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 157
+      },
+      "raw": {
+        "Ink": "1.6",
+        "Paper": "1.6"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 1.6,
+        "Paper": 1.6
+      }
+    },
+    {
+      "name": "block-leading-heading",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 158
+      },
+      "raw": {
+        "Ink": "1.2",
+        "Paper": "1.2"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 1.2,
+        "Paper": 1.2
+      }
+    },
+    {
+      "name": "block-inset",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 159
+      },
+      "raw": {
+        "Ink": "12px",
+        "Paper": "12px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      }
+    },
+    {
+      "name": "block-marker-gap",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 164
+      },
+      "raw": {
+        "Ink": "8px",
+        "Paper": "8px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      }
+    },
+    {
+      "name": "block-marker-col",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 165
+      },
+      "raw": {
+        "Ink": "24px",
+        "Paper": "24px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 24,
+        "Paper": 24
+      }
+    },
+    {
+      "name": "block-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 168
+      },
+      "raw": {
+        "Ink": "var(--r-control)",
+        "Paper": "var(--r-control)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 8,
+        "Paper": 8
+      },
+      "alias": "r-control"
+    },
+    {
+      "name": "block-radius-lg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 169
+      },
+      "raw": {
+        "Ink": "var(--r-md)",
+        "Paper": "var(--r-md)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 12,
+        "Paper": 12
+      },
+      "alias": "r-md"
+    },
+    {
+      "name": "media-radius",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 177
+      },
+      "raw": {
+        "Ink": "var(--r-panel)",
+        "Paper": "var(--r-panel)"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 32,
+        "Paper": 32
+      },
+      "alias": "r-panel"
+    },
+    {
+      "name": "block-rail-w",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 180
+      },
+      "raw": {
+        "Ink": "3px",
+        "Paper": "3px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 3,
+        "Paper": 3
+      }
+    },
+    {
+      "name": "block-rail",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 181
+      },
+      "raw": {
+        "Ink": "var(--accent-ink)",
+        "Paper": "var(--accent-ink)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent-ink"
+    },
+    {
+      "name": "block-marker",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 182
+      },
+      "raw": {
+        "Ink": "var(--text-faint)",
+        "Paper": "var(--text-faint)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a3a3a3",
+        "Paper": "#888374"
+      },
+      "alias": "text-faint"
+    },
+    {
+      "name": "block-handle",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 183
+      },
+      "raw": {
+        "Ink": "var(--text-faint)",
+        "Paper": "var(--text-faint)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#a3a3a3",
+        "Paper": "#888374"
+      },
+      "alias": "text-faint"
+    },
+    {
+      "name": "block-handle-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 184
+      },
+      "raw": {
+        "Ink": "var(--accent-ink)",
+        "Paper": "var(--accent-ink)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent-ink"
+    },
+    {
+      "name": "block-well",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 187
+      },
+      "raw": {
+        "Ink": "var(--bg-inset)",
+        "Paper": "var(--bg-inset)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#000000",
+        "Paper": "#faf9f6"
+      },
+      "alias": "bg-inset"
+    },
+    {
+      "name": "block-well-line",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 188
+      },
+      "raw": {
+        "Ink": "var(--line)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line"
+    },
+    {
+      "name": "block-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 189
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "block-selected",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 193
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--accent) 9%, transparent)",
+        "Paper": "color-mix(in srgb, var(--accent) 9%, transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504017",
+        "Paper": "#ff504017"
+      }
+    },
+    {
+      "name": "block-drop-line",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 194
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "block-media-ring",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 195
+      },
+      "raw": {
+        "Ink": "0 0 0 2px var(--accent-ink)",
+        "Paper": "0 0 0 2px var(--accent-ink)"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "0 0 0 2px #ff5040",
+        "Paper": "0 0 0 2px #ff5040"
+      }
+    },
+    {
+      "name": "table-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 198
+      },
+      "raw": {
+        "Ink": "var(--bg-card)",
+        "Paper": "var(--bg-card)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#1a1a1a",
+        "Paper": "#ffffff"
+      },
+      "alias": "bg-card"
+    },
+    {
+      "name": "table-header-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 199
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "table-border",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 200
+      },
+      "raw": {
+        "Ink": "var(--line)",
+        "Paper": "var(--line)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff1a",
+        "Paper": "#1a160e17"
+      },
+      "alias": "line"
+    },
+    {
+      "name": "table-border-strong",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 201
+      },
+      "raw": {
+        "Ink": "var(--line-strong)",
+        "Paper": "var(--line-strong)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff2e",
+        "Paper": "#1a160e2e"
+      },
+      "alias": "line-strong"
+    },
+    {
+      "name": "table-row-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 202
+      },
+      "raw": {
+        "Ink": "var(--hover-wash)",
+        "Paper": "var(--hover-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ffffff14",
+        "Paper": "#1a160e0d"
+      },
+      "alias": "hover-wash"
+    },
+    {
+      "name": "table-selected",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 203
+      },
+      "raw": {
+        "Ink": "var(--accent-dim)",
+        "Paper": "var(--accent-dim)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff50401f"
+      },
+      "alias": "accent-dim"
+    },
+    {
+      "name": "table-cell-focus",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 204
+      },
+      "raw": {
+        "Ink": "var(--accent-dim)",
+        "Paper": "var(--accent-dim)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff50401f"
+      },
+      "alias": "accent-dim"
+    },
+    {
+      "name": "table-cell-min-h",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 205
+      },
+      "raw": {
+        "Ink": "38px",
+        "Paper": "38px"
+      },
+      "type": "number",
+      "values": {
+        "Ink": 38,
+        "Paper": 38
+      }
+    },
+    {
+      "name": "link-bg",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 208
+      },
+      "raw": {
+        "Ink": "var(--accent-dim)",
+        "Paper": "var(--accent-dim)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504029",
+        "Paper": "#ff50401f"
+      },
+      "alias": "accent-dim"
+    },
+    {
+      "name": "link-border",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 209
+      },
+      "raw": {
+        "Ink": "rgba(var(--accent-rgb), 0.22)",
+        "Paper": "rgba(var(--accent-rgb), 0.22)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504038",
+        "Paper": "#ff504038"
+      }
+    },
+    {
+      "name": "link-bg-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 210
+      },
+      "raw": {
+        "Ink": "var(--accent-wash)",
+        "Paper": "var(--accent-wash)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff504038",
+        "Paper": "#ff504029"
+      },
+      "alias": "accent-wash"
+    },
+    {
+      "name": "link-border-hover",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 211
+      },
+      "raw": {
+        "Ink": "var(--accent)",
+        "Paper": "var(--accent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#ff5040",
+        "Paper": "#ff5040"
+      },
+      "alias": "accent"
+    },
+    {
+      "name": "a-wash-mix",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 234
+      },
+      "raw": {
+        "Ink": "12%",
+        "Paper": "12%"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "12%",
+        "Paper": "12%"
+      }
+    },
+    {
+      "name": "a-edge-mix",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 235
+      },
+      "raw": {
+        "Ink": "34%",
+        "Paper": "34%"
+      },
+      "type": "string",
+      "values": {
+        "Ink": "34%",
+        "Paper": "34%"
+      }
+    },
+    {
+      "name": "a-rose-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 237
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-rose) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-rose) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f67a611f",
+        "Paper": "#c94c331f"
+      }
+    },
+    {
+      "name": "a-amber-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 238
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-amber) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-amber) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f49b371f",
+        "Paper": "#ac641a1f"
+      }
+    },
+    {
+      "name": "a-citrine-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 239
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-citrine) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-citrine) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#eebf3f1f",
+        "Paper": "#8c72191f"
+      }
+    },
+    {
+      "name": "a-olive-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 240
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-olive) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-olive) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#b3d7401f",
+        "Paper": "#607f191f"
+      }
+    },
+    {
+      "name": "a-jade-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 241
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-jade) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-jade) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#45df951f",
+        "Paper": "#1d85561f"
+      }
+    },
+    {
+      "name": "a-teal-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 242
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-teal) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-teal) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#46dbdb1f",
+        "Paper": "#1d81831f"
+      }
+    },
+    {
+      "name": "a-azure-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 243
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-azure) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-azure) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#4cbaf61f",
+        "Paper": "#1c7caf1f"
+      }
+    },
+    {
+      "name": "a-indigo-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 244
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-indigo) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-indigo) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#7284f21f",
+        "Paper": "#616bd81f"
+      }
+    },
+    {
+      "name": "a-violet-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 245
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-violet) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-violet) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#bd77f41f",
+        "Paper": "#965ac51f"
+      }
+    },
+    {
+      "name": "a-magenta-wash",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 246
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-magenta) var(--a-wash-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-magenta) var(--a-wash-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f66eae1f",
+        "Paper": "#c149841f"
+      }
+    },
+    {
+      "name": "a-rose-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 248
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-rose) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-rose) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f67a6157",
+        "Paper": "#c94c3357"
+      }
+    },
+    {
+      "name": "a-amber-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 249
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-amber) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-amber) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f49b3757",
+        "Paper": "#ac641a57"
+      }
+    },
+    {
+      "name": "a-citrine-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 250
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-citrine) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-citrine) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#eebf3f57",
+        "Paper": "#8c721957"
+      }
+    },
+    {
+      "name": "a-olive-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 251
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-olive) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-olive) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#b3d74057",
+        "Paper": "#607f1957"
+      }
+    },
+    {
+      "name": "a-jade-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 252
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-jade) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-jade) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#45df9557",
+        "Paper": "#1d855657"
+      }
+    },
+    {
+      "name": "a-teal-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 253
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-teal) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-teal) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#46dbdb57",
+        "Paper": "#1d818357"
+      }
+    },
+    {
+      "name": "a-azure-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 254
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-azure) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-azure) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#4cbaf657",
+        "Paper": "#1c7caf57"
+      }
+    },
+    {
+      "name": "a-indigo-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 255
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-indigo) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-indigo) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#7284f257",
+        "Paper": "#616bd857"
+      }
+    },
+    {
+      "name": "a-violet-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 256
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-violet) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-violet) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#bd77f457",
+        "Paper": "#965ac557"
+      }
+    },
+    {
+      "name": "a-magenta-edge",
+      "source": {
+        "file": "beta/src/styles/design/component-tokens.css",
+        "line": 257
+      },
+      "raw": {
+        "Ink": "color-mix(in srgb, var(--a-magenta) var(--a-edge-mix), transparent)",
+        "Paper": "color-mix(in srgb, var(--a-magenta) var(--a-edge-mix), transparent)"
+      },
+      "type": "color",
+      "values": {
+        "Ink": "#f66eae57",
+        "Paper": "#c1498457"
+      }
+    }
+  ],
+  "components": [
+    {
+      "file": "beta/src/App.tsx",
+      "exports": [
+        "App"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/components/ErrorBoundary.tsx",
+      "exports": [],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/components/icons/createIcon.tsx",
+      "exports": [
+        "makeIcon",
+        "isDuotone",
+        "resolveIcon"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/components/ui/Button.tsx",
+      "exports": [
+        "Button",
+        "FloatingActionButton"
+      ],
+      "sharedUI": true
+    },
+    {
+      "file": "beta/src/components/ui/CrystalLoader.tsx",
+      "exports": [
+        "CrystalLoader"
+      ],
+      "sharedUI": true
+    },
+    {
+      "file": "beta/src/components/ui/DuotoneIcon.tsx",
+      "exports": [
+        "DuotoneIcon"
+      ],
+      "sharedUI": true
+    },
+    {
+      "file": "beta/src/components/ui/ResizeArc.tsx",
+      "exports": [
+        "ResizeArc"
+      ],
+      "sharedUI": true
+    },
+    {
+      "file": "beta/src/components/ui/Tabs.tsx",
+      "exports": [
+        "Tabs"
+      ],
+      "sharedUI": true
+    },
+    {
+      "file": "beta/src/features/ai/AIChatHistory.tsx",
+      "exports": [
+        "AIChatHistory"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AICitationPreview.tsx",
+      "exports": [
+        "AICitationPreview"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIClarifierOverlay.tsx",
+      "exports": [
+        "AIClarifierOverlay"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIClarifyForm.tsx",
+      "exports": [
+        "AIClarifyForm"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AICommandPicker.tsx",
+      "exports": [
+        "AICommandPicker"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIComposer.tsx",
+      "exports": [
+        "AIComposer"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIContextBar.tsx",
+      "exports": [
+        "AIContextBar"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIMarkdown.tsx",
+      "exports": [
+        "AIMarkdown"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIMentionPicker.tsx",
+      "exports": [
+        "AIMentionPicker"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIPanel.tsx",
+      "exports": [
+        "AIPanel"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIPanelMount.tsx",
+      "exports": [
+        "AIPanelMount"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIProvenanceMark.tsx",
+      "exports": [
+        "AIProvenanceMark"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIRegenerateDialog.tsx",
+      "exports": [
+        "AIRegenerateDialog"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIRunTrace.tsx",
+      "exports": [
+        "AIRunTrace"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AIThinkingOrb.tsx",
+      "exports": [
+        "AIThinkingOrb"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AITranscript.tsx",
+      "exports": [
+        "AITranscript"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/AITurnResult.tsx",
+      "exports": [
+        "AITurnResult"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ai/SelectedNodeStrip.tsx",
+      "exports": [
+        "SelectedNodeStrip"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/auth/AuthPage.tsx",
+      "exports": [
+        "AuthPage"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/auth/ProfilePage.tsx",
+      "exports": [
+        "ProfilePage"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/auth/UpdatePasswordPage.tsx",
+      "exports": [
+        "UpdatePasswordPage"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/block/BlockDragOverlay.tsx",
+      "exports": [
+        "BlockDragOverlay"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/block/BlockNode.tsx",
+      "exports": [
+        "BlockNode"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/block/ColorSwatchSurface.tsx",
+      "exports": [
+        "ColorSwatchSurface"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/BranchDeleteConfirmation.tsx",
+      "exports": [
+        "BranchDeleteConfirmation"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasBoard.tsx",
+      "exports": [
+        "CanvasBoard"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasContextMenu.tsx",
+      "exports": [
+        "CanvasContextMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasNodeRenderer.tsx",
+      "exports": [
+        "CanvasNoteNode",
+        "CanvasBlockNode",
+        "CanvasFusedNode"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasSlashMenu.tsx",
+      "exports": [
+        "CanvasSlashMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/CenteredEdge.tsx",
+      "exports": [
+        "CenteredEdge"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/CustomConnectionLine.tsx",
+      "exports": [
+        "CustomConnectionLine"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/DragChip.tsx",
+      "exports": [
+        "DragChip"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/canvas/LinkTargetOverlay.tsx",
+      "exports": [
+        "LinkTargetOverlay"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/CanvasNodeBody.tsx",
+      "exports": [
+        "CanvasNodeBody"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/CardCover.tsx",
+      "exports": [
+        "CardCover"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/CardResizeHandle.tsx",
+      "exports": [
+        "CardResizeHandle"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/CardTitleInput.tsx",
+      "exports": [
+        "CardTitleInput"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/ChunkItPanel.tsx",
+      "exports": [
+        "ChunkItPanel"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/CoverPicker.tsx",
+      "exports": [
+        "CoverPicker"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/FolderArt.tsx",
+      "exports": [
+        "FolderArt"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/FusedNoteNode.tsx",
+      "exports": [
+        "FusedNoteNode"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/IconPicker.tsx",
+      "exports": [
+        "IconPicker"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/NoteBody.tsx",
+      "exports": [
+        "NoteBody"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/NoteBodyPreview.tsx",
+      "exports": [
+        "NoteBodyPreview"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/NoteCard.tsx",
+      "exports": [
+        "NoteCard"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/NoteExpandedContent.tsx",
+      "exports": [
+        "NoteExpandedContent"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/card/solar/LazySolarIcon.tsx",
+      "exports": [
+        "LazySolarIcon"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/BlockEditor.tsx",
+      "exports": [
+        "BlockEditor"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/BlockItem.tsx",
+      "exports": [
+        "BlockItem"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/BlockMenu.tsx",
+      "exports": [
+        "BlockMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/AIBlock.tsx",
+      "exports": [
+        "AIBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/CodeBlock.tsx",
+      "exports": [
+        "CodeBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/MediaBlocks.tsx",
+      "exports": [
+        "MediaBlock",
+        "ImageBlock",
+        "VideoBlock",
+        "FileBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/TableBlock.tsx",
+      "exports": [
+        "TableBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/TableBodyRow.tsx",
+      "exports": [
+        "TableBodyRow"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/TableCell.tsx",
+      "exports": [
+        "TableCellEditor"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/blocks/TextBlocks.tsx",
+      "exports": [
+        "TextBlock",
+        "HeadingBlock",
+        "TodoBlock",
+        "QuoteBlock",
+        "ListBlock",
+        "CalloutBlock",
+        "DividerBlock",
+        "PageBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/ColorBlock.tsx",
+      "exports": [
+        "ColorBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/ColorBlockModal.tsx",
+      "exports": [
+        "ColorBlockModal"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/ColumnsBlock.tsx",
+      "exports": [
+        "ColumnsBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/ContainerBlock.tsx",
+      "exports": [
+        "ContainerBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/CustomDateTimePicker.tsx",
+      "exports": [
+        "CustomDateTimePicker"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/EditorRenderNode.tsx",
+      "exports": [
+        "EditorRenderNode"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/FloatingToolbar.tsx",
+      "exports": [
+        "FloatingToolbar"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/gallery/BoardBars.tsx",
+      "exports": [
+        "SelectionBar",
+        "UndoBar"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/gallery/BoardPanel.tsx",
+      "exports": [
+        "BoardPanel"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/gallery/BoardPresenter.tsx",
+      "exports": [
+        "BoardPresenter"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/gallery/GalleryTile.tsx",
+      "exports": [
+        "SLOT_ID",
+        "GalleryTile"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/gallery/TileMedia.tsx",
+      "exports": [
+        "TileMedia"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/GalleryBlock.tsx",
+      "exports": [
+        "GalleryBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/LinkBlock.tsx",
+      "exports": [
+        "LinkBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/MediaPlaceholder.tsx",
+      "exports": [
+        "MediaPlaceholder"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/menuConstants.tsx",
+      "exports": [
+        "MENU_ITEMS"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/ResizableMediaWrapper.tsx",
+      "exports": [
+        "ResizableMediaWrapper"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/SlashMenu.tsx",
+      "exports": [
+        "SlashMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/SortableBlockWrapper.tsx",
+      "exports": [
+        "SortableBlockWrapper"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/editor/ui/SelectionCapsule.tsx",
+      "exports": [
+        "SelectionCapsule"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/file/FileArt.tsx",
+      "exports": [
+        "FileArt"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/file/FileCard.tsx",
+      "exports": [
+        "FileCard"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/file/fileRenderers.tsx",
+      "exports": [
+        "FileRenderer"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/file/FileViewer.tsx",
+      "exports": [
+        "FileViewer"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/intelligent-ui/IntelligentUIAnswer.tsx",
+      "exports": [
+        "IntelligentUIAnswer"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/intelligent-ui/IntelligentUIBlock.tsx",
+      "exports": [
+        "IntelligentUIBlock"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/intelligent-ui/IntelligentUIFrame.tsx",
+      "exports": [
+        "IntelligentUIFrame"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/intelligent-ui/IntelligentUIPreview.tsx",
+      "exports": [
+        "IntelligentUIPreview"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/intelligent-ui/StreamingUI.tsx",
+      "exports": [
+        "StreamingUI"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/landing/HomePage.tsx",
+      "exports": [
+        "HomePage"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/navigation/Breadcrumbs.tsx",
+      "exports": [
+        "Breadcrumbs"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/BottomMenu.tsx",
+      "exports": [
+        "BottomMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/CenterModal.tsx",
+      "exports": [
+        "CenterModal"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/EdgeEditingToolbar.tsx",
+      "exports": [
+        "EdgeEditingToolbar"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/FullscreenModal.tsx",
+      "exports": [
+        "FullscreenModal"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/FullscreenNoteList.tsx",
+      "exports": [
+        "FullscreenNoteList"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/GuestReminder.tsx",
+      "exports": [
+        "GuestReminder"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/HistoryControls.tsx",
+      "exports": [
+        "HistoryControls"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/KeyboardShortcutsPanel.tsx",
+      "exports": [
+        "KeyboardShortcutsPanel"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/LimitNoticeModal.tsx",
+      "exports": [
+        "LimitNoticeModal"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/MediaLightbox.tsx",
+      "exports": [
+        "MediaLightbox"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/ModifierKeyIndicator.tsx",
+      "exports": [
+        "ModifierKeyIndicator"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/MultiSelectionToolbar.tsx",
+      "exports": [
+        "MultiSelectionToolbar"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/peekContent.tsx",
+      "exports": [
+        "resolvePeekContent"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/PeekMenu.tsx",
+      "exports": [
+        "PeekMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/RailMenu.tsx",
+      "exports": [
+        "RailMenu"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/SaveState.tsx",
+      "exports": [
+        "SaveState"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/SearchResults.tsx",
+      "exports": [
+        "SearchResults"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/SidePanel.tsx",
+      "exports": [
+        "SidePanel"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/SidePeek.tsx",
+      "exports": [
+        "SidePeek"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/TableOfContentsPanel.tsx",
+      "exports": [
+        "TableOfContentsPanel"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/ThemeSwitcher.tsx",
+      "exports": [
+        "ThemeSwitcher"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/features/ui/Tooltip.tsx",
+      "exports": [
+        "Tooltip"
+      ],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/main.tsx",
+      "exports": [],
+      "sharedUI": false
+    },
+    {
+      "file": "beta/src/services/assets/AssetMedia.tsx",
+      "exports": [
+        "AssetImage",
+        "AssetVideo"
+      ],
+      "sharedUI": false
+    }
+  ],
+  "cssAudit": [
+    {
+      "file": "beta/src/components/ui/Button.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 7
+    },
+    {
+      "file": "beta/src/components/ui/CrystalLoader.module.css",
+      "hardcodedColors": 10,
+      "pixelLiterals": 6
+    },
+    {
+      "file": "beta/src/components/ui/Tabs.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 23
+    },
+    {
+      "file": "beta/src/features/ai/AIChatHistory.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 19
+    },
+    {
+      "file": "beta/src/features/ai/AICitationPreview.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 23
+    },
+    {
+      "file": "beta/src/features/ai/AIClarifierOverlay.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 83
+    },
+    {
+      "file": "beta/src/features/ai/AIClarifyForm.module.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 46
+    },
+    {
+      "file": "beta/src/features/ai/AIComposer.module.css",
+      "hardcodedColors": 9,
+      "pixelLiterals": 102
+    },
+    {
+      "file": "beta/src/features/ai/AIContextBar.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 12
+    },
+    {
+      "file": "beta/src/features/ai/AIMentionPicker.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 23
+    },
+    {
+      "file": "beta/src/features/ai/AIPanel.module.css",
+      "hardcodedColors": 9,
+      "pixelLiterals": 94
+    },
+    {
+      "file": "beta/src/features/ai/AIProvenanceMark.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 26
+    },
+    {
+      "file": "beta/src/features/ai/AIRegenerateDialog.module.css",
+      "hardcodedColors": 4,
+      "pixelLiterals": 40
+    },
+    {
+      "file": "beta/src/features/ai/AIRunTrace.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 35
+    },
+    {
+      "file": "beta/src/features/ai/AITranscript.module.css",
+      "hardcodedColors": 9,
+      "pixelLiterals": 114
+    },
+    {
+      "file": "beta/src/features/ai/AITurnResult.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 30
+    },
+    {
+      "file": "beta/src/features/ai/SelectedNodeStrip.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 53
+    },
+    {
+      "file": "beta/src/features/auth/AuthPage.module.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 43
+    },
+    {
+      "file": "beta/src/features/auth/ProfilePage.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 28
+    },
+    {
+      "file": "beta/src/features/block/BlockDragOverlay.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 0
+    },
+    {
+      "file": "beta/src/features/block/BlockNode.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 58
+    },
+    {
+      "file": "beta/src/features/block/ColorSwatchSurface.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 6
+    },
+    {
+      "file": "beta/src/features/canvas/BranchDeleteConfirmation.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 33
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasBoard.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 38
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasContextMenu.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 30
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasNodeRenderer.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 4
+    },
+    {
+      "file": "beta/src/features/canvas/CanvasSlashMenu.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 35
+    },
+    {
+      "file": "beta/src/features/canvas/DragChip.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 6
+    },
+    {
+      "file": "beta/src/features/canvas/LinkTargetOverlay.module.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 2
+    },
+    {
+      "file": "beta/src/features/card/CardCover.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 27
+    },
+    {
+      "file": "beta/src/features/card/ChunkItPanel.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 64
+    },
+    {
+      "file": "beta/src/features/card/CoverPicker.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 18
+    },
+    {
+      "file": "beta/src/features/card/FolderArt.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 3
+    },
+    {
+      "file": "beta/src/features/card/FusedNoteNode.module.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 34
+    },
+    {
+      "file": "beta/src/features/card/IconPicker.module.css",
+      "hardcodedColors": 6,
+      "pixelLiterals": 83
+    },
+    {
+      "file": "beta/src/features/card/NoteBody.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 0
+    },
+    {
+      "file": "beta/src/features/card/NoteBodyPreview.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 2
+    },
+    {
+      "file": "beta/src/features/card/noteCard/layout.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 25
+    },
+    {
+      "file": "beta/src/features/card/noteCard/surface.css",
+      "hardcodedColors": 18,
+      "pixelLiterals": 16
+    },
+    {
+      "file": "beta/src/features/card/noteCard/view-modes.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 38
+    },
+    {
+      "file": "beta/src/features/card/NoteCard.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 0
+    },
+    {
+      "file": "beta/src/features/card/NoteExpandedContent.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 17
+    },
+    {
+      "file": "beta/src/features/editor/blockEditor/blocks.css",
+      "hardcodedColors": 4,
+      "pixelLiterals": 44
+    },
+    {
+      "file": "beta/src/features/editor/blockEditor/extras.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 30
+    },
+    {
+      "file": "beta/src/features/editor/blockEditor/media.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 16
+    },
+    {
+      "file": "beta/src/features/editor/blockEditor/menus.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 30
+    },
+    {
+      "file": "beta/src/features/editor/BlockEditor.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 0
+    },
+    {
+      "file": "beta/src/features/editor/blocks/AIBlock.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 2
+    },
+    {
+      "file": "beta/src/features/editor/blocks/CodeBlock.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 14
+    },
+    {
+      "file": "beta/src/features/editor/blocks/TableBlock.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 42
+    },
+    {
+      "file": "beta/src/features/editor/ColorBlockModal.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 28
+    },
+    {
+      "file": "beta/src/features/editor/ColumnsBlock.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 11
+    },
+    {
+      "file": "beta/src/features/editor/ContainerBlock.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 1
+    },
+    {
+      "file": "beta/src/features/editor/CustomDateTimePicker.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 36
+    },
+    {
+      "file": "beta/src/features/editor/FloatingToolbar.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 16
+    },
+    {
+      "file": "beta/src/features/editor/gallery/BoardBars.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 32
+    },
+    {
+      "file": "beta/src/features/editor/gallery/BoardPanel.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 15
+    },
+    {
+      "file": "beta/src/features/editor/gallery/BoardPresenter.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 8
+    },
+    {
+      "file": "beta/src/features/editor/gallery/GalleryTile.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 10
+    },
+    {
+      "file": "beta/src/features/editor/GalleryBlock.module.css",
+      "hardcodedColors": 8,
+      "pixelLiterals": 64
+    },
+    {
+      "file": "beta/src/features/editor/LinkBlock.module.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 51
+    },
+    {
+      "file": "beta/src/features/editor/MediaPlaceholder.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 15
+    },
+    {
+      "file": "beta/src/features/editor/PageBlock.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 4
+    },
+    {
+      "file": "beta/src/features/editor/SlashMenu.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 14
+    },
+    {
+      "file": "beta/src/features/editor/ui/SelectionCapsule.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 17
+    },
+    {
+      "file": "beta/src/features/file/FileArt.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 5
+    },
+    {
+      "file": "beta/src/features/file/FileCard.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 7
+    },
+    {
+      "file": "beta/src/features/file/fileRenderers.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 29
+    },
+    {
+      "file": "beta/src/features/file/FileViewer.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 32
+    },
+    {
+      "file": "beta/src/features/intelligent-ui/IntelligentUI.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 49
+    },
+    {
+      "file": "beta/src/features/landing/HomePage.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 31
+    },
+    {
+      "file": "beta/src/features/navigation/Breadcrumbs.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 13
+    },
+    {
+      "file": "beta/src/features/ui/BottomMenu.module.css",
+      "hardcodedColors": 16,
+      "pixelLiterals": 67
+    },
+    {
+      "file": "beta/src/features/ui/EdgeEditingToolbar.module.css",
+      "hardcodedColors": 5,
+      "pixelLiterals": 79
+    },
+    {
+      "file": "beta/src/features/ui/FullscreenModal.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 25
+    },
+    {
+      "file": "beta/src/features/ui/FullscreenNoteList.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 80
+    },
+    {
+      "file": "beta/src/features/ui/GuestReminder.module.css",
+      "hardcodedColors": 2,
+      "pixelLiterals": 16
+    },
+    {
+      "file": "beta/src/features/ui/HistoryControls.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 6
+    },
+    {
+      "file": "beta/src/features/ui/KeyboardShortcutsPanel.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 18
+    },
+    {
+      "file": "beta/src/features/ui/LimitNoticeModal.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 33
+    },
+    {
+      "file": "beta/src/features/ui/MediaLightbox.module.css",
+      "hardcodedColors": 15,
+      "pixelLiterals": 30
+    },
+    {
+      "file": "beta/src/features/ui/ModifierKeyIndicator.module.css",
+      "hardcodedColors": 11,
+      "pixelLiterals": 22
+    },
+    {
+      "file": "beta/src/features/ui/MultiSelectionToolbar.module.css",
+      "hardcodedColors": 12,
+      "pixelLiterals": 72
+    },
+    {
+      "file": "beta/src/features/ui/RailMenu.module.css",
+      "hardcodedColors": 14,
+      "pixelLiterals": 28
+    },
+    {
+      "file": "beta/src/features/ui/SaveState.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 4
+    },
+    {
+      "file": "beta/src/features/ui/SearchResults.module.css",
+      "hardcodedColors": 7,
+      "pixelLiterals": 76
+    },
+    {
+      "file": "beta/src/features/ui/SidePeek.module.css",
+      "hardcodedColors": 4,
+      "pixelLiterals": 19
+    },
+    {
+      "file": "beta/src/features/ui/TableOfContentsPanel.module.css",
+      "hardcodedColors": 6,
+      "pixelLiterals": 102
+    },
+    {
+      "file": "beta/src/features/ui/ThemeSwitcher.module.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 4
+    },
+    {
+      "file": "beta/src/features/ui/Tooltip.module.css",
+      "hardcodedColors": 3,
+      "pixelLiterals": 8
+    },
+    {
+      "file": "beta/src/services/assets/AssetMedia.module.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 3
+    },
+    {
+      "file": "beta/src/styles/design/base.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 2
+    },
+    {
+      "file": "beta/src/styles/design/buttons.css",
+      "hardcodedColors": 21,
+      "pixelLiterals": 30
+    },
+    {
+      "file": "beta/src/styles/design/colours.css",
+      "hardcodedColors": 145,
+      "pixelLiterals": 48
+    },
+    {
+      "file": "beta/src/styles/design/component-tokens.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 44
+    },
+    {
+      "file": "beta/src/styles/design/editor-text.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 4
+    },
+    {
+      "file": "beta/src/styles/design/react-flow.css",
+      "hardcodedColors": 1,
+      "pixelLiterals": 12
+    },
+    {
+      "file": "beta/src/styles/design/utilities.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 0
+    },
+    {
+      "file": "beta/src/styles/design-system.css",
+      "hardcodedColors": 0,
+      "pixelLiterals": 0
+    }
+  ],
+  "blockTypes": [
+    "text",
+    "heading1",
+    "heading2",
+    "heading3",
+    "bullet",
+    "numbered",
+    "todo",
+    "toggle",
+    "callout",
+    "quote",
+    "table",
+    "divider",
+    "media",
+    "image",
+    "video",
+    "file",
+    "gallery",
+    "page",
+    "container",
+    "columns",
+    "code",
+    "color",
+    "link",
+    "ai",
+    "intelligent-ui"
+  ],
+  "layout": {
+    "baseUnit": 56,
+    "gap": 16,
+    "icon": 96,
+    "medium": 208,
+    "expanded": 432,
+    "creationIconAndFolder": 120
+  },
+  "sourceOfTruth": "Current code takes priority over stale PRODUCT.md palette"
+}

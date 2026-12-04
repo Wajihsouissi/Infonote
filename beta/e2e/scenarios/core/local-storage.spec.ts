@@ -8,7 +8,7 @@ import { openCanvas } from '../../support/canvas';
  * never leaves a half-saved workspace behind.
  */
 
-const STORE = '/src/services/storage/LocalWorkspaceStore.ts';
+const STORE = '/src/services/storage/workspace/LocalWorkspaceStore.ts';
 
 test('L1 a one-card edit on a large workspace writes only that card', async ({ page }, testInfo) => {
     await openCanvas(page);
